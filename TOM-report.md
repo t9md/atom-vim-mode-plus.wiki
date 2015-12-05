@@ -1,7 +1,5 @@
-# TOM(TextObject, Operator, Motion) report.
-
 vim-mode-plus version: 0.7.1  
-*generated at 2015-12-05T12:34:03.598Z*
+*generated at 2015-12-05T12:38:01.517Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
