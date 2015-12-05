@@ -4,6 +4,12 @@ You can move between match with <kbd>tab</kbd> and <kbd>shift-tab</kdb>.
 
 ![gif](https://raw.githubusercontent.com/t9md/t9md/59ce4757d9d11c8d913efc972b58c18345fdbf06/img/vim-mode-plus/incremental-search.gif)
 
+## Flash on undo and redo
+
+Red for deletion, green for addition and put cursor on start of change(atom's default is end of change)
+
+![](https://raw.githubusercontent.com/t9md/t9md/19e4086ce7f16bd802fd8ec609b422a45a05f8db/img/vim-mode-plus/flash-undo-redo.gif)
+
 ## Surround builtin
 
 Off course, you can repeat with `.`.
