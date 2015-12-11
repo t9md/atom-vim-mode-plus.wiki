@@ -16,6 +16,12 @@ Off course, you can repeat with `.`.
 
 ![gif](https://raw.githubusercontent.com/t9md/t9md/59ce4757d9d11c8d913efc972b58c18345fdbf06/img/vim-mode-plus/surround.gif)
 
+## MapSurround
+
+Apply surround to target(TextObject/Motion/Visual selection).
+
+![](https://raw.githubusercontent.com/t9md/t9md/0a2b431575ee13fa3f6399cc7611b8b8825c4ee0/img/vim-mode-plus/map-surround.gif)
+
 ## Visual block mode builtin.
 
 ![gif](https://raw.githubusercontent.com/t9md/t9md/59ce4757d9d11c8d913efc972b58c18345fdbf06/img/vim-mode-plus/visual-blockwise-cursor.gif)
