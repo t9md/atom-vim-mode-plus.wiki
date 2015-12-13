@@ -18,7 +18,7 @@ Off course, you can repeat with `.`.
 
 ## MapSurround
 
-Apply surround to target(TextObject/Motion/Visual selection).
+Apply surround to each word in target(TextObject/Motion/Visual selection).
 
 ![](https://raw.githubusercontent.com/t9md/t9md/0a2b431575ee13fa3f6399cc7611b8b8825c4ee0/img/vim-mode-plus/map-surround.gif)
 
