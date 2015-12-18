@@ -3,14 +3,14 @@
 ```coffeescript
 # workspace
 'atom-workspace:not([mini])':
-  'ctrl-g':       'core:cancel'
+  'ctrl-g': 'core:cancel'
 
 # text-editor
 'atom-text-editor:not([mini])':
-  'ctrl-i':       'cursor-history:next'
-  'ctrl-o':       'cursor-history:prev'
-  'ctrl-cmd-i':   'cursor-history:next-within-editor'
-  'ctrl-cmd-o':   'cursor-history:prev-within-editor'
+  'ctrl-i': 'cursor-history:next'
+  'ctrl-o': 'cursor-history:prev'
+  'ctrl-cmd-i': 'cursor-history:next-within-editor'
+  'ctrl-cmd-o': 'cursor-history:prev-within-editor'
 
 # text-editor.mini
 'atom-text-editor[mini]':
@@ -42,10 +42,10 @@
 
 # insert
 'atom-text-editor.vim-mode-plus.insert-mode':
-  'cmd-f':  'editor:move-to-end-of-word'
-  'cmd-b':  'editor:move-to-beginning-of-word'
-  'cmd-d':  'editor:delete-to-end-of-word'
-  'cmd-m':  'editor:select-word'
+  'cmd-f': 'editor:move-to-end-of-word'
+  'cmd-b': 'editor:move-to-beginning-of-word'
+  'cmd-d': 'editor:delete-to-end-of-word'
+  'cmd-m': 'editor:select-word'
   'ctrl-y': 'clip-history:paste'
   'cmd-y': 'clip-history:paste-newer'
   'ctrl-Y': 'clip-history:paste-last'
@@ -53,8 +53,8 @@
 
 # non-insert
 'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  ']':   'vim-mode-plus:move-to-last-character-of-line'
-  '[':    'vim-mode-plus:move-to-first-character-of-line'
+  ']': 'vim-mode-plus:move-to-last-character-of-line'
+  '[': 'vim-mode-plus:move-to-first-character-of-line'
 
 # visual, operator-pending
 'atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode':
@@ -90,7 +90,7 @@
 # Other
 # -------------------------
 '.select-list':
-  ';':      'core:confirm'
+  ';': 'core:confirm'
   'ctrl-l': 'pane:split-right'
   'ctrl-j': 'pane:split-down'
   'ctrl-g': 'core:cancel'
