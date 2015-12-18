@@ -1,62 +1,85 @@
 ### @t9md
 
 ```coffeescript
-# Workspace
-# -------------------------
-# [other package] need to install cursor-history and paner
+# workspace
 'atom-workspace:not([mini])':
-  'ctrl-i': 'cursor-history:next'
-  'ctrl-o': 'cursor-history:prev'
-  'ctrl-cmd-i': 'cursor-history:next-within-editor'
-  'ctrl-cmd-o': 'cursor-history:prev-within-editor'
-  # Paner's split command sync scroll ratio when split vertically, horizontally.
-  # So you won't get lost where cursor is?
-  'cmd-2': 'paner:split-down'  # I don't use ctrl-w s.
-  'cmd-3': 'paner:split-right' # I don't use ctrl-w v.
+  'ctrl-g':       'core:cancel'
 
-# All mode except insert
-# -------------------------
-'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  # overwrite default 'vim-mode-plus:move-to-last-nonblank-character-of-line-and-down' which I never use.
-  'g _': 'vim-mode-plus:snake-case'
+# text-editor
+'atom-text-editor:not([mini])':
+  'ctrl-i':       'cursor-history:next'
+  'ctrl-o':       'cursor-history:prev'
+  'ctrl-cmd-i':   'cursor-history:next-within-editor'
+  'ctrl-cmd-o':   'cursor-history:prev-within-editor'
 
-# Normal, Visual
-# -------------------------
-'atom-text-editor.vim-mode-plus.normal-mode, atom-text-editor.vim-mode-plus.visual-mode':
-  '_': 'vim-mode-plus:replace-with-register'
+# text-editor.mini
+'atom-text-editor[mini]':
+  'ctrl-u': 'editor:delete-to-beginning-of-line'
+  'ctrl-w': 'editor:delete-to-beginning-of-word'
 
-# Operator pending, Visual
-# -------------------------
-'atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode':
-  # 'is' is mapped to inner-any-pair by default(so you can use `vis`, `cis` etc).
-  # By mapping `;` here, I can choose inner-any-pair with like `c;`, `v;`.
-  # And more, I can expand selection across any-pair with `vi;;;;` or `va;;;;`.
-  ';': 'vim-mode-plus:inner-any-pair'
-  # I overwrite vim-mode-plus:inner-single-quote here so that I can select any Quoted pair with single quote.
-  "'": 'vim-mode-plus:inner-any-quote'
-
-# Normal
-# -------------------------
+# normal
 'atom-text-editor.vim-mode-plus.normal-mode':
+  'ctrl-j': 'window:focus-pane-below'
+  'ctrl-k': 'window:focus-pane-above'
+  'ctrl-h': 'window:focus-pane-on-left'
+  'ctrl-l': 'window:focus-pane-on-right'
+
+  'g f': 'open-this:here'
+  'ctrl-w f': 'open-this:split-down'
+  'ctrl-w F': 'open-this:split-right'
+
+  'g x': 'link:open'
+  'cmd-enter': 'paner:maximize'
+
+  'ctrl-g': 'vim-mode-plus:reset-normal-mode'
+  'cmd-z': 'vim-mode-plus:toggle-fold'
+  'g c': 'vim-mode-plus:select-latest-change'
   'S': 'vim-mode-plus:surround-word'
+  'y s': 'vim-mode-plus:surround'
+  'm s': 'vim-mode-plus:map-surround'
   'd s': 'vim-mode-plus:delete-surround-any-pair'
   'c s': 'vim-mode-plus:change-surround-any-pair'
 
-  # [other package] need to install open-this
-  'g f': 'open-this:here'
-  'ctrl-w f': 'open-this:split-down'
-  'ctrl-w F': 'open-this:split-right' # not exists in pure Vim
+# insert
+'atom-text-editor.vim-mode-plus.insert-mode':
+  'cmd-f':  'editor:move-to-end-of-word'
+  'cmd-b':  'editor:move-to-beginning-of-word'
+  'cmd-d':  'editor:delete-to-end-of-word'
+  'cmd-m':  'editor:select-word'
+  'ctrl-y': 'clip-history:paste'
+  'cmd-y': 'clip-history:paste-newer'
+  'ctrl-Y': 'clip-history:paste-last'
+  'ctrl-i': 'vim-mode-plus:insert-last-inserted'
 
-  # [othe package] To maximize(zen-mode) current pane like ZoomWin vim.
-  'cmd-enter': 'paner:maximize'
+# non-insert
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  ']':   'vim-mode-plus:move-to-last-character-of-line'
+  '[':    'vim-mode-plus:move-to-first-character-of-line'
 
-# cc to change cursor word instead of ciw
+# visual, operator-pending
+'atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode':
+  'g _': 'vim-mode-plus:snake-case'
+  ';': 'vim-mode-plus:inner-any-pair'
+  "'": 'vim-mode-plus:inner-any-quote'
+  
+# visual
+'atom-text-editor.vim-mode-plus.visual-mode':
+  'ctrl-k': 'vim-mode-plus:move-line-up'
+  'ctrl-j': 'vim-mode-plus:move-line-down'
+  'ctrl-l': 'editor:indent-selected-rows'
+  'ctrl-h': 'editor:outdent-selected-rows'
+
+# operator-pending
 'atom-text-editor.vim-mode-plus.operator-pending-mode':
   'c': 'vim-mode-plus:inner-word'
 
-# Other
+# Input
 # -------------------------
-# when you want to search `[`, `]`, `;`, input `ctrl-v` following these keys.
+'atom-text-editor.vim-mode-plus-input':
+  'ctrl-g': 'vim-mode-plus:input-cancel'
+
+# Search input
+# -------------------------
 'atom-text-editor.vim-mode-plus-search':
   '[': 'vim-mode-plus:search-visit-prev'
   ']': 'vim-mode-plus:search-visit-next'
@@ -64,6 +87,11 @@
   'space': 'vim-mode-plus:search-insert-wild-pattern'
   'ctrl-g': 'vim-mode-plus:search-cancel'
 
-'atom-text-editor.vim-mode-plus-input':
-  'ctrl-g': 'vim-mode-plus:input-cancel'
+# Other
+# -------------------------
+'.select-list':
+  ';':      'core:confirm'
+  'ctrl-l': 'pane:split-right'
+  'ctrl-j': 'pane:split-down'
+  'ctrl-g': 'core:cancel'
 ```
