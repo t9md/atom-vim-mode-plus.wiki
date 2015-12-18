@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.9.0  
-*generated at 2015-12-15T16:30:17.533Z*
+vim-mode-plus version: 0.9.1  
+*generated at 2015-12-18T01:02:45.172Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -211,6 +211,7 @@ vim-mode-plus version: 0.9.0
 - ::defaultCount: ```1```
 - ::requireInput: ```false```
 - ::requireTarget: ```false```
+- ::asTarget: ```false```
 - ::onDidChangeInput`()`
 - ::onDidConfirmInput`()`
 - ::onDidCancelInput`()`
@@ -230,6 +231,8 @@ vim-mode-plus version: 0.9.0
 - ::isRecordable`()`
 - ::isRepeated`()`
 - ::setRepeated`()`
+- ::setAsTarget`()`
+- ::isAsTarget`()`
 - ::abort`()`
 - ::getCount`()`
 - ::activateMode`(mode, submode)`
@@ -314,14 +317,23 @@ vim-mode-plus version: 0.9.0
 - ::execute`()`
 - ::select`()`
 - ::selectInclusive`(selection)`
+- ::getEolBufferPosition`(cursor)`
+- ::moveCursorUp`(cursor)`
+- ::moveCursorDown`(cursor)`
+- ::moveCursorRight`(cursor, allowWrap)`
+- ::moveCursorLeft`(cursor, allowWrap)`
 - ::countTimes`(fn)`
 - ::at`(where, cursor)`
 - ::moveToFirstCharacterOfLine`(cursor)`
 - ::getEofBufferPosition`()`
-- ::getLastRow`()`
+- ::getEofScreenPosition`()`
+- ::getLastBufferRow`()`
+- ::getLastScreenRow`()`
 - ::getFirstVisibleScreenRow`()`
 - ::getLastVisibleScreenRow`()`
 - ::unfoldAtCursorRow`(cursor)`
+- ::reportCursor`(subject, cursor)`
+- ::withReporting`(subject, cursor, fn)`
 
 ### CurrentSelection < Motion
 - ::selectedRange: ```null```
@@ -386,7 +398,6 @@ vim-mode-plus version: 0.9.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>h</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>left</kbd>
-- ::isMovable`(cursor)`
 - ::moveCursor`(cursor)`
 
 ### MoveRight < Motion
@@ -395,10 +406,7 @@ vim-mode-plus version: 0.9.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>l</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>space</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>right</kbd>
-- ::asTarget: ```false```
-- ::onDidComposeBy`(operation)`
-- ::isOperatorPending`()`
-- ::isMovable`(cursor)`
+- ::canWrapToNextLine`(cursor)`
 - ::moveCursor`(cursor)`
 
 ### MoveToBeginningOfLine < Motion
@@ -584,7 +592,6 @@ vim-mode-plus version: 0.9.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>up</kbd>
 - ::linewise: ```true```: **Overridden**
 - ::amount: ```-1```
-- ::isMovable`(cursor)`
 - ::move`(cursor)`
 - ::moveCursor`(cursor)`
 
@@ -595,7 +602,6 @@ vim-mode-plus version: 0.9.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>down</kbd>
 - ::linewise: ```true```: **Overridden**
 - ::amount: ```1```: **Overridden**
-- ::isMovable`(cursor)`: **Overridden**
 - ::move`(cursor)`: **Overridden**
 
 ### ScrollFullScreenDown < Motion
@@ -1254,7 +1260,6 @@ vim-mode-plus version: 0.9.0
 - command: `vim-mode-plus:a-current-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a l</kbd>
-- ::inner: ```false```
 
 ### InnerCurrentLine < CurrentLine
 - command: `vim-mode-plus:inner-current-line`
@@ -1315,13 +1320,11 @@ vim-mode-plus version: 0.9.0
 - command: `vim-mode-plus:a-latest-change`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a c</kbd>
-- ::inner: ```false```
 
 ### InnerLatestChange < LatestChange
 - command: `vim-mode-plus:inner-latest-change`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i c</kbd>
-- ::inner: ```true```
 
 ### Pair < TextObject
 - ::allowNextLine: ```false```
@@ -1554,7 +1557,6 @@ vim-mode-plus version: 0.9.0
 - command: `vim-mode-plus:inner-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i w</kbd>
-- ::inner: ```true```
 
 ### WholeWord < Word
 - ::wordRegExp: ```/\S+/```
