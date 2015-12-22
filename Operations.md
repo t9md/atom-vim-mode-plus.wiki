@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.9.1  
-*generated at 2015-12-18T01:02:45.172Z*
+vim-mode-plus version: 0.10.1  
+*generated at 2015-12-22T16:17:31.588Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -224,6 +224,7 @@ vim-mode-plus version: 0.9.1
 - ::onDidCommandSearch`()`
 - ::onWillSelect`()`
 - ::onDidSelect`()`
+- ::onDidSetTarget`()`
 - ::onDidOperationFinish`()`
 - ::subscribe`()`
 - ::isMode`()`
@@ -242,6 +243,7 @@ vim-mode-plus version: 0.9.1
 - ::instanceof`(klassName)`
 - ::emitWillSelect`()`
 - ::emitDidSelect`()`
+- ::emitDidSetTarget`()`
 
 ### InsertMode < Base
 - ::constructor`()`: `super`: **Overridden**
@@ -273,7 +275,6 @@ vim-mode-plus version: 0.9.1
 
 ### Misc < Base
 - ::constructor`()`: `super`: **Overridden**
-- ::activate`(mode, submode)`
 
 ### ReverseSelections < Misc
 - command: `vim-mode-plus:reverse-selections`
@@ -317,21 +318,11 @@ vim-mode-plus version: 0.9.1
 - ::execute`()`
 - ::select`()`
 - ::selectInclusive`(selection)`
-- ::getEolBufferPosition`(cursor)`
 - ::moveCursorUp`(cursor)`
 - ::moveCursorDown`(cursor)`
 - ::moveCursorRight`(cursor, allowWrap)`
-- ::moveCursorLeft`(cursor, allowWrap)`
 - ::countTimes`(fn)`
-- ::at`(where, cursor)`
-- ::moveToFirstCharacterOfLine`(cursor)`
-- ::getEofBufferPosition`()`
-- ::getEofScreenPosition`()`
-- ::getLastBufferRow`()`
-- ::getLastScreenRow`()`
-- ::getFirstVisibleScreenRow`()`
-- ::getLastVisibleScreenRow`()`
-- ::unfoldAtCursorRow`(cursor)`
+- ::cursorIsAtVimEndOfFile`(cursor)`
 - ::reportCursor`(subject, cursor)`
 - ::withReporting`(subject, cursor, fn)`
 
@@ -722,7 +713,6 @@ vim-mode-plus version: 0.9.1
 - ::requireTarget: ```true```: **Overridden**
 - ::setMarkForChange`(_arg)`
 - ::haveSomeSelection`()`
-- ::isSameOperatorRepeated`()`
 - ::needFlash`()`
 - ::needTrackChange`()`
 - ::needStay`()`
@@ -949,6 +939,7 @@ vim-mode-plus version: 0.9.1
 - ::trackChange: ```true```: **Overridden**
 - ::stayOnLinewise: ```true```
 - ::setPoint: ```true```
+- ::autoIndent: ```false```
 - ::execute`()`
 - ::mutate`(s, setPoint)`
 
@@ -1060,13 +1051,12 @@ vim-mode-plus version: 0.9.1
 
 ### Surround < TransformString
 - command: `vim-mode-plus:surround`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g s s</kbd>
 - ::pairs: ```[ '[]', '()', '{}', '<>' ]```
 - ::input: ```null```
 - ::charsMax: ```1```
 - ::hover: ```{ icon: ':surround:', emoji: ':two_women_holding_hands:' }```
 - ::requireInput: ```true```: **Overridden**
+- ::autoIndent: ```true```: **Overridden**
 - ::initialize`()`
 - ::onConfirm`(@input)`
 - ::getPair`(input)`
@@ -1075,16 +1065,13 @@ vim-mode-plus version: 0.9.1
 
 ### DeleteSurround < Surround
 - command: `vim-mode-plus:delete-surround`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g s d</kbd>
 - ::pairChars: ```'[](){}'```
+- ::requireTarget: ```false```: **Overridden**
 - ::onConfirm`(@input)`: **Overridden**
 - ::getNewText`(text)`: **Overridden**
 
 ### ChangeSurround < DeleteSurround
 - command: `vim-mode-plus:change-surround`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g s c</kbd>
 - ::charsMax: ```2```: **Overridden**
 - ::char: ```null```
 - ::onConfirm`(input)`: `super(from)`: **Overridden**
@@ -1109,8 +1096,6 @@ vim-mode-plus version: 0.9.1
 
 ### SurroundWord < Surround
 - command: `vim-mode-plus:surround-word`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g s w</kbd>
 - ::target: ```'InnerWord'```: **Overridden**
 
 ### ToggleCase < TransformString
