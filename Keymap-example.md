@@ -1,5 +1,7 @@
 ### @t9md
 
+* keymap
+
 ```coffeescript
 # workspace
 'atom-workspace:not([mini])':
@@ -94,4 +96,20 @@
   'ctrl-l': 'pane:split-right'
   'ctrl-j': 'pane:split-down'
   'ctrl-g': 'core:cancel'
+```
+
+* config.cson excerpt
+
+```coffeescript
+  "vim-mode-plus":
+    useClipboardAsDefaultRegister: true
+    useSmartcaseForSearch: true
+    flashOnUndoRedo: true
+    setCursorToStartOfChangeOnUndoRedo: true
+    flashOnUndoRedoDuration: 150
+    stayOnYank: true
+    stayOnTransformString: true
+    showHoverOnOperate: true
+    showHoverSearchCounter: true
+    incrementalSearch: true
 ```
