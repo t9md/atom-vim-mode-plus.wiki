@@ -10,6 +10,13 @@ Like `j` and `k` but skipping blank character.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/950d5340c127ffcc441c9e61553346a345f68f19/img/atom-move-up-to-non-blank.gif)
 
+## Motion move-to-next-fold-start, move-to-previous-fold-start
+
+Move around fold startRow or endRow.  
+Also end version is available(`move-to-next-fold-end`, `move-to-previous-fold-end`).
+
+![](https://raw.githubusercontent.com/t9md/t9md/6c57b20380d99f4a747122781ad3766a5b9a09fe/img/atom-move-to-previous-fold-start.gif)
+
 ## Flash on undo and redo
 
 Red for deletion, green for addition and put cursor on start of change(atom's default is end of change)
