@@ -4,6 +4,12 @@ You can move between match with <kbd>tab</kbd> and <kbd>shift-tab</kdb>.
 
 ![gif](https://raw.githubusercontent.com/t9md/t9md/59ce4757d9d11c8d913efc972b58c18345fdbf06/img/vim-mode-plus/incremental-search.gif)
 
+## Motion move-up-to-non-blank, move-down-to-non-blank
+
+Like `j` and `k` but skipping blank character.
+
+![](https://raw.githubusercontent.com/t9md/t9md/950d5340c127ffcc441c9e61553346a345f68f19/img/atom-move-up-to-non-blank.gif)
+
 ## Flash on undo and redo
 
 Red for deletion, green for addition and put cursor on start of change(atom's default is end of change)
