@@ -55,8 +55,11 @@
 
 # non-insert
 'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  ']': 'vim-mode-plus:move-to-last-character-of-line'
-  '[': 'vim-mode-plus:move-to-first-character-of-line'
+  'g C': 'vim-mode-plus:camel-case'
+  'g k': 'vim-mode-plus:move-up-to-non-blank'
+  'g j': 'vim-mode-plus:move-down-to-non-blank'
+  '[': 'vim-mode-plus:move-to-previous-fold-start'
+  ']': 'vim-mode-plus:move-to-next-fold-start'
 
 # visual, operator-pending
 'atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode':
