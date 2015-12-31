@@ -1,6 +1,8 @@
 ### @t9md
 
-* keymap
+## keymap
+
+> Note: to edit keymap edit your keymap.cson via `Atom > Open Your Keymap` (full instructions available in the [atom docs](https://atom.io/docs/latest/using-atom-basic-customization#customizing-key-bindings))
 
 ```coffeescript
 # workspace
@@ -107,7 +109,7 @@
   'ctrl-g': 'core:cancel'
 ```
 
-* config.cson excerpt
+## config.cson excerpt
 
 ```coffeescript
   "vim-mode-plus":
