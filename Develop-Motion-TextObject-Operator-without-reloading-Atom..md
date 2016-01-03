@@ -14,6 +14,8 @@ I'll explain how to make your change effective without reloading Atom itself and
 3. replace `Main code` to whatever code you want to develop/enhance/change.
 e.g. whole content of `text-object.coffee`, `operator.coffee` or one of class like `MoveRight` in `motion.coffee`.
 
+4. Then execute `run-in-atom:run-in-atom` once. after that each time you save buffer your code is automatically reloaded!
+
 run-in-atom is package simply evaluate buffer's text in Chrome devTools.
 I use my local [fork](https://github.com/t9md/run-in-atom)
 
