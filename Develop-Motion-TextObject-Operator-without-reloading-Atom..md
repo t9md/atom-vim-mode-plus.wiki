@@ -1,4 +1,4 @@
-# Seamless development procedure
+# Seamless development process
 
 When you want to refactor/change/enhance some of vim-mode-plus's operator, text-object, motion..
 You need speedy feedback of result of your change.
