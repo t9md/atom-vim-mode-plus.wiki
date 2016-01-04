@@ -10,6 +10,14 @@ Like `j` and `k` but skipping blank character.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/950d5340c127ffcc441c9e61553346a345f68f19/img/atom-move-up-to-non-blank.gif)
 
+## Motion move-up-to-edge, move-down-to-edge
+
+Like `j` and `k` but only stop to edge column.  
+Unlike move-up-to-non-blank, it can stop on blank char as long as its length is one.
+And only stop on border row where next or previous row is blank.
+
+![](https://raw.githubusercontent.com/t9md/t9md/9703213f2ac19aae427c26323f056d9ab027577e/img/move-up-down-to-edge.gif)
+
 ## Motion move-to-next-fold-start, move-to-previous-fold-start
 
 Move around fold startRow or endRow.  
