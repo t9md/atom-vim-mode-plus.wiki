@@ -7,7 +7,7 @@ First define following function in your `init.coffee`
 ```coffeescript
 # init.coffee
 # -------------------------
-# General ervice comsumer factory
+# General service consumer factory
 getConsumer = (packageName, provider) ->
   (fn) ->
     atom.packages.onDidActivatePackage (pack) ->
