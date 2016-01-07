@@ -57,7 +57,9 @@ consumeVimModePlus ({Base}) ->
 
 ```
 
-## Advanced:
+## Advanced: move-up(down)-to-same-indent
+
+MoveUp/MoveDown to row which have same level of indentation.
 
 * keymap.cson
 
