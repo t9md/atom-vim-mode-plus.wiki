@@ -5,6 +5,8 @@ This page is tomb of TOM.
 What this mean?  
 I once created those TOM, but removed from main code by some reason.  
 
+If you want to try those TOM, refer [this how to](https://github.com/t9md/atom-vim-mode-plus/wiki/Extend-vmp-by-adding-your-own-Motion-TextObject-Operator).  
+
 # Motion.MoveUpToSameIndent
 
 ```coffeescript
