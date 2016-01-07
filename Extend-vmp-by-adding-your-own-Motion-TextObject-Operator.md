@@ -40,3 +40,17 @@ consumeVimModePlus ({Base}) ->
   MoveDown.registerCommand()
 
 ```
+
+All vim-mode-plus's commands must inherit Base directly or indirectly.
+above `registerCommand()` function is Base class's function.
+When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case** with prefixing `@commandPrefix`.  
+So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
+All the rest you have to do is set keymap for those commands.
+
+* `keymap.cson`
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  'j': 'vim-mode-plus-user:move-down'
+  'k': 'vim-mode-plus-user:move-up'
+```
