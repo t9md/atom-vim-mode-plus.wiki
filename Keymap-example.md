@@ -7,8 +7,6 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
 
 ## keymap
 
-
-
 ```coffeescript
 # workspace
 'atom-workspace:not([mini])':
@@ -38,7 +36,7 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
   'ctrl-w F': 'open-this:split-right'
 
   'g x': 'link:open'
-  'cmd-enter': 'paner:maximize'
+  'cmd-enter': 'vim-mode-plus:maximize-pane'
 
   'ctrl-g': 'vim-mode-plus:reset-normal-mode'
   'cmd-z': 'vim-mode-plus:toggle-fold'
@@ -64,15 +62,16 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
 'atom-text-editor.vim-mode-plus:not(.insert-mode)':
   'g C': 'vim-mode-plus:camel-case'
   
-  'g k': 'vim-mode-plus:move-up-to-non-blank'
-  'g j': 'vim-mode-plus:move-down-to-non-blank'
-  'ctrl-cmd-k': 'vim-mode-plus:move-up-to-non-blank'
-  'ctrl-cmd-j': 'vim-mode-plus:move-down-to-non-blank'
+  'ctrl-cmd-k': 'vim-mode-plus:move-up-to-edge'
+  'ctrl-cmd-j': 'vim-mode-plus:move-down-to-edge'
   
   '[': 'vim-mode-plus:move-to-previous-fold-start'
   ']': 'vim-mode-plus:move-to-next-fold-start'
   'ctrl-p': 'vim-mode-plus:move-to-previous-fold-start'
   'ctrl-n': 'vim-mode-plus:move-to-next-fold-start'
+
+  '(': 'vim-mode-plus:move-to-previous-fold-start-with-same-indent'
+  ')': 'vim-mode-plus:move-to-next-fold-start-with-same-indent'
 
 # visual, operator-pending
 'atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode':
