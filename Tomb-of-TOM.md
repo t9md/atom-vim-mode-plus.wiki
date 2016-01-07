@@ -3,7 +3,7 @@ Abbreviation of TextObject, Operator, Motion.
 
 This page is tomb of TOM.  
 What this mean?  
-I once created those TOM, but removed from main code by some reason(like I think its not useful).  
+I once created those TOM, but removed from main code by some reason.  
 
 # Motion.MoveUpToSameIndent
 
