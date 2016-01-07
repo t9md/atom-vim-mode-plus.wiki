@@ -23,6 +23,22 @@ consumeVimModePlus = getConsumer 'vim-mode-plus', 'provideVimModePlus'
 
 ## Simple moveUp/moveDown motion
 
+All vim-mode-plus's commands must inherit `Base` class directly or indirectly.  
+Above `registerCommand()` function is Base class's function.  
+When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case**ed by prefixing `@commandPrefix`.  
+So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
+All the rest you have to do is set keymap for those commands.  
+
+* keymap.cson
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  'j': 'vim-mode-plus-user:move-down'
+  'k': 'vim-mode-plus-user:move-up'
+```
+
+* init.coffee
+
 ```coffeescript
 consumeVimModePlus ({Base}) ->
   Motion = Base.getClass('Motion')
@@ -41,16 +57,45 @@ consumeVimModePlus ({Base}) ->
 
 ```
 
-All vim-mode-plus's commands must inherit `Base` class directly or indirectly.  
-Above `registerCommand()` function is Base class's function.  
-When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case**ed by prefixing `@commandPrefix`.  
-So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
-All the rest you have to do is set keymap for those commands.  
+## Advanced:
 
-* `keymap.cson`
+* keymap.cson
 
 ```coffeescript
 'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  'j': 'vim-mode-plus-user:move-down'
-  'k': 'vim-mode-plus-user:move-up'
+  '(': 'vim-mode-plus-user:move-up-to-same-indent'
+  ')': 'vim-mode-plus-user:move-down-to-same-indent'
+```
+
+* init.coffee
+
+```coffeescript
+consumeVimModePlus = getConsumer 'vim-mode-plus', 'provideVimModePlus'
+requireVimModePlus = (path) ->
+  packPath = atom.packages.resolvePackagePath('vim-mode-plus')
+  require "#{packPath}/lib/#{path}"
+
+consumeVimModePlus ({Base}) ->
+  _ = require 'underscore-plus'
+  {getIndentLevelForBufferRow} = requireVimModePlus './utils'
+
+  class MoveUpToSameIndent extends Base.getClass('MoveUpToNonBlank')
+    @commandPrefix: 'vim-mode-plus-user'
+    moveCursor: (cursor) ->
+      cursorRow = cursor.getBufferRow()
+      baseIndentLevel = getIndentLevelForBufferRow(@editor, cursorRow)
+      column = cursor.getBufferColumn()
+      @countTimes =>
+        newRow = _.detect @getScanRows(cursor), (row) =>
+          not @editor.isBufferRowBlank(row) and
+            getIndentLevelForBufferRow(@editor, row) is baseIndentLevel
+        if newRow?
+          cursor.setBufferPosition([newRow, column])
+
+  class MoveDownToSameIndent extends MoveUpToSameIndent
+    @extend()
+    direction: 'down'
+
+  MoveUpToSameIndent.registerCommand()
+  MoveDownToSameIndent.registerCommand()
 ```
