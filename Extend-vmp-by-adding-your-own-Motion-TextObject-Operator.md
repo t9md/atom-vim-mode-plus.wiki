@@ -100,6 +100,7 @@ consumeVimModePlus ({Base}) ->
 
   MoveUpToSameIndent.registerCommand()
   MoveDownToSameIndent.registerCommand()
+```
 
 ## Advanced release package for vmp plugn
 
