@@ -102,7 +102,7 @@ consumeVimModePlus ({Base}) ->
   MoveDownToSameIndent.registerCommand()
 ```
 
-## [Advanced] Releasing package as vmp plugn
+## [Advanced] Releasing package as vmp plugin
 
 If you think your custom operation is useful for many developer.  
 Let's release your enhancement as vmp plugin package.  
