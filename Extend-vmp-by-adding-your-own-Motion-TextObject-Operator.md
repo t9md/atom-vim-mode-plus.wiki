@@ -21,7 +21,7 @@ consumeVimModePlus = getConsumer 'vim-mode-plus', 'provideVimModePlus'
 
 # Example
 
-## Simple moveUp/moveDown motion
+## [Simple] moveUp/moveDown motion
 
 All vim-mode-plus's commands must inherit `Base` class directly or indirectly.  
 Above `registerCommand()` function is Base class's function.  
@@ -57,7 +57,7 @@ consumeVimModePlus ({Base}) ->
 
 ```
 
-## Advanced: move-up(down)-to-same-indent
+## [Advanced] move-up(down)-to-same-indent
 
 MoveUp/MoveDown to row which have same level of indentation.
 
@@ -102,7 +102,7 @@ consumeVimModePlus ({Base}) ->
   MoveDownToSameIndent.registerCommand()
 ```
 
-## Advanced release package for vmp plugn
+## [Advanced] Releasing package as vmp plugn
 
 If you think your custom operation is useful for many developer.  
 Let's release your enhancement as vmp plugin package.  
