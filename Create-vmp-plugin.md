@@ -74,6 +74,7 @@ You can see it by inheritance hierarchy in [[Operations]].
 
 - TextObject.Pair
 - Operator.TransformString
+- Operator.ActivateInsertMode
 - Motion.MoveToPositionByScope
 
 When you want to write plugin just adding minimum code, refer how above classes are used in vmp core.
