@@ -56,20 +56,20 @@ class MoveDown extends MoveUp
 
 `@extend()` for above call is `Base.extend()` class methods, which is used internally to notify `Base` class the event of inheritance since CoffeeScript don't have `inherited` hook like Ruby.
 
-Historically lots of work was done within this `@extend()` methods, but for now it only register class it self to vmp core registries which is where you can get all class of vmp via `Base.getClass(klassName)` method.
+Historically lots of work was done within this `@extend()` methods, but for now it only register class itself to vmp core registries which is where you can get all classes of vmp operations via `Base.getClass(klassName)` method.
 
-Within vmp core, this registries is used to share class across motion, text-object, operator.
+Within vmp core, this registries is used to share operation class across motion, text-object, operator.
 
 e.g.
-Get text-object `AAnyPair` from `MoveToPair` `%` commands motion.
+Get text-object `AAnyPair` from `MoveToPair`(`%` command) motion.
 
-As conclusion, you should not call `@extend()` in your plugin basically, but If you create general purpose class to be used by many of other plugin authors, you should call `@extend()` to register you class.
+As conclusion, you should not call `@extend()` in your plugin basically, but If you create general purpose class to be used by many of other plugin authors, you should call `@extend()` to register your class.
 
-[TODO] When plugin register its class via `Base.extend()`, how other plugin can know the timing of registration? I'll postpone this question to be KISS.
+[TODO] When plugin register its class via `Base.extend()`, how other plugin can know the timing of registration? I'll postpone this question until real situation to being KISS.
 
-# general purpose class
+# General purpose class
 
-Here is the of classes where lots of operation is derived from it.
+Here is the list of classes where lots of operation is derived from it.
 You can see it by inheritance hierarchy in [[Operations]].
 
 - TextObject.Pair
