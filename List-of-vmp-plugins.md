@@ -1,4 +1,5 @@
 Intentionally use `plugin` to distinguish vim-mode-plus package itself.
+Which link should I put here? Should use link to package on atom.io, use can jump to github repo from there.  
 
 # kind
 
@@ -12,16 +13,16 @@ Package not fall into operations package like adding ex-mode support.
 
 # Operations package
 
-### [move-to-symbols](https://github.com/t9md/atom-vim-mode-plus-move-to-symbols) by t9md
+### [move-to-symbols](https://atom.io/packages/vim-mode-plus-move-to-symbols) by t9md
 
 Provide motion to move around symbols provided by bundled symbols-view package.  
 Symbols are where you can move with `cmd-r` command.  
 
-### [jasmine-increase-focus](https://github.com/t9md/atom-vim-mode-plus-jasmine-increase-focus) by t9md
+### [jasmine-increase-focus](https://atom.io/packages/vim-mode-plus-jasmine-increase-focus) by t9md
 
 Provide operator to increase/decrease focus level text of jasmine spec.
 
-### [subword-movement](https://github.com/crshd/vim-mode-plus-subword-movement) by crshd
+### [subword-movement](https://atom.io/packages/vim-mode-plus-subword-movement) by crshd
 
 Provide motion and text-object for subword.
 
