@@ -1,5 +1,6 @@
-Intentionally use `plugin` to distinguish vim-mode-plus package itself.
-Which link should I put here? Should use link to package on atom.io, use can jump to github repo from there.  
+Intentionally use word **plugin** to distinguish vim-mode-plus package itself.
+
+Which link should I put here? Should **use link to package on atom.io** user can jump to github repo from there.  
 
 # kind
 
