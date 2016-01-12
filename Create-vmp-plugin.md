@@ -40,7 +40,7 @@ Its OK to use from vmp plugin and of course I did too, but If you make your plug
 
 ## What's is `@extend()` do I need to call in my plugin class?
 
-No you don't have to call it, and should not call it if you make your plugin's class is used by other class defined in different place.  
+No you don't have to call it, and should not call it if you want make your plugin's class available for other class defined in different place(in different plugin).  
 
 Let's take following `MoveDown` motion as example.
 
