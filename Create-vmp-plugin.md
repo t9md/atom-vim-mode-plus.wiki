@@ -1,7 +1,6 @@
-TODO
-
-
-
+See also
+- [[Extend vmp in init file]]
+- [[List of vmp plugins]]
 
 If you think your custom operation is useful for many developer.  
 Let's release your enhancement as vmp plugin package.  
@@ -24,3 +23,57 @@ Following code is example of `consumeVim` function in vmp plugin package.
     @subscribe MoveToPreviousSymbol.registerCommand()
     state.cachedTags = cachedTags
 ```
+
+# Note for plugin author
+
+## What function of vmp core you can safely depend on in your plugin?
+
+For very basic feature like `Base.registerCommand()`, `Base.getClass()` would be not likely to change.
+But I'm currently actively developing, refactoring vmp, I basically don't care what feature is used by plugin authors.
+Please understand until I get finished for refactoring work.  
+At the timing of this writing 2015.1.13, I believe it still take at least for 3 months from now. Yes till April 2015.  
+
+For the library such as `utils.coffee` or `selection-wrapper.coffee`.  
+I may change function name without notification(Of course I will not change without reason, and generally put note for issue or commit msg).  
+Again these library function is indented to be used within vmp core.  
+Its OK to use from vmp plugin and of course I did too, but If you make your plugin resilient from change of internal vmp, avoid depending too much of core function, instead copy&paste those function directly to your plugin file.  
+
+## What's is `@extend()` do I need to call in my plugin class?
+
+No you don't have to call it, and should not call it if you make your plugin's class is used by other class defined in different place.  
+
+Let's take following `MoveDown` motion as example.
+
+```coffeescript
+class MoveDown extends MoveUp
+  @extend()
+  linewise: true
+  amount: +1
+
+  move: (cursor) ->
+    moveCursorDown(cursor)
+```
+
+`@extend()` for above call is `Base.extend()` class methods, which is used internally to notify `Base` class the event of inheritance since CoffeeScript don't have `inherited` hook like Ruby.
+
+Historically lots of work was done within this `@extend()` methods, but for now it only register class it self to vmp core registries which is where you can get all class of vmp via `Base.getClass(klassName)` method.
+
+Within vmp core, this registries is used to share class across motion, text-object, operator.
+
+e.g.
+Get text-object `AAnyPair` from `MoveToPair` `%` commands motion.
+
+As conclusion, you should not call `@extend()` in your plugin basically, but If you create general purpose class to be used by many of other plugin authors, you should call `@extend()` to register you class.
+
+[TODO] When plugin register its class via `Base.extend()`, how other plugin can know the timing of registration? I'll postpone this question to be KISS.
+
+# general purpose class
+
+Here is the of classes where lots of operation is derived from it.
+You can see it by inheritance hierarchy in [[Operations]].
+
+- TextObject.Pair
+- Operator.TransformString
+- Motion.MoveToPositionByScope
+
+When you want to write plugin just adding minimum code, refer how above classes are used in vmp core.
