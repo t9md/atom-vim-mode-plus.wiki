@@ -1,3 +1,5 @@
+Intentionally use `plugin` to distinguish vim-mode-plus package itself.
+
 # kind
 
 ### Operations package
