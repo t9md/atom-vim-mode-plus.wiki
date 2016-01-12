@@ -38,7 +38,7 @@ I may change function name without notification(Of course I will not change with
 Again these library function is indented to be used within vmp core.  
 Its OK to use from vmp plugin and of course I did too, but If you make your plugin resilient from change of internal vmp, avoid depending too much of core function, instead copy&paste those function directly to your plugin file.  
 
-## What's is `@extend()` do I need to call in my plugin class?
+## What's is `@extend()`? Do I need to call in my plugin class?
 
 No you don't have to call it, and should not call it if you want make your plugin's class available for other class defined in different place(in different plugin).  
 
