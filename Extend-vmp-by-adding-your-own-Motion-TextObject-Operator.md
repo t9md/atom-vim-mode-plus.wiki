@@ -103,3 +103,5 @@ consumeVimModePlus ({Base}) ->
 ```
 
 ## [Advanced] Releasing package as vmp plugin
+
+[[Create vmp plugin]]
