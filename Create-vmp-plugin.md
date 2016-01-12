@@ -75,6 +75,6 @@ You can see it by inheritance hierarchy in [[Operations]].
 - TextObject.Pair
 - Operator.TransformString
 - Operator.ActivateInsertMode
-- Motion.MoveToPositionByScope
+- Motion.MoveToPositionByScope:  You can derive new scope based motion only by changing `scope` field.
 
 When you want to write plugin just adding minimum code, refer how above classes are used in vmp core.
