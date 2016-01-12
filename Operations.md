@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.14.0  
-*generated at 2016-01-07T17:22:54.692Z*
+vim-mode-plus version: 0.15.0-dev 
+*generated at 2016-01-12T18:45:33.530Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -42,12 +42,19 @@ vim-mode-plus version: 0.14.0
     - [MoveToNextWord](#movetonextword--motion)
       - [MoveToNextWholeWord](#movetonextwholeword--movetonextword)
     - [MoveToPair](#movetopair--motion)
+    - [MoveToPositionByScope](#movetopositionbyscope--motion)
+      - [MoveToPreviousNumber](#movetopreviousnumber--movetopositionbyscope)
+        - [MoveToNextNumber](#movetonextnumber--movetopreviousnumber)
+      - [MoveToPreviousString](#movetopreviousstring--movetopositionbyscope)
+        - [MoveToNextString](#movetonextstring--movetopreviousstring)
     - [MoveToPreviousFoldStart](#movetopreviousfoldstart--motion)
       - [MoveToNextFoldStart](#movetonextfoldstart--movetopreviousfoldstart)
       - [MoveToPreviousFoldEnd](#movetopreviousfoldend--movetopreviousfoldstart)
         - [MoveToNextFoldEnd](#movetonextfoldend--movetopreviousfoldend)
       - [MoveToPreviousFoldStartWithSameIndent](#movetopreviousfoldstartwithsameindent--movetopreviousfoldstart)
         - [MoveToNextFoldStartWithSameIndent](#movetonextfoldstartwithsameindent--movetopreviousfoldstartwithsameindent)
+      - [MoveToPreviousFunction](#movetopreviousfunction--movetopreviousfoldstart)
+        - [MoveToNextFunction](#movetonextfunction--movetopreviousfunction)
     - [MoveToPreviousParagraph](#movetopreviousparagraph--motion)
     - [MoveToPreviousWord](#movetopreviousword--motion)
       - [MoveToPreviousWholeWord](#movetopreviouswholeword--movetopreviousword)
@@ -87,6 +94,8 @@ vim-mode-plus version: 0.14.0
       - [InsertAfterEndOfLine](#insertafterendofline--activateinsertmode)
       - [InsertAtBeginningOfLine](#insertatbeginningofline--activateinsertmode)
       - [InsertAtLastInsert](#insertatlastinsert--activateinsertmode)
+      - [InsertAtPreviousFoldStart](#insertatpreviousfoldstart--activateinsertmode)
+        - [InsertAtNextFoldStart](#insertatnextfoldstart--insertatpreviousfoldstart)
     - [Delete](#delete--operator)
       - [DeleteLeft](#deleteleft--delete)
       - [DeleteRight](#deleteright--delete)
@@ -190,7 +199,6 @@ vim-mode-plus version: 0.14.0
         - [ASquareBracket](#asquarebracket--squarebracket)
         - [InnerSquareBracket](#innersquarebracket--squarebracket)
       - [Tag](#tag--pair)
-        - [ATag](#atag--tag)
         - [InnerTag](#innertag--tag)
     - [Paragraph](#paragraph--textobject)
       - [AParagraph](#aparagraph--paragraph)
@@ -220,7 +228,6 @@ vim-mode-plus version: 0.14.0
 
 ## Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::recordable: ```false```
 - ::repeated: ```false```
@@ -266,7 +273,6 @@ vim-mode-plus version: 0.14.0
 
 ### InsertMode < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`()`: `super`: **Overridden**
 
@@ -275,7 +281,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.insert-mode`: <kbd>ctrl-y</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::rowTranslation: ```-1```
 - ::getTextInScreenRange`(range)`
@@ -284,14 +289,12 @@ vim-mode-plus version: 0.14.0
 ### CopyFromLineBelow < CopyFromLineAbove
 - command: `vim-mode-plus:copy-from-line-below`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::rowTranslation: ```1```: **Overridden**
 
 ### InsertLastInserted < InsertMode
 - command: `vim-mode-plus:insert-last-inserted`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`
 
@@ -300,7 +303,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.insert-mode`: <kbd>ctrl-r</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: '"', emoji: '"' }```
 - ::requireInput: ```true```: **Overridden**
@@ -309,14 +311,12 @@ vim-mode-plus version: 0.14.0
 
 ### Misc < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`()`: `super`: **Overridden**
 
 ### MaximizePane < Misc
 - command: `vim-mode-plus:maximize-pane`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`
 
@@ -326,7 +326,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.insert-mode.replace`: <kbd>ctrl-h</kbd>
     - `atom-text-editor.vim-mode-plus.insert-mode.replace`: <kbd>backspace</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`
 
@@ -336,7 +335,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>o</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>O</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`
 
@@ -345,7 +343,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z a</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`
 
@@ -354,7 +351,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>u</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::flash`(ranges, klass, timeout)`
 - ::saveRangeAsMarker`(markers, range)`
@@ -369,13 +365,11 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>ctrl-r</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::mutate`()`: **Overridden**
 
 ### Motion < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`()`: `super`: **Overridden**
 - ::inclusive: ```false```
@@ -392,7 +386,6 @@ vim-mode-plus version: 0.14.0
 
 ### CurrentSelection < Motion
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::selectedRange: ```null```
 - ::initialize`()`
@@ -405,7 +398,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>f</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::backwards: ```false```
 - ::inclusive: ```true```: **Overridden**
@@ -423,7 +415,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>F</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::inclusive: ```false```: **Overridden**
 - ::backwards: ```true```: **Overridden**
@@ -434,7 +425,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>;</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::repeated: ```true```: **Overridden**
 - ::initialize`()`: **Overridden**
@@ -444,7 +434,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>,</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::isBackwards`()`: **Overridden**
 
@@ -453,7 +442,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>t</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::offset: ```1```: **Overridden**
 - ::find`()`: `super`: **Overridden**
@@ -464,7 +452,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>T</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::inclusive: ```false```: **Overridden**
 - ::backwards: ```true```: **Overridden**
@@ -475,7 +462,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>h</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>left</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveCursor`(cursor)`
 
@@ -486,7 +472,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>space</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>right</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::canWrapToNextLine`(cursor)`
 - ::moveCursor`(cursor)`
@@ -497,7 +482,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>0</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>home</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::defaultCount: ```null```: **Overridden**
 - ::moveCursor`(cursor)`
@@ -507,7 +491,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>e</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```null```
 - ::inclusive: ```true```: **Overridden**
@@ -519,7 +502,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>E</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```/\S+/```: **Overridden**
 
@@ -528,7 +510,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>^</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveCursor`(cursor)`
 
@@ -538,7 +519,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>+</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>enter</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::moveCursor`(cursor)`: `super`: **Overridden**
@@ -548,7 +528,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>\_</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::defaultCount: ```0```: **Overridden**
 - ::getCount`()`: **Overridden**
@@ -558,7 +537,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>-</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::moveCursor`(cursor)`: `super`: **Overridden**
@@ -568,7 +546,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g g</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::defaultCount: ```null```: **Overridden**
@@ -581,7 +558,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>G</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getDefaultRow`()`: **Overridden**
 
@@ -590,7 +566,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.with-count:not(.insert-mode)`: <kbd>%</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getRow`()`: **Overridden**
 
@@ -600,7 +575,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>$</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>end</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveCursor`(cursor)`
 
@@ -609,7 +583,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g \_</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::inclusive: ```true```: **Overridden**
 - ::skipTrailingWhitespace`(cursor)`
@@ -621,7 +594,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>\`</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireInput: ```true```: **Overridden**
 - ::hover: ```{ icon: ':move-to-mark:`', emoji: ':round_pushpin:`' }```
@@ -633,7 +605,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>'</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::hover: ```{ icon: ':move-to-mark:\'', emoji: ':round_pushpin:\'' }```: **Overridden**
@@ -643,7 +614,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>}</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveCursor`(cursor)`
 
@@ -652,7 +622,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>w</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```null```
 - ::getPoint`(cursor, options)`
@@ -665,7 +634,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>W</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```/^\s*$|\S+/```: **Overridden**
 
@@ -674,23 +642,54 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>%</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::inclusive: ```true```: **Overridden**
 - ::member: ```[ 'Parenthesis', 'CurlyBracket', 'SquareBracket' ]```
 - ::getPoint`(cursor)`
 - ::moveCursor`(cursor)`
 
+### MoveToPositionByScope < Motion
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'backward'```
+- ::scope: ```'.'```
+- ::moveCursor`(cursor)`
+
+### MoveToPreviousNumber < MoveToPositionByScope
+- command: `vim-mode-plus:move-to-previous-number`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'backward'```: **Overridden**
+- ::scope: ```'constant.numeric'```: **Overridden**
+
+### MoveToNextNumber < MoveToPreviousNumber
+- command: `vim-mode-plus:move-to-next-number`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'forward'```: **Overridden**
+
+### MoveToPreviousString < MoveToPositionByScope
+- command: `vim-mode-plus:move-to-previous-string`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'backward'```: **Overridden**
+- ::scope: ```'string.begin'```: **Overridden**
+
+### MoveToNextString < MoveToPreviousString
+- command: `vim-mode-plus:move-to-next-string`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'forward'```: **Overridden**
+
 ### MoveToPreviousFoldStart < Motion
 - command: `vim-mode-plus:move-to-previous-fold-start`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::which: ```'start'```
 - ::direction: ```'prev'```
 - ::initialize`()`
-- ::getFoldRowRanges`()`
+- ::getFoldRow`(which)`
 - ::getScanRows`(cursor)`
 - ::detectRow`(cursor)`
 - ::moveCursor`(cursor)`
@@ -698,35 +697,43 @@ vim-mode-plus version: 0.14.0
 ### MoveToNextFoldStart < MoveToPreviousFoldStart
 - command: `vim-mode-plus:move-to-next-fold-start`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'next'```: **Overridden**
 
 ### MoveToPreviousFoldEnd < MoveToPreviousFoldStart
 - command: `vim-mode-plus:move-to-previous-fold-end`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::which: ```'end'```: **Overridden**
 
 ### MoveToNextFoldEnd < MoveToPreviousFoldEnd
 - command: `vim-mode-plus:move-to-next-fold-end`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'next'```: **Overridden**
 
 ### MoveToPreviousFoldStartWithSameIndent < MoveToPreviousFoldStart
 - command: `vim-mode-plus:move-to-previous-fold-start-with-same-indent`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::detectRow`(cursor)`: **Overridden**
 
 ### MoveToNextFoldStartWithSameIndent < MoveToPreviousFoldStartWithSameIndent
 - command: `vim-mode-plus:move-to-next-fold-start-with-same-indent`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'next'```: **Overridden**
+
+### MoveToPreviousFunction < MoveToPreviousFoldStart
+- command: `vim-mode-plus:move-to-previous-function`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::direction: ```'prev'```: **Overridden**
+- ::detectRow`(cursor)`: **Overridden**
+
+### MoveToNextFunction < MoveToPreviousFunction
+- command: `vim-mode-plus:move-to-next-function`
+- @commandPrefix: ```'vim-mode-plus'```
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'next'```: **Overridden**
 
@@ -735,7 +742,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>{</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveCursor`(cursor)`
 
@@ -744,7 +750,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>b</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```null```
 - ::moveCursor`(cursor)`
@@ -754,13 +759,11 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>B</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```/^\s*$|\S+/```: **Overridden**
 
 ### MoveToRelativeLine < Motion
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::moveCursor`(cursor)`
@@ -768,7 +771,6 @@ vim-mode-plus version: 0.14.0
 
 ### MoveToRelativeLineWithMinimum < MoveToRelativeLine
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::min: ```0```
 - ::getCount`()`: `super`: **Overridden**
@@ -778,7 +780,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>H</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::scrolloff: ```2```
@@ -792,7 +793,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>L</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getRow`()`: **Overridden**
 
@@ -801,7 +801,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>M</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getRow`()`: **Overridden**
 
@@ -811,7 +810,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>k</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>up</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::amount: ```-1```
@@ -824,7 +822,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>j</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>down</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::amount: ```1```: **Overridden**
@@ -833,37 +830,33 @@ vim-mode-plus version: 0.14.0
 ### MoveUpToNonBlank < Motion
 - command: `vim-mode-plus:move-up-to-non-blank`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::linewise: ```true```: **Overridden**
 - ::direction: ```'up'```
 - ::moveCursor`(cursor)`
 - ::getScanRows`(cursor)`
-- ::isMovableColumn`(row, column)`
-- ::isBlankColumn`(row, column)`
-- ::isNonBlankColumn`(row, column)`
+- ::isMovablePoint`(point)`
+- ::isBlankPoint`(point)`
+- ::isNonBlankPoint`(point)`
 
 ### MoveDownToNonBlank < MoveUpToNonBlank
 - command: `vim-mode-plus:move-down-to-non-blank`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'down'```: **Overridden**
 
 ### MoveUpToEdge < MoveUpToNonBlank
 - command: `vim-mode-plus:move-up-to-edge`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'up'```: **Overridden**
-- ::isMovableColumn`(row, column)`: **Overridden**
-- ::isValidStoppableColumn`(row, column)`
-- ::isStoppableColumn`(row, column)`
+- ::isMovablePoint`(point)`: **Overridden**
+- ::isValidStoppablePoint`(point)`
+- ::isStoppablePoint`(point)`
 
 ### MoveDownToEdge < MoveUpToEdge
 - command: `vim-mode-plus:move-down-to-edge`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'down'```: **Overridden**
 
@@ -872,7 +865,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-f</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::coefficient: ```1```
 - ::initialize`()`
@@ -886,7 +878,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-b</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::coefficient: ```-1```: **Overridden**
 
@@ -895,7 +886,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-d</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::coefficient: ```0.5```: **Overridden**
 
@@ -904,13 +894,11 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-u</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::coefficient: ```-0.5```: **Overridden**
 
 ### SearchBase < Motion
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::saveCurrentSearch: ```true```
 - ::backwards: ```false```
@@ -934,7 +922,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>n</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::saveCurrentSearch: ```false```: **Overridden**
 - ::initialize`()`: `super`: **Overridden**
@@ -944,7 +931,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>N</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::isBackwards`()`: **Overridden**
 
@@ -953,7 +939,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>/</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireInput: ```true```: **Overridden**
 - ::confirmed: ```false```
@@ -972,7 +957,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>?</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::backwards: ```true```: **Overridden**
 
@@ -981,7 +965,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>*</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegex: ```null```
 - ::getInput`()`: **Overridden**
@@ -993,18 +976,15 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>#</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::backwards: ```true```: **Overridden**
 
 ### OperationAbortedError < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::constructor`(@message)`: **Overridden**
 
 ### Operator < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`()`: `super`: **Overridden**
 - ::recordable: ```true```: **Overridden**
@@ -1030,7 +1010,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>i</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireTarget: ```false```: **Overridden**
 - ::flashTarget: ```false```: **Overridden**
@@ -1048,7 +1027,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>R</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::submode: ```'replace'```: **Overridden**
 - ::repeatInsert`(selection, text)`: **Overridden**
@@ -1059,7 +1037,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>c</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>s</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireTarget: ```true```: **Overridden**
 - ::trackChange: ```true```: **Overridden**
@@ -1070,7 +1047,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>C</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
 
@@ -1079,7 +1055,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>s</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveRight'```: **Overridden**
 
@@ -1088,7 +1063,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>S</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveToRelativeLine'```: **Overridden**
 
@@ -1097,7 +1071,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>O</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`: `super`: **Overridden**
 - ::insertNewline`()`
@@ -1108,7 +1081,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>o</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::insertNewline`()`: **Overridden**
 
@@ -1117,7 +1089,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>a</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`: `super`: **Overridden**
 
@@ -1126,7 +1097,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>A</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`: `super`: **Overridden**
 
@@ -1135,7 +1105,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>I</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`: `super`: **Overridden**
 
@@ -1144,9 +1113,21 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>g i</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`: `super`: **Overridden**
+
+### InsertAtPreviousFoldStart < ActivateInsertMode
+- command: `vim-mode-plus:insert-at-previous-fold-start`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::motion: ```'MoveToPreviousFoldStart'```
+- ::execute`()`: `super`: **Overridden**
+
+### InsertAtNextFoldStart < InsertAtPreviousFoldStart
+- command: `vim-mode-plus:insert-at-next-fold-start`
+- @commandPrefix: ```'vim-mode-plus'```
+- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
+- ::motion: ```'MoveToNextFoldStart'```: **Overridden**
 
 ### Delete < Operator
 - command: `vim-mode-plus:delete`
@@ -1154,7 +1135,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>d</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>x</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':delete:', emoji: ':scissors:' }```
 - ::trackChange: ```true```: **Overridden**
@@ -1167,7 +1147,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>X</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveLeft'```: **Overridden**
 
@@ -1176,7 +1155,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>x</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveRight'```: **Overridden**
 
@@ -1185,7 +1163,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>D</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
 
@@ -1194,7 +1171,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-a</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireTarget: ```false```: **Overridden**
 - ::step: ```1```
@@ -1206,7 +1182,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-x</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::step: ```-1```: **Overridden**
 
@@ -1215,7 +1190,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g ctrl-a</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::step: ```1```
 - ::baseNumber: ```null```
@@ -1228,7 +1202,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g ctrl-x</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::step: ```-1```: **Overridden**
 
@@ -1237,7 +1210,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>J</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireTarget: ```false```: **Overridden**
 - ::execute`()`
@@ -1247,7 +1219,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>m</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':mark:', emoji: ':round_pushpin:' }```
 - ::requireInput: ```true```: **Overridden**
@@ -1260,7 +1231,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>P</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireTarget: ```false```: **Overridden**
 - ::location: ```'before'```
@@ -1275,7 +1245,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>p</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::location: ```'after'```: **Overridden**
 
@@ -1284,7 +1253,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>.</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireTarget: ```false```: **Overridden**
 - ::recordable: ```false```: **Overridden**
@@ -1295,7 +1263,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>r</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::input: ```null```
 - ::hover: ```{ icon: ':replace:', emoji: ':tractor:' }```
@@ -1308,7 +1275,6 @@ vim-mode-plus version: 0.14.0
 
 ### Select < Operator
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::flashTarget: ```false```: **Overridden**
 - ::recordable: ```false```: **Overridden**
@@ -1317,13 +1283,11 @@ vim-mode-plus version: 0.14.0
 ### SelectLatestChange < Select
 - command: `vim-mode-plus:select-latest-change`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'ALatestChange'```: **Overridden**
 
 ### TransformString < Operator
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::trackChange: ```true```: **Overridden**
 - ::stayOnLinewise: ```true```
@@ -1337,7 +1301,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g c</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':camel-case:', emoji: ':camel:' }```
 - ::getNewText`(text)`
@@ -1347,7 +1310,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g -</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':dash-case:', emoji: ':dash:' }```
 - ::getNewText`(text)`
@@ -1357,7 +1319,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>></kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':indent:', emoji: ':point_right:' }```
 - ::stayOnLinewise: ```false```: **Overridden**
@@ -1369,7 +1330,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>=</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':auto-indent:', emoji: ':open_hands:' }```: **Overridden**
 - ::indent`(s)`: **Overridden**
@@ -1379,7 +1339,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd><</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':outdent:', emoji: ':point_left:' }```: **Overridden**
 - ::indent`(s)`: **Overridden**
@@ -1389,7 +1348,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g J</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::input: ```''```
 - ::requireTarget: ```false```: **Overridden**
@@ -1401,7 +1359,6 @@ vim-mode-plus version: 0.14.0
 ### JoinByInput < JoinWithKeepingSpace
 - command: `vim-mode-plus:join-by-input`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':join:', emoji: ':couple:' }```
 - ::requireInput: ```true```: **Overridden**
@@ -1413,7 +1370,6 @@ vim-mode-plus version: 0.14.0
 ### JoinByInputWithKeepingSpace < JoinByInput
 - command: `vim-mode-plus:join-by-input-with-keeping-space`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::trim: ```false```: **Overridden**
 - ::join`(rows)`: **Overridden**
@@ -1424,7 +1380,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g u</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>u</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':lower-case:', emoji: ':point_down:' }```
 - ::getNewText`(text)`
@@ -1432,7 +1387,6 @@ vim-mode-plus version: 0.14.0
 ### MoveLineUp < TransformString
 - command: `vim-mode-plus:move-line-up`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'up'```
 - ::execute`()`: **Overridden**
@@ -1445,7 +1399,6 @@ vim-mode-plus version: 0.14.0
 ### MoveLineDown < MoveLineUp
 - command: `vim-mode-plus:move-line-down`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'down'```: **Overridden**
 - ::isMovable`(s)`: **Overridden**
@@ -1455,7 +1408,6 @@ vim-mode-plus version: 0.14.0
 ### ReplaceWithRegister < TransformString
 - command: `vim-mode-plus:replace-with-register`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':replace-with-register:', emoji: ':pencil:' }```
 - ::getNewText`(text)`
@@ -1463,14 +1415,12 @@ vim-mode-plus version: 0.14.0
 ### Reverse < TransformString
 - command: `vim-mode-plus:reverse`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::mutate`(s, setPoint)`: **Overridden**
 
 ### SnakeCase < TransformString
 - command: `vim-mode-plus:snake-case`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':snake-case:', emoji: ':snake:' }```
 - ::getNewText`(text)`
@@ -1478,7 +1428,6 @@ vim-mode-plus version: 0.14.0
 ### SplitString < TransformString
 - command: `vim-mode-plus:split-string`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':split-string:', emoji: ':hocho:' }```
 - ::requireInput: ```true```: **Overridden**
@@ -1489,7 +1438,6 @@ vim-mode-plus version: 0.14.0
 ### Surround < TransformString
 - command: `vim-mode-plus:surround`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pairs: ```[ [Object], [Object], [Object], [Object] ]```
 - ::input: ```null```
@@ -1506,7 +1454,6 @@ vim-mode-plus version: 0.14.0
 ### DeleteSurround < Surround
 - command: `vim-mode-plus:delete-surround`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pairChars: ```'[](){}'```
 - ::requireTarget: ```false```: **Overridden**
@@ -1516,7 +1463,6 @@ vim-mode-plus version: 0.14.0
 ### ChangeSurround < DeleteSurround
 - command: `vim-mode-plus:change-surround`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::charsMax: ```2```: **Overridden**
 - ::char: ```null```
@@ -1526,7 +1472,6 @@ vim-mode-plus version: 0.14.0
 ### ChangeSurroundAnyPair < ChangeSurround
 - command: `vim-mode-plus:change-surround-any-pair`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::charsMax: ```1```: **Overridden**
 - ::target: ```'AAnyPair'```: **Overridden**
@@ -1536,7 +1481,6 @@ vim-mode-plus version: 0.14.0
 ### DeleteSurroundAnyPair < DeleteSurround
 - command: `vim-mode-plus:delete-surround-any-pair`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::requireInput: ```false```: **Overridden**
 - ::target: ```'AAnyPair'```: **Overridden**
@@ -1544,7 +1488,6 @@ vim-mode-plus version: 0.14.0
 ### MapSurround < Surround
 - command: `vim-mode-plus:map-surround`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::mapRegExp: ```/\w+/g```
 - ::execute`()`: **Overridden**
@@ -1552,7 +1495,6 @@ vim-mode-plus version: 0.14.0
 ### SurroundWord < Surround
 - command: `vim-mode-plus:surround-word`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'InnerWord'```: **Overridden**
 
@@ -1562,7 +1504,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g ~</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>~</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':toggle-case:', emoji: ':clap:' }```
 - ::toggleCase`(char)`
@@ -1573,7 +1514,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>~</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```null```: **Overridden**
 - ::setPoint: ```false```: **Overridden**
@@ -1584,7 +1524,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g /</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':toggle-line-comments:', emoji: ':mute:' }```
 - ::stayOption: ```{ asMarker: true }```
@@ -1596,7 +1535,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g U</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>U</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':upper-case:', emoji: ':point_up:' }```
 - ::getNewText`(text)`
@@ -1606,7 +1544,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>y</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::hover: ```{ icon: ':yank:', emoji: ':clipboard:' }```
 - ::trackChange: ```true```: **Overridden**
@@ -1618,19 +1555,16 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>Y</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::target: ```'MoveToRelativeLine'```: **Overridden**
 
 ### OperatorError < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`(@message)`: **Overridden**
 
 ### Scroll < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`()`: `super`: **Overridden**
 - ::scrolloff: ```2```
@@ -1641,9 +1575,7 @@ vim-mode-plus version: 0.14.0
 - ::getCursorPixel`()`
 
 ### ScrollCursor < Scroll
-- command: `vim-mode-plus:scroll-cursor`
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::execute`()`
 - ::moveToFirstCharacterOfLine`()`
@@ -1654,7 +1586,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z -</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::isScrollable`()`
 - ::getScrollTop`()`
@@ -1664,7 +1595,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z b</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveToFirstCharacterOfLine: ```null```: **Overridden**
 
@@ -1673,7 +1603,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z .</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::isScrollable`()`
 - ::getScrollTop`()`
@@ -1683,7 +1612,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z z</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveToFirstCharacterOfLine: ```null```: **Overridden**
 
@@ -1692,7 +1620,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z enter</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::isScrollable`()`
 - ::getScrollTop`()`
@@ -1702,7 +1629,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z t</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::moveToFirstCharacterOfLine: ```null```: **Overridden**
 
@@ -1711,7 +1637,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z s</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'left'```
 - ::execute`()`
@@ -1721,7 +1646,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z e</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'right'```: **Overridden**
 - ::execute`()`: **Overridden**
@@ -1731,7 +1655,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-e</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'down'```
 - ::execute`()`
@@ -1742,13 +1665,11 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-y</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::direction: ```'up'```: **Overridden**
 
 ### TextObject < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::constructor`()`: `super`: **Overridden**
 - ::isInner`()`
@@ -1758,7 +1679,6 @@ vim-mode-plus version: 0.14.0
 
 ### CurrentLine < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::selectTextObject`(selection)`
 
@@ -1767,7 +1687,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a l</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerCurrentLine < CurrentLine
@@ -1775,12 +1694,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i l</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Entire < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::selectTextObject`(selection)`
 
@@ -1789,7 +1706,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a e</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerEntire < Entire
@@ -1797,14 +1713,13 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i e</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Fold < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
-- ::getFoldRowRangeForBufferRow`(bufferRow)`
+- ::adjustRowRange`(_arg)`
+- ::getFoldRowRangesContainsForRow`(row)`
 - ::selectTextObject`(selection)`
 
 ### AFold < Fold
@@ -1812,28 +1727,21 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a z</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Function < Fold
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
-- ::indentScopedLanguages: ```[ 'python', 'coffee' ]```
 - ::omittingClosingCharLanguages: ```[ 'go' ]```
 - ::initialize`()`
-- ::getScopesForRow`(row)`
-- ::isFunctionScope`(scope)`
-- ::isIncludeFunctionScopeForRow`(row)`
-- ::getFoldRowRangeForBufferRow`(bufferRow)`: **Overridden**
-- ::adjustRowRange`(startRow, endRow)`
+- ::getFoldRowRangesContainsForRow`(row)`: **Overridden**
+- ::adjustRowRange`(rowRange)`: **Overridden**
 
 ### AFunction < Function
 - command: `vim-mode-plus:a-function`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a f</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerFunction < Function
@@ -1841,7 +1749,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i f</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerFold < Fold
@@ -1849,12 +1756,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i z</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### LatestChange < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getRange`()`
 - ::selectTextObject`(selection)`
@@ -1864,7 +1769,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a c</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerLatestChange < LatestChange
@@ -1872,12 +1776,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i c</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Pair < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::allowNextLine: ```false```
 - ::enclosed: ```true```
@@ -1894,7 +1796,6 @@ vim-mode-plus version: 0.14.0
 
 ### AngleBracket < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '<', '>' ]```: **Overridden**
 
@@ -1904,7 +1805,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a <</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a ></kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerAngleBracket < AngleBracket
@@ -1913,12 +1813,10 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i <</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i ></kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### AnyPair < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::member: ```[ 'DoubleQuote',
   'SingleQuote',
@@ -1938,12 +1836,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a s</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### AnyQuote < AnyPair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::enclosed: ```false```: **Overridden**
 - ::member: ```[ 'DoubleQuote', 'SingleQuote', 'BackTick' ]```: **Overridden**
@@ -1954,7 +1850,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a q</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerAnyQuote < AnyQuote
@@ -1962,7 +1857,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i q</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerAnyPair < AnyPair
@@ -1970,12 +1864,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i s</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### BackTick < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '`', '`' ]```: **Overridden**
 - ::enclosed: ```false```: **Overridden**
@@ -1985,7 +1877,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a \`</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerBackTick < BackTick
@@ -1993,12 +1884,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i \`</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### CurlyBracket < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '{', '}' ]```: **Overridden**
 - ::allowNextLine: ```true```: **Overridden**
@@ -2010,7 +1899,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a }</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a B</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerCurlyBracket < CurlyBracket
@@ -2020,12 +1908,10 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i }</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i B</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### DoubleQuote < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '"', '"' ]```: **Overridden**
 - ::enclosed: ```false```: **Overridden**
@@ -2035,7 +1921,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a "</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerDoubleQuote < DoubleQuote
@@ -2043,12 +1928,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i "</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Parenthesis < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '(', ')' ]```: **Overridden**
 - ::allowNextLine: ```true```: **Overridden**
@@ -2060,7 +1943,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a )</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a b</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerParenthesis < Parenthesis
@@ -2070,12 +1952,10 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i )</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i b</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### SingleQuote < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '\'', '\'' ]```: **Overridden**
 - ::enclosed: ```false```: **Overridden**
@@ -2085,7 +1965,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a '</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerSingleQuote < SingleQuote
@@ -2093,12 +1972,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i '</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### SquareBracket < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '[', ']' ]```: **Overridden**
 - ::allowNextLine: ```true```: **Overridden**
@@ -2109,7 +1986,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a [</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a ]</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerSquareBracket < SquareBracket
@@ -2118,32 +1994,22 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i [</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i ]</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Tag < Pair
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::pair: ```[ '>', '<' ]```: **Overridden**
-
-### ATag < Tag
-- command: `vim-mode-plus:a-tag`
-- @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
-- @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerTag < Tag
 - command: `vim-mode-plus:inner-tag`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i t</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Paragraph < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getStartRow`(startRow, fn)`
 - ::getEndRow`(startRow, fn)`
@@ -2156,12 +2022,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a p</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Comment < Paragraph
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getRange`(startRow)`: **Overridden**
 
@@ -2170,7 +2034,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a /</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerComment < Comment
@@ -2178,12 +2041,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i /</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Indentation < Paragraph
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::getRange`(startRow)`: **Overridden**
 
@@ -2192,7 +2053,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a i</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerIndentation < Indentation
@@ -2200,7 +2060,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i i</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerParagraph < Paragraph
@@ -2208,23 +2067,20 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i p</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### Word < TextObject
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::selectTextObject`(selection)`
 - ::selectInner`(selection, wordRegex)`
-- ::selectA`(selection)`
+- ::selectA`(selection, wordRegex)`
 
 ### AWord < Word
 - command: `vim-mode-plus:a-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a w</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerWord < Word
@@ -2232,12 +2088,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i w</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### WholeWord < Word
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 - ::wordRegExp: ```/\S+/```
 - ::selectInner`(s, wordRegex)`: **Overridden**
@@ -2247,7 +2101,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a W</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### InnerWholeWord < WholeWord
@@ -2255,12 +2108,10 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i W</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - @subscriptions: ```CompositeDisposable { disposables: [Object] }```
 
 ### VisualBlockwise < Base
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::constructor`()`: `super`: **Overridden**
 - ::initialize`()`
 - ::eachSelection`(fn)`
@@ -2279,7 +2130,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>D</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::delegateTo: ```'DeleteToLastCharacterOfLine'```
 - ::initialize`()`: **Overridden**
 - ::execute`()`
@@ -2289,7 +2139,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>C</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::recordable: ```true```: **Overridden**
 - ::delegateTo: ```'ChangeToLastCharacterOfLine'```: **Overridden**
 - ::getCheckpoint`()`
@@ -2300,7 +2149,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>I</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::delegateTo: ```'ActivateInsertMode'```
 - ::recordable: ```true```: **Overridden**
 - ::after: ```false```
@@ -2313,7 +2161,6 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>A</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::after: ```true```: **Overridden**
 
 ### BlockwiseMoveDown < VisualBlockwise
@@ -2322,7 +2169,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>j</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>down</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::direction: ```'Below'```
 - ::isExpanding`()`
 - ::execute`()`
@@ -2333,7 +2179,6 @@ vim-mode-plus version: 0.14.0
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>k</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>up</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::direction: ```'Above'```: **Overridden**
 
 ### BlockwiseOtherEnd < VisualBlockwise
@@ -2341,15 +2186,12 @@ vim-mode-plus version: 0.14.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>o</kbd>
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::execute`()`
 
 ### BlockwiseRestoreCharacterwise < VisualBlockwise
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::execute`()`
 
 ### BlockwiseSelect < VisualBlockwise
 - @commandPrefix: ```'vim-mode-plus'```
-- @reset`()`
 - ::execute`()`
