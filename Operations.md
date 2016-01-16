@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.16.0-dev  
-*generated at 2016-01-12T18:48:50.469Z*
+vim-mode-plus version: 0.16.0  
+*generated at 2016-01-16T17:29:10.347Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -39,6 +39,7 @@ vim-mode-plus version: 0.16.0-dev
     - [MoveToMark](#movetomark--motion)
       - [MoveToMarkLine](#movetomarkline--movetomark)
     - [MoveToNextParagraph](#movetonextparagraph--motion)
+      - [MoveToPreviousParagraph](#movetopreviousparagraph--movetonextparagraph)
     - [MoveToNextWord](#movetonextword--motion)
       - [MoveToNextWholeWord](#movetonextwholeword--movetonextword)
     - [MoveToPair](#movetopair--motion)
@@ -55,7 +56,6 @@ vim-mode-plus version: 0.16.0-dev
         - [MoveToNextFoldStartWithSameIndent](#movetonextfoldstartwithsameindent--movetopreviousfoldstartwithsameindent)
       - [MoveToPreviousFunction](#movetopreviousfunction--movetopreviousfoldstart)
         - [MoveToNextFunction](#movetonextfunction--movetopreviousfunction)
-    - [MoveToPreviousParagraph](#movetopreviousparagraph--motion)
     - [MoveToPreviousWord](#movetopreviousword--motion)
       - [MoveToPreviousWholeWord](#movetopreviouswholeword--movetopreviousword)
     - [MoveToRelativeLine](#movetorelativeline--motion)
@@ -69,6 +69,7 @@ vim-mode-plus version: 0.16.0-dev
       - [MoveDownToNonBlank](#movedowntononblank--moveuptononblank)
       - [MoveUpToEdge](#moveuptoedge--moveuptononblank)
         - [MoveDownToEdge](#movedowntoedge--moveuptoedge)
+    - [NullMotion](#nullmotion--motion)
     - [ScrollFullScreenDown](#scrollfullscreendown--motion)
       - [ScrollFullScreenUp](#scrollfullscreenup--scrollfullscreendown)
       - [ScrollHalfScreenDown](#scrollhalfscreendown--scrollfullscreendown)
@@ -357,11 +358,10 @@ vim-mode-plus version: 0.16.0-dev
 - ::countTimes`(fn)`
 
 ### CurrentSelection < Motion
-- ::selectedRange: ```null```
-- ::initialize`()`
+- ::selectionExtent: ```null```
 - ::execute`()`: **Overridden**
 - ::select`()`: **Overridden**
-- ::selectCharacters`()`
+- ::replaySelection`()`
 
 ### Find < Motion
 - command: `vim-mode-plus:find`
@@ -539,7 +539,16 @@ vim-mode-plus version: 0.16.0-dev
 - command: `vim-mode-plus:move-to-next-paragraph`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>}</kbd>
+- ::direction: ```'next'```
+- ::getPoint`(cursor)`
 - ::moveCursor`(cursor)`
+
+### MoveToPreviousParagraph < MoveToNextParagraph
+- command: `vim-mode-plus:move-to-previous-paragraph`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>{</kbd>
+- ::direction: ```'previous'```: **Overridden**
+- ::moveCursor`(cursor)`: **Overridden**
 
 ### MoveToNextWord < Motion
 - command: `vim-mode-plus:move-to-next-word`
@@ -629,12 +638,6 @@ vim-mode-plus version: 0.16.0-dev
 - command: `vim-mode-plus:move-to-next-function`
 - ::direction: ```'next'```: **Overridden**
 
-### MoveToPreviousParagraph < Motion
-- command: `vim-mode-plus:move-to-previous-paragraph`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>{</kbd>
-- ::moveCursor`(cursor)`
-
 ### MoveToPreviousWord < Motion
 - command: `vim-mode-plus:move-to-previous-word`
   - keymaps
@@ -723,6 +726,10 @@ vim-mode-plus version: 0.16.0-dev
 ### MoveDownToEdge < MoveUpToEdge
 - command: `vim-mode-plus:move-down-to-edge`
 - ::direction: ```'down'```: **Overridden**
+
+### NullMotion < Motion
+- ::select`()`: **Overridden**
+- ::execute`()`: **Overridden**
 
 ### ScrollFullScreenDown < Motion
 - command: `vim-mode-plus:scroll-full-screen-down`
@@ -832,13 +839,13 @@ vim-mode-plus version: 0.16.0-dev
 - ::trackChange: ```false```
 - ::requireTarget: ```true```: **Overridden**
 - ::setMarkForChange`(_arg)`
-- ::haveSomeSelection`()`
 - ::needFlash`()`
 - ::needTrackChange`()`
 - ::needStay`()`
+- ::markSelectedBufferRange`()`
 - ::observeSelectAction`()`
 - ::setTarget`(@target)`
-- ::selectTarget`(force)`
+- ::selectTarget`()`
 - ::setTextToRegister`(text)`
 - ::flash`(ranges)`
 - ::preservePoints`(_arg)`
@@ -948,7 +955,6 @@ vim-mode-plus version: 0.16.0-dev
 - ::hover: ```{ icon: ':delete:', emoji: ':scissors:' }```
 - ::trackChange: ```true```: **Overridden**
 - ::flashTarget: ```false```: **Overridden**
-- ::ensureCursorNotPastEOF`(s)`
 - ::execute`()`
 
 ### DeleteLeft < Delete
@@ -1365,8 +1371,10 @@ vim-mode-plus version: 0.16.0-dev
 
 ### TextObject < Base
 - ::constructor`()`: `super`: **Overridden**
+- ::allowSubmodeChange: ```true```
 - ::isInner`()`
 - ::isA`()`
+- ::isAllowSubmodeChange`()`
 - ::isLinewise`()`
 - ::select`()`
 
@@ -1443,6 +1451,7 @@ vim-mode-plus version: 0.16.0-dev
 
 ### Pair < TextObject
 - ::allowNextLine: ```false```
+- ::allowSubmodeChange: ```false```: **Overridden**
 - ::enclosed: ```true```
 - ::pair: ```null```
 - ::getPairState`(pair, matchText, range)`
