@@ -109,7 +109,6 @@ consumeVimModePlus ({Base}) ->
 ## [Advanced] TransformString by external command
 
 By extending TransformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
-In following example,
 
 ```coffeescript
 consumeVimModePlus ({Base}) ->
@@ -137,6 +136,20 @@ consumeVimModePlus ({Base}) ->
   ]
 
   TransformStringBySelectList = Base.getClass('TransformStringBySelectList')
+
+  # I like shorter name, so aliasing it. by _.extend()ing it
+  aliasTable = {
+    'CamelCase': 'Camelize'
+    'DashCase': 'Dasherize'
+    'SnakeCase': 'Underscore'
+    'LowerCase': 'Lower'
+    'UpperCase': 'Upper'
+    'ToggleCase': 'Toggle'
+    'TitleCase': 'Titlize'
+    'IncrementNumber': 'Increment'
+    'DecrementNumber': 'Decrement'
+  }
+  _.extend(TransformtStringBySelectList::displayNameTable, aliasTable)
 
   for transformer in userTransformers
     transformer.commandPrefix = 'vim-mode-plus-user'
