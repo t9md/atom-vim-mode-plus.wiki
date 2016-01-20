@@ -30,3 +30,44 @@ class MoveDownToSameIndent extends MoveUpToSameIndent
   @extend()
   direction: 'down'
 ```
+
+# Operator.TransformStringByInput
+
+Removed in favor of TransformStringBySelectList
+
+```coffeescript
+class TransformStringByInput extends TransformString
+  @extend()
+  requireInput: true
+  requireTarget: true
+
+  transformingTable:
+    'c': "CamelCase"
+    '-': "DashCase"
+    '_': "SnakeCase"
+    'u': "LowerCase"
+    'U': "UpperCase"
+    '~': "ToggleCase"
+    '%': "EncodeUriComponent"
+    '@': "DecodeUriComponent" # FIXME for better nemonic
+
+  initialize: ->
+    @onDidSetTarget =>
+      @focusInput()
+
+  getNewText: (text) ->
+    operationName = @transformingTable[@input]
+    if operationName
+      operation = @new operationName
+      operation.getNewText(text)
+    else
+      text
+
+class TransformWordByInput extends TransformStringByInput
+  @extend()
+  target: "InnerWord"
+
+class TransformSmartWordByInput extends TransformStringByInput
+  @extend()
+  target: "InnerSmartWord"
+```
