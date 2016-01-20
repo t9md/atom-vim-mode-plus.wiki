@@ -106,9 +106,9 @@ consumeVimModePlus ({Base}) ->
 
 [[Create vmp plugin]]
 
-## [Advanced] TransformString by external commands
+## [Advanced] TransformString by external command
 
-By extending TranformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
+By extending TransformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
 In following example,
 
 ```coffeescript
