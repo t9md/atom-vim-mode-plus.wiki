@@ -1,3 +1,5 @@
+This is a bit old information, since I stopped to put feature note on this note.
+
 # New Features
 
 - Operator

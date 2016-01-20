@@ -25,7 +25,7 @@ consumeVimModePlus = getConsumer 'vim-mode-plus', 'provideVimModePlus'
 
 All vim-mode-plus's commands must inherit `Base` class directly or indirectly.  
 Above `registerCommand()` function is Base class's function.  
-When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case**ed by prefixing `@commandPrefix`.  
+When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case** string by prefixing `@commandPrefix`.  
 So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
 All the rest you have to do is set keymap for those commands.  
 
@@ -105,3 +105,44 @@ consumeVimModePlus ({Base}) ->
 ## [Advanced] Releasing package as vmp plugin
 
 [[Create vmp plugin]]
+
+## [Advanced] TransformString by external commands
+
+By extending TranformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
+In following example,
+
+```coffeescript
+consumeVimModePlus ({Base}) ->
+  TransformStringByExternalCommand = Base.getClass('TransformStringByExternalCommand')
+
+  class Sort extends TransformStringByExternalCommand
+    command: 'sort'
+
+  class SortNumerical extends Sort
+    command: 'sort'
+    args: ['-n']
+
+  class ReverseSort extends SortNumerical
+    args: ['-r']
+
+  class ReverseSortNumerical extends ReverseSort
+    args: ['-rn']
+
+  class CoffeeCompile extends TransformStringByExternalCommand
+    command: 'coffee'
+    args: ['-csb', '--no-header']
+
+  userTransformers = [
+    Sort, SortNumerical, ReverseSort, ReverseSortNumerical, CoffeeCompile
+  ]
+
+  TransformStringBySelectList = Base.getClass('TransformStringBySelectList')
+
+  for transformer in userTransformers
+    transformer.commandPrefix = 'vim-mode-plus-user'
+    transformer.registerCommand()
+
+    # Push user transformer to transformers so that I can choose my transformers
+    # via transform-string-by-select-list command.
+    TransformStringBySelectList::transformers.push(transformer)
+```
