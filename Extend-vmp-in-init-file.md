@@ -140,14 +140,16 @@ consumeVimModePlus ({Base}) ->
   # I like shorter name, so aliasing it. by _.extend()ing it
   aliasTable = {
     'CamelCase': 'Camelize'
-    'DashCase': 'Dasherize'
-    'SnakeCase': 'Underscore'
+    'DashCase': 'Dasherize -'
+    'SnakeCase': 'Underscore _'
     'LowerCase': 'Lower'
     'UpperCase': 'Upper'
     'ToggleCase': 'Toggle'
     'TitleCase': 'Titlize'
-    'IncrementNumber': 'Increment'
-    'DecrementNumber': 'Decrement'
+    'IncrementNumber': 'Increment ++'
+    'DecrementNumber': 'Decrement --'
+    'EncodeUriComponent': 'Encode URI Component %'
+    'DecodeUriComponent': 'Decode URI Component %%'
   }
   _.extend(TransformtStringBySelectList::displayNameTable, aliasTable)
 
