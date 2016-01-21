@@ -134,30 +134,15 @@ consumeVimModePlus ({Base}) ->
   userTransformers = [
     Sort, SortNumerical, ReverseSort, ReverseSortNumerical, CoffeeCompile
   ]
-
   TransformStringBySelectList = Base.getClass('TransformStringBySelectList')
-
-  # I like shorter name, so aliasing it. by _.extend()ing it
-  aliasTable = {
-    'CamelCase': 'Camelize'
-    'DashCase': 'Dasherize -'
-    'SnakeCase': 'Underscore _'
-    'LowerCase': 'Lower'
-    'UpperCase': 'Upper'
-    'ToggleCase': 'Toggle'
-    'TitleCase': 'Titlize'
-    'IncrementNumber': 'Increment ++'
-    'DecrementNumber': 'Decrement --'
-    'EncodeUriComponent': 'Encode URI Component %'
-    'DecodeUriComponent': 'Decode URI Component %%'
-  }
-  _.extend(TransformtStringBySelectList::displayNameTable, aliasTable)
-
   for transformer in userTransformers
     transformer.commandPrefix = 'vim-mode-plus-user'
     transformer.registerCommand()
-
     # Push user transformer to transformers so that I can choose my transformers
     # via transform-string-by-select-list command.
     TransformStringBySelectList::transformers.push(transformer)
+
+  # Simplify displayName of IncrementNumber and DecrementNumber
+  Base.getClass('IncrementNumber')::displayName = '++'
+  Base.getClass('DecrementNumber')::displayName = '--'
 ```
