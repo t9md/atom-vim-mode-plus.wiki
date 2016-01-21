@@ -130,6 +130,8 @@ consumeVimModePlus ({Base}) ->
   class CoffeeCompile extends TransformStringByExternalCommand
     command: 'coffee'
     args: ['-csb', '--no-header']
+    getNewText: (text) ->
+      @input.shift().replace(/\n$/, '')
 
   userTransformers = [
     Sort, SortNumerical, ReverseSort, ReverseSortNumerical, CoffeeCompile
