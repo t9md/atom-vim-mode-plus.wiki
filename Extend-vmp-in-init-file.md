@@ -144,7 +144,7 @@ consumeVimModePlus ({Base}) ->
     # via transform-string-by-select-list command.
     TransformStringBySelectList::transformers.push(transformer)
 
-  # Simplify displayName of IncrementNumber and DecrementNumber
-  Base.getClass('IncrementNumber').displayName = '++'
-  Base.getClass('DecrementNumber').displayName = '--'
+  # Just for demonstration, Simplify IncrementNumber and DecrementNumber
+  Base.getClass('IncrementNumber')::displayName = '++'
+  Base.getClass('DecrementNumber')::displayName = '--'
 ```
