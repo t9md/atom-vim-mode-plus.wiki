@@ -27,6 +27,10 @@ Provide operator to increase/decrease focus level text of jasmine spec.
 
 Provide motion and text-object for subword.
 
+### [replace-with-execution](https://atom.io/packages/vim-mode-plus-replace-with-execution) by t9md
+
+Replace selected text with the result of stdout of execution.  
+
 # Other package
 
 ### [ex-mode](https://github.com/t9md/atom-vim-mode-plus-ex-mode) by t9md
