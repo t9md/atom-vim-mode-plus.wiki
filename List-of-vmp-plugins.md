@@ -31,6 +31,11 @@ Provide motion and text-object for subword.
 
 Replace selected text with the result of stdout of execution.  
 
+### [move-selected-text](https://atom.io/packages/vim-mode-plus-move-selected-text) by t9md
+
+Move selected text like object.  
+Feature migration from [vim-textmanip](https://github.com/t9md/vim-textmanip) plugin for pure Vim.  
+
 # Other package
 
 ### [ex-mode](https://github.com/t9md/atom-vim-mode-plus-ex-mode) by t9md
