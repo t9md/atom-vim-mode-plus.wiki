@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.18.0  
-*generated at 2016-01-22T17:35:45.819Z*
+vim-mode-plus version: 0.20.0  
+*generated at 2016-02-13T13:53:07.135Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -69,7 +69,6 @@ vim-mode-plus version: 0.18.0
       - [MoveDownToNonBlank](#movedowntononblank--moveuptononblank)
       - [MoveUpToEdge](#moveuptoedge--moveuptononblank)
         - [MoveDownToEdge](#movedowntoedge--moveuptoedge)
-    - [NullMotion](#nullmotion--motion)
     - [ScrollFullScreenDown](#scrollfullscreendown--motion)
       - [ScrollFullScreenUp](#scrollfullscreenup--scrollfullscreendown)
       - [ScrollHalfScreenDown](#scrollhalfscreendown--scrollfullscreendown)
@@ -127,8 +126,6 @@ vim-mode-plus version: 0.18.0
         - [JoinByInput](#joinbyinput--joinwithkeepingspace)
           - [JoinByInputWithKeepingSpace](#joinbyinputwithkeepingspace--joinbyinput)
       - [LowerCase](#lowercase--transformstring)
-      - [MoveLineUp](#movelineup--transformstring)
-        - [MoveLineDown](#movelinedown--movelineup)
       - [ReplaceWithRegister](#replacewithregister--transformstring)
       - [Reverse](#reverse--transformstring)
       - [SnakeCase](#snakecase--transformstring)
@@ -237,8 +234,6 @@ vim-mode-plus version: 0.18.0
     - [BlockwiseMoveDown](#blockwisemovedown--visualblockwise)
       - [BlockwiseMoveUp](#blockwisemoveup--blockwisemovedown)
     - [BlockwiseOtherEnd](#blockwiseotherend--visualblockwise)
-    - [BlockwiseRestoreCharacterwise](#blockwiserestorecharacterwise--visualblockwise)
-    - [BlockwiseSelect](#blockwiseselect--visualblockwise)
 
 ## Base
 - ::recordable: ```false```
@@ -259,10 +254,10 @@ vim-mode-plus version: 0.18.0
 - ::onDidCancelSearch`()`
 - ::onDidUnfocusSearch`()`
 - ::onDidCommandSearch`()`
-- ::onWillSelect`()`
-- ::onDidSelect`()`
+- ::onWillSelectTarget`()`
+- ::onDidSelectTarget`()`
 - ::onDidSetTarget`()`
-- ::onDidOperationFinish`()`
+- ::onDidFinishOperation`()`
 - ::subscribe`()`
 - ::isMode`()`
 - ::isComplete`()`
@@ -274,6 +269,7 @@ vim-mode-plus version: 0.18.0
 - ::getCount`()`
 - ::isDefaultCount`()`
 - ::isCountSpecified`()`
+- ::countTimes`(fn)`
 - ::activateMode`(mode, submode)`
 - ::addHover`(text, _arg)`
 - ::new`(klassName, properties)`
@@ -283,8 +279,8 @@ vim-mode-plus version: 0.18.0
 - ::focusInput`(options)`
 - ::instanceof`(klassName)`
 - ::directInstanceof`(klassName)`
-- ::emitWillSelect`()`
-- ::emitDidSelect`()`
+- ::emitWillSelectTarget`()`
+- ::emitDidSelectTarget`()`
 - ::emitDidSetTarget`(operator)`
 
 ### InsertMode < Base
@@ -372,7 +368,6 @@ vim-mode-plus version: 0.18.0
 - ::select`()`
 - ::selectInclusively`(selection)`
 - ::normalizeVisualModeCursorPosition`(selection)`
-- ::countTimes`(fn)`
 
 ### CurrentSelection < Motion
 - ::selectionExtent: ```null```
@@ -572,8 +567,7 @@ vim-mode-plus version: 0.18.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>w</kbd>
 - ::wordRegex: ```null```
-- ::getPoint`(cursor, options)`
-- ::getPointForChange`(cursor, _arg)`
+- ::getPoint`(cursor)`
 - ::textToEndOfLineIsAllWhiteSpace`(cursor)`
 - ::moveCursor`(cursor)`
 
@@ -743,10 +737,6 @@ vim-mode-plus version: 0.18.0
 ### MoveDownToEdge < MoveUpToEdge
 - command: `vim-mode-plus:move-down-to-edge`
 - ::direction: ```'down'```: **Overridden**
-
-### NullMotion < Motion
-- ::select`()`: **Overridden**
-- ::execute`()`: **Overridden**
 
 ### ScrollFullScreenDown < Motion
 - command: `vim-mode-plus:scroll-full-screen-down`
@@ -1195,22 +1185,6 @@ vim-mode-plus version: 0.18.0
 - ::hover: ```{ icon: ':lower-case:', emoji: ':point_down:' }```
 - ::getNewText`(text)`
 
-### MoveLineUp < TransformString
-- command: `vim-mode-plus:move-line-up`
-- ::direction: ```'up'```
-- ::execute`()`: **Overridden**
-- ::isMovable`(selection)`
-- ::getRangeTranslationSpec`()`
-- ::mutate`(selection)`: **Overridden**
-- ::rotateRows`(rows)`
-
-### MoveLineDown < MoveLineUp
-- command: `vim-mode-plus:move-line-down`
-- ::direction: ```'down'```: **Overridden**
-- ::isMovable`(selection)`: **Overridden**
-- ::rotateRows`(rows)`: **Overridden**
-- ::getRangeTranslationSpec`()`: **Overridden**
-
 ### ReplaceWithRegister < TransformString
 - command: `vim-mode-plus:replace-with-register`
 - ::hover: ```{ icon: ':replace-with-register:', emoji: ':pencil:' }```
@@ -1319,14 +1293,16 @@ vim-mode-plus version: 0.18.0
 - ::mutate`(selection)`: **Overridden**
 
 ### TransformStringByExternalCommand < TransformString
-- ::requireInput: ```true```: **Overridden**
 - ::autoIndent: ```true```: **Overridden**
 - ::args: ```[]```
-- ::initialize`()`
-- ::onStdout`(index)`
-- ::onExit`(numOfProcess)`
+- ::stdoutBySelection: ```null```
+- ::execute`()`: **Overridden**
+- ::collect`(resolve)`
 - ::runExternalCommand`(options)`
-- ::getNewText`(text)`
+- ::getNewText`(text, selection)`
+- ::getCommand`(selection)`
+- ::getStdin`(selection)`
+- ::getStdout`(selection)`
 
 ### UpperCase < TransformString
 - command: `vim-mode-plus:upper-case`
@@ -1358,6 +1334,10 @@ vim-mode-plus version: 0.18.0
   'LowerCase',
   'UpperCase',
   'ToggleCase',
+  [Object],
+  [Object],
+  [Object],
+  [Object],
   [Object],
   [Object],
   [Object],
@@ -1809,33 +1789,20 @@ vim-mode-plus version: 0.18.0
 
 ### VisualBlockwise < Base
 - ::constructor`()`: `super`: **Overridden**
-- ::initialize`()`
-- ::eachSelection`(fn)`
-- ::countTimes`(fn)`
-- ::setProperties`(_arg)`
-- ::isSingleLine`()`
-- ::getTop`()`
-- ::getBottom`()`
-- ::isReversed`()`
-- ::getHead`()`
-- ::getTail`()`
-- ::getBufferRowRange`()`
 
 ### BlockwiseDeleteToLastCharacterOfLine < VisualBlockwise
 - command: `vim-mode-plus:blockwise-delete-to-last-character-of-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>D</kbd>
 - ::delegateTo: ```'DeleteToLastCharacterOfLine'```
-- ::initialize`()`: **Overridden**
+- ::recordable: ```true```: **Overridden**
 - ::execute`()`
 
 ### BlockwiseChangeToLastCharacterOfLine < BlockwiseDeleteToLastCharacterOfLine
 - command: `vim-mode-plus:blockwise-change-to-last-character-of-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>C</kbd>
-- ::recordable: ```true```: **Overridden**
 - ::delegateTo: ```'ChangeToLastCharacterOfLine'```: **Overridden**
-- ::initialize`()`: **Overridden**
 
 ### BlockwiseInsertAtBeginningOfLine < VisualBlockwise
 - command: `vim-mode-plus:blockwise-insert-at-beginning-of-line`
@@ -1843,23 +1810,21 @@ vim-mode-plus version: 0.18.0
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>I</kbd>
 - ::delegateTo: ```'ActivateInsertMode'```
 - ::recordable: ```true```: **Overridden**
-- ::after: ```false```
-- ::initialize`()`: **Overridden**
+- ::which: ```'start'```
 - ::execute`()`
 
 ### BlockwiseInsertAfterEndOfLine < BlockwiseInsertAtBeginningOfLine
 - command: `vim-mode-plus:blockwise-insert-after-end-of-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>A</kbd>
-- ::after: ```true```: **Overridden**
+- ::which: ```'end'```: **Overridden**
 
 ### BlockwiseMoveDown < VisualBlockwise
 - command: `vim-mode-plus:blockwise-move-down`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>j</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>down</kbd>
-- ::direction: ```'Below'```
-- ::isExpanding`()`
+- ::direction: ```'down'```
 - ::execute`()`
 
 ### BlockwiseMoveUp < BlockwiseMoveDown
@@ -1867,16 +1832,10 @@ vim-mode-plus version: 0.18.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>k</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>up</kbd>
-- ::direction: ```'Above'```: **Overridden**
+- ::direction: ```'up'```: **Overridden**
 
 ### BlockwiseOtherEnd < VisualBlockwise
 - command: `vim-mode-plus:blockwise-other-end`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>o</kbd>
-- ::execute`()`
-
-### BlockwiseRestoreCharacterwise < VisualBlockwise
-- ::execute`()`
-
-### BlockwiseSelect < VisualBlockwise
 - ::execute`()`
