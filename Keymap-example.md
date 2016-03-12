@@ -41,11 +41,21 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
   'ctrl-g': 'vim-mode-plus:reset-normal-mode'
   'cmd-z': 'vim-mode-plus:toggle-fold'
   'g c': 'vim-mode-plus:select-latest-change'
-  'S': 'vim-mode-plus:surround-word'
+  'S': 'vim-mode-plus:surround-smart-word'
   'y s': 'vim-mode-plus:surround'
   'm s': 'vim-mode-plus:map-surround'
   'd s': 'vim-mode-plus:delete-surround-any-pair'
   'c s': 'vim-mode-plus:change-surround-any-pair'
+
+  # Need vim-mode-plus-ex-mode package
+  ':': 'vim-mode-plus-ex-mode:open'
+  '!': 'vim-mode-plus-ex-mode:toggle-setting'
+
+  'space n': 'editor:toggle-line-numbers'
+  'space i': 'user:toggle-show-invisible'
+  'space I': 'editor:toggle-indent-guide'
+  'space w': 'editor:toggle-soft-wrap'
+  'space /': 'vim-mode-plus:clear-highlight-search'
 
 # insert
 'atom-text-editor.vim-mode-plus.insert-mode':
@@ -61,10 +71,10 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
 # non-insert
 'atom-text-editor.vim-mode-plus:not(.insert-mode)':
   'g C': 'vim-mode-plus:camel-case'
-  
+
   'ctrl-cmd-k': 'vim-mode-plus:move-up-to-edge'
   'ctrl-cmd-j': 'vim-mode-plus:move-down-to-edge'
-  
+
   '[': 'vim-mode-plus:move-to-previous-fold-start'
   ']': 'vim-mode-plus:move-to-next-fold-start'
   'ctrl-p': 'vim-mode-plus:move-to-previous-fold-start'
@@ -76,19 +86,31 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
 # visual, operator-pending
 'atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode':
   'g _': 'vim-mode-plus:snake-case'
-  ';': 'vim-mode-plus:inner-any-pair'
-  "'": 'vim-mode-plus:inner-any-quote'
-  
+  ";": 'vim-mode-plus:inner-any-pair-allow-forwarding'
+  ":": 'vim-mode-plus:a-any-pair-allow-forwarding'
+  "'": 'vim-mode-plus:inner-any-quote',
+
+
 # visual
 'atom-text-editor.vim-mode-plus.visual-mode':
-  'ctrl-k': 'vim-mode-plus:move-line-up'
-  'ctrl-j': 'vim-mode-plus:move-line-down'
-  'ctrl-l': 'editor:indent-selected-rows'
-  'ctrl-h': 'editor:outdent-selected-rows'
+  # Need vim-mode-plus-move-selected-text package
+  'ctrl-k': 'vim-mode-plus-user:move-selected-text-up'
+  'ctrl-j': 'vim-mode-plus-user:move-selected-text-down'
+  'ctrl-h': 'vim-mode-plus-user:move-selected-text-left'
+  'ctrl-l': 'vim-mode-plus-user:move-selected-text-right'
+
+  'cmd-K': 'vim-mode-plus-user:duplicate-selected-text-up'
+  'cmd-J': 'vim-mode-plus-user:duplicate-selected-text-down'
+  'cmd-H': 'vim-mode-plus-user:duplicate-selected-text-left'
+  'cmd-L': 'vim-mode-plus-user:duplicate-selected-text-right'
 
 # operator-pending
 'atom-text-editor.vim-mode-plus.operator-pending-mode':
   'c': 'vim-mode-plus:inner-word'
+
+# normal, visual
+'atom-text-editor.vim-mode-plus.normal-mode, atom-text-editor.vim-mode-plus.visual-mode':
+  '_': 'vim-mode-plus:replace-with-register'
 
 # Input
 # -------------------------
@@ -113,18 +135,27 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
   'ctrl-g': 'core:cancel'
 ```
 
-## config.cson excerpt
+## config.cson
 
 ```coffeescript
+  "autocomplete-plus":
+    suppressActivationForEditorClasses: [
+      "vim-mode-plus.normal-mode"
+      "vim-mode-plus.visual-mode"
+      "vim-mode-plus.operator-pending-mode"
+      "vim-mode-plus.insert-mode.replace"
+    ]
   "vim-mode-plus":
+    flashOnUndoRedo: true
+    flashOnUndoRedoDuration: 150
+    highlightSearch: true
+    ignoreCaseForSearch: true
+    ignoreCaseForSearchCurrentWord: true
+    incrementalSearch: true
+    setCursorToStartOfChangeOnUndoRedo: true
+    showHoverOnOperate: true
+    stayOnTransformString: true
+    stayOnYank: true
     useClipboardAsDefaultRegister: true
     useSmartcaseForSearch: true
-    flashOnUndoRedo: true
-    setCursorToStartOfChangeOnUndoRedo: true
-    flashOnUndoRedoDuration: 150
-    stayOnYank: true
-    stayOnTransformString: true
-    showHoverOnOperate: true
-    showHoverSearchCounter: true
-    incrementalSearch: true
 ```

@@ -53,6 +53,12 @@ Auto detect inner and a Pair, and expandable.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/46f808a31fb62f6d122062b969c03a2cb9196d23/img/vim-mode-plus/text-object-any-pair.gif)
 
+## AnyPairAllowForwarding TextObject
+
+Auto detect inner and a Pair with allowing forwarding range.
+
+![](https://raw.githubusercontent.com/t9md/t9md/604c547d4fa1b3b76fa3690cba57fd2161af5c9c/img/vim-mode-plus/any-pair-allow-forwarding.gif)
+
 ## Flash on operate
 
 ![](https://raw.githubusercontent.com/t9md/t9md/59ce4757d9d11c8d913efc972b58c18345fdbf06/img/vim-mode-plus/flashing-range.gif)
