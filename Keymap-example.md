@@ -145,6 +145,12 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
       "vim-mode-plus.insert-mode.replace"
     ]
   "vim-mode-plus":
+    flashOnOperateBlacklist: [
+      "JasmineIncreaseFocus"
+      "JasmineDecreaseFocus"
+      "ReplaceWithExecution"
+      "ReplaceWithExecutionKeepOriginalText"
+    ]
     flashOnUndoRedo: true
     flashOnUndoRedoDuration: 150
     highlightSearch: true
@@ -153,6 +159,7 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
     incrementalSearch: true
     setCursorToStartOfChangeOnUndoRedo: true
     showHoverOnOperate: true
+    showHoverSearchCounter: true
     stayOnTransformString: true
     stayOnYank: true
     useClipboardAsDefaultRegister: true
