@@ -119,11 +119,10 @@ Full instructions available in the [Atom docs](https://atom.io/docs/latest/using
 
 # Search input
 # -------------------------
-'atom-text-editor.vim-mode-plus-search':
+'atom-text-editor.vim-mode-plus-search:not(.literal-mode)':
   '[': 'vim-mode-plus:search-visit-prev'
   ']': 'vim-mode-plus:search-visit-next'
   ';': 'vim-mode-plus:search-confirm'
-  'space': 'vim-mode-plus:search-insert-wild-pattern'
   'ctrl-g': 'vim-mode-plus:search-cancel'
 
 # Other
