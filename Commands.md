@@ -1,3 +1,15 @@
+# Description
+
+- `!i`: :not(.insert-mode)
+- `i`: insert-mode
+- `o`: operator-pending-mode
+- `n`: normal-mode
+- `v`: visual-mode
+- `vB`: visual-mode.blockwise
+- `vL`: visual-mode.linewise
+- `vC`: visual-mode.characterwise
+- `iR`: insert-mode.replace
+
 ## Operator
 
 | Keymap | Command | Description |
