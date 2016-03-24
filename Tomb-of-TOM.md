@@ -10,7 +10,7 @@ If you want to try those TOM, refer [this how to](https://github.com/t9md/atom-v
 # Motion.MoveUpToSameIndent
 
 ```coffeescript
-# [TODO] Really usefull?
+# [TODO] Really useful?
 # In most case MoveToPreviousFoldStartWithSameIndent is better since it's skip
 # comments etc.. This motion tend to stop too much.
 class MoveUpToSameIndent extends MoveUpToNonBlank
