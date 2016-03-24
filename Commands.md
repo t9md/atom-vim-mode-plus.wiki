@@ -74,6 +74,8 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>r</kbd> | `replace` |  |
 | `n` <kbd>i</kbd> | `activate-insert-mode` |  |
 | `n` <kbd>gi</kbd> | `insert-at-last-insert` |  |
+| `vB` <kbd>I</kbd> | `insert-at-start-of-selection` |  |
+| `vB` <kbd>A</kbd> | `insert-at-end-of-selection` |  |
 | `n` <kbd>R</kbd> | `activate-replace-mode` |  |
 | `n` <kbd>a</kbd> | `insert-after` |  |
 | `n` <kbd>A</kbd> | `insert-after-end-of-line` |  |
@@ -228,6 +230,7 @@ In this document, following abbreviations are used for shortness.
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 | `v` <kbd>o</kbd><br/>`vB` <kbd>O</kbd> | `reverse-selections` |  |
+| `vB` <kbd>o</kbd> | `blockwise-other-end` |  |
 | `n` <kbd>u</kbd> | `undo` |  |
 | `n` <kbd>⌃r</kbd> | `redo` |  |
 | `!i` <kbd>za</kbd> | `toggle-fold` |  |
@@ -248,15 +251,3 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>zz</kbd> | `scroll-cursor-to-middle-leave` |  |
 | `!i` <kbd>zs</kbd> | `scroll-cursor-to-left` |  |
 | `!i` <kbd>ze</kbd> | `scroll-cursor-to-right` |  |
-
-## VisualBlockwise
-
-| Keymap | Command | Description |
-|:-------|:--------|:------------|
-| `vB` <kbd>o</kbd> | `blockwise-other-end` |  |
-| `vB` <kbd>j</kbd><br/>`vB` <kbd>↓</kbd> | `blockwise-move-down` |  |
-| `vB` <kbd>k</kbd><br/>`vB` <kbd>↑</kbd> | `blockwise-move-up` |  |
-| `vB` <kbd>D</kbd> | `blockwise-delete-to-last-character-of-line` |  |
-| `vB` <kbd>C</kbd> | `blockwise-change-to-last-character-of-line` |  |
-| `vB` <kbd>I</kbd> | `blockwise-insert-at-beginning-of-line` |  |
-| `vB` <kbd>A</kbd> | `blockwise-insert-after-end-of-line` |  |
