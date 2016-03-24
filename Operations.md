@@ -1,5 +1,5 @@
 vim-mode-plus version: 0.27.0  
-*generated at 2016-03-24T06:48:31.995Z*
+*generated at 2016-03-24T09:13:15.835Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
