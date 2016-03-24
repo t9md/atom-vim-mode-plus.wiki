@@ -77,7 +77,7 @@
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 | `!i` <kbd>h</kbd><br/>`!i` <kbd>left</kbd> | move-left |  |
-| `!i` <kbd>l</kbd><br/>`!i` <kbd>space</kbd><br/>`!i` <kbd>right</kbd> | move-right |  |
+| `!i` <kbd>l</kbd><br/>`!i` <kbd>SPC</kbd><br/>`!i` <kbd>right</kbd> | move-right |  |
 | `!i` <kbd>k</kbd><br/>`!i` <kbd>up</kbd> | move-up |  |
 | `!i` <kbd>j</kbd><br/>`!i` <kbd>down</kbd> | move-down |  |
 |  | move-up-to-non-blank | Move cursor up to non-blank char at same-column |
@@ -210,11 +210,11 @@
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `v` <kbd>o</kbd><br/>`VB` <kbd>O</kbd> | reverse-selections |  |
+| `v` <kbd>o</kbd><br/>`vB` <kbd>O</kbd> | reverse-selections |  |
 | `n` <kbd>u</kbd> | undo |  |
 | `n` <kbd>c-r</kbd> | redo |  |
 | `!i` <kbd>za</kbd> | toggle-fold |  |
-| `i.replace` <kbd>c-h</kbd><br/>`i.replace` <kbd>backspace</kbd> | replace-mode-backspace |  |
+| `iR` <kbd>c-h</kbd><br/>`iR` <kbd>BS</kbd> | replace-mode-backspace |  |
 |  | maximize-pane |  |
 
 ## Scroll
@@ -236,10 +236,10 @@
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `VB` <kbd>o</kbd> | blockwise-other-end |  |
-| `VB` <kbd>j</kbd><br/>`VB` <kbd>down</kbd> | blockwise-move-down |  |
-| `VB` <kbd>k</kbd><br/>`VB` <kbd>up</kbd> | blockwise-move-up |  |
-| `VB` <kbd>D</kbd> | blockwise-delete-to-last-character-of-line |  |
-| `VB` <kbd>C</kbd> | blockwise-change-to-last-character-of-line |  |
-| `VB` <kbd>I</kbd> | blockwise-insert-at-beginning-of-line |  |
-| `VB` <kbd>A</kbd> | blockwise-insert-after-end-of-line |  |
+| `vB` <kbd>o</kbd> | blockwise-other-end |  |
+| `vB` <kbd>j</kbd><br/>`vB` <kbd>down</kbd> | blockwise-move-down |  |
+| `vB` <kbd>k</kbd><br/>`vB` <kbd>up</kbd> | blockwise-move-up |  |
+| `vB` <kbd>D</kbd> | blockwise-delete-to-last-character-of-line |  |
+| `vB` <kbd>C</kbd> | blockwise-change-to-last-character-of-line |  |
+| `vB` <kbd>I</kbd> | blockwise-insert-at-beginning-of-line |  |
+| `vB` <kbd>A</kbd> | blockwise-insert-after-end-of-line |  |
