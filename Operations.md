@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.27.0  
-*generated at 2016-03-24T09:13:15.835Z*
+vim-mode-plus version: 0.28.0-dev
+*generated at 2016-03-24T16:44:26.734Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -11,6 +11,7 @@ vim-mode-plus version: 0.27.0
     - [MaximizePane](#maximizepane--misc)
     - [ReplaceModeBackspace](#replacemodebackspace--misc)
     - [ReverseSelections](#reverseselections--misc)
+      - [BlockwiseOtherEnd](#blockwiseotherend--reverseselections)
     - [ToggleFold](#togglefold--misc)
     - [Undo](#undo--misc)
       - [Redo](#redo--undo)
@@ -97,6 +98,8 @@ vim-mode-plus version: 0.27.0
       - [InsertAfterEndOfLine](#insertafterendofline--activateinsertmode)
       - [InsertAtBeginningOfLine](#insertatbeginningofline--activateinsertmode)
       - [InsertAtLastInsert](#insertatlastinsert--activateinsertmode)
+      - [InsertAtStartOfSelection](#insertatstartofselection--activateinsertmode)
+        - [InsertAtEndOfSelection](#insertatendofselection--insertatstartofselection)
       - [InsertByMotion](#insertbymotion--activateinsertmode)
         - [InsertAfterByMotion](#insertafterbymotion--insertbymotion)
         - [InsertAtPreviousFoldStart](#insertatpreviousfoldstart--insertbymotion)
@@ -247,14 +250,6 @@ vim-mode-plus version: 0.27.0
       - [WholeWord](#wholeword--word)
         - [AWholeWord](#awholeword--wholeword)
         - [InnerWholeWord](#innerwholeword--wholeword)
-  - [VisualBlockwise](#visualblockwise--base)
-    - [BlockwiseDeleteToLastCharacterOfLine](#blockwisedeletetolastcharacterofline--visualblockwise)
-      - [BlockwiseChangeToLastCharacterOfLine](#blockwisechangetolastcharacterofline--blockwisedeletetolastcharacterofline)
-    - [BlockwiseInsertAtBeginningOfLine](#blockwiseinsertatbeginningofline--visualblockwise)
-      - [BlockwiseInsertAfterEndOfLine](#blockwiseinsertafterendofline--blockwiseinsertatbeginningofline)
-    - [BlockwiseMoveDown](#blockwisemovedown--visualblockwise)
-      - [BlockwiseMoveUp](#blockwisemoveup--blockwisemovedown)
-    - [BlockwiseOtherEnd](#blockwiseotherend--visualblockwise)
 
 ## Base
 - ::onDidChangeInput`()`
@@ -367,6 +362,12 @@ vim-mode-plus version: 0.27.0
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>o</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>O</kbd>
 - ::execute`()`
+
+### BlockwiseOtherEnd < ReverseSelections
+- command: `vim-mode-plus:blockwise-other-end`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>o</kbd>
+- ::execute`()`: `super`: **Overridden**
 
 ### ToggleFold < Misc
 - command: `vim-mode-plus:toggle-fold`
@@ -745,7 +746,9 @@ vim-mode-plus version: 0.27.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>k</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>up</kbd>
 - ::linewise: ```true```: **Overridden**
+- ::direction: ```'up'```
 - ::amount: ```-1```
+- ::select`()`: `super`: **Overridden**
 - ::move`(cursor)`
 - ::moveCursor`(cursor)`
 
@@ -755,6 +758,7 @@ vim-mode-plus version: 0.27.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>j</kbd>
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>down</kbd>
 - ::linewise: ```true```: **Overridden**
+- ::direction: ```'down'```: **Overridden**
 - ::amount: ```1```: **Overridden**
 - ::move`(cursor)`: **Overridden**
 
@@ -936,6 +940,8 @@ vim-mode-plus version: 0.27.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>C</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
+- ::initialize`()`: `super`: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 
 ### Substitute < Change
 - command: `vim-mode-plus:substitute`
@@ -987,6 +993,19 @@ vim-mode-plus version: 0.27.0
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>g i</kbd>
 - ::execute`()`: `super`: **Overridden**
 
+### InsertAtStartOfSelection < ActivateInsertMode
+- command: `vim-mode-plus:insert-at-start-of-selection`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>I</kbd>
+- ::which: ```'start'```
+- ::execute`()`: `super`: **Overridden**
+
+### InsertAtEndOfSelection < InsertAtStartOfSelection
+- command: `vim-mode-plus:insert-at-end-of-selection`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>A</kbd>
+- ::which: ```'end'```: **Overridden**
+
 ### InsertByMotion < ActivateInsertMode
 - command: `vim-mode-plus:insert-by-motion`
 - ::requireTarget: ```true```: **Overridden**
@@ -1030,6 +1049,8 @@ vim-mode-plus version: 0.27.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>D</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
+- ::initialize`()`
+- ::execute`()`: `super`: **Overridden**
 
 ### Increase < Operator
 - command: `vim-mode-plus:increase`
@@ -1123,7 +1144,6 @@ vim-mode-plus version: 0.27.0
 - ::flashTarget: ```false```: **Overridden**
 - ::trackChange: ```true```: **Overridden**
 - ::requireInput: ```true```: **Overridden**
-- ::requireTarget: ```false```: **Overridden**
 - ::initialize`()`
 - ::execute`()`
 
@@ -1905,56 +1925,3 @@ vim-mode-plus version: 0.27.0
 - command: `vim-mode-plus:inner-whole-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i W</kbd>
-
-### VisualBlockwise < Base
-- ::constructor`()`: `super`: **Overridden**
-
-### BlockwiseDeleteToLastCharacterOfLine < VisualBlockwise
-- command: `vim-mode-plus:blockwise-delete-to-last-character-of-line`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>D</kbd>
-- ::delegateTo: ```'DeleteToLastCharacterOfLine'```
-- ::recordable: ```true```: **Overridden**
-- ::execute`()`
-
-### BlockwiseChangeToLastCharacterOfLine < BlockwiseDeleteToLastCharacterOfLine
-- command: `vim-mode-plus:blockwise-change-to-last-character-of-line`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>C</kbd>
-- ::delegateTo: ```'ChangeToLastCharacterOfLine'```: **Overridden**
-
-### BlockwiseInsertAtBeginningOfLine < VisualBlockwise
-- command: `vim-mode-plus:blockwise-insert-at-beginning-of-line`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>I</kbd>
-- ::delegateTo: ```'ActivateInsertMode'```
-- ::recordable: ```true```: **Overridden**
-- ::which: ```'start'```
-- ::execute`()`
-
-### BlockwiseInsertAfterEndOfLine < BlockwiseInsertAtBeginningOfLine
-- command: `vim-mode-plus:blockwise-insert-after-end-of-line`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>A</kbd>
-- ::which: ```'end'```: **Overridden**
-
-### BlockwiseMoveDown < VisualBlockwise
-- command: `vim-mode-plus:blockwise-move-down`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>j</kbd>
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>down</kbd>
-- ::direction: ```'down'```
-- ::execute`()`
-
-### BlockwiseMoveUp < BlockwiseMoveDown
-- command: `vim-mode-plus:blockwise-move-up`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>k</kbd>
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>up</kbd>
-- ::direction: ```'up'```: **Overridden**
-
-### BlockwiseOtherEnd < VisualBlockwise
-- command: `vim-mode-plus:blockwise-other-end`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>o</kbd>
-- ::execute`()`
