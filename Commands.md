@@ -1,14 +1,19 @@
-# Description
+# Keymap selector abbreviations
 
-- `!i`: :not(.insert-mode)
-- `i`: insert-mode
-- `o`: operator-pending-mode
-- `n`: normal-mode
-- `v`: visual-mode
-- `vB`: visual-mode.blockwise
-- `vL`: visual-mode.linewise
-- `vC`: visual-mode.characterwise
-- `iR`: insert-mode.replace
+In this document, following abbreviations are used for shortness.
+
+| Abbrev | Selector                     | Description             |
+|:-------|:-----------------------------|:------------------------|
+| `!i`   | `:not(.insert-mode)`         | except insert-mode      |
+| `i`    | `.insert-mode`               |                         |
+| `o`    | `.operator-pending-mode`     |                         |
+| `n`    | `.normal-mode`               |                         |
+| `v`    | `.visual-mode`               |                         |
+| `vB`   | `.visual-mode.blockwise`     |                         |
+| `vL`   | `.visual-mode.linewise`      |                         |
+| `vC`   | `.visual-mode.characterwise` |                         |
+| `iR`   | `.insert-mode.replace`       |                         |
+| `#`    | `.with-count`                | when count is specified |
 
 ## Operator
 
@@ -41,7 +46,7 @@
 |  | `surround` | Surround target by specified character like `(`, `[`, `"` |
 |  | `surround-word` | Surround **word** |
 |  | `surround-smart-word` | Surround **smart-word** |
-|  | `map-surround` | Surround each word(/w+/) within target |
+|  | `map-surround` | Surround each word(`/w+/`) within target |
 |  | `delete-surround` | Delete specified surround character like `(`, `[`, `"` |
 |  | `delete-surround-any-pair` | Delete surround character by auto-detect paired char from cursor enclosed pair |
 |  | `delete-surround-any-pair-allow-forwarding` | Delete surround character by auto-detect paired char from cursor enclosed pair and forwarding pair within same line |
@@ -116,7 +121,7 @@
 | `!i` <kbd>\_</kbd> | `move-to-first-character-of-line-and-down` |  |
 | `!i` <kbd>gg</kbd> | `move-to-first-line` |  |
 | `!i` <kbd>G</kbd> | `move-to-last-line` |  |
-| `.with-count!i` <kbd>%</kbd> | `move-to-line-by-percent` |  |
+| `#!i` <kbd>%</kbd> | `move-to-line-by-percent` |  |
 | `!i` <kbd>H</kbd> | `move-to-top-of-screen` |  |
 | `!i` <kbd>M</kbd> | `move-to-middle-of-screen` |  |
 | `!i` <kbd>L</kbd> | `move-to-bottom-of-screen` |  |
