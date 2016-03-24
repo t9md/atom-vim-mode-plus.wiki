@@ -19,10 +19,10 @@
 | `n` <kbd>x</kbd> | `delete-right` |  |
 | `n` <kbd>X</kbd> | `delete-left` |  |
 | `!i` <kbd>D</kbd> | `delete-to-last-character-of-line` |  |
-| `!i` <kbd>g~</kbd><br/>`o, v` <kbd>~</kbd> | `toggle-case` |  |
+| `!i` <kbd>g~</kbd><br/>`o,v` <kbd>~</kbd> | `toggle-case` |  |
 | `!i` <kbd>~</kbd> | `toggle-case-and-move-right` |  |
-| `!i` <kbd>gU</kbd><br/>`o, v` <kbd>U</kbd> | `upper-case` |  |
-| `!i` <kbd>gu</kbd><br/>`o, v` <kbd>u</kbd> | `lower-case` |  |
+| `!i` <kbd>gU</kbd><br/>`o,v` <kbd>U</kbd> | `upper-case` |  |
+| `!i` <kbd>gu</kbd><br/>`o,v` <kbd>u</kbd> | `lower-case` |  |
 | `!i` <kbd>gc</kbd> | `camel-case` |  |
 |  | `snake-case` | CamelCase -> camel_case |
 | `!i` <kbd>g-</kbd> | `dash-case` |  |
@@ -109,11 +109,11 @@
 | `!i` <kbd>{</kbd> | `move-to-previous-paragraph` |  |
 | `!i` <kbd>0</kbd><br/>`!i` <kbd>home</kbd> | `move-to-beginning-of-line` |  |
 | `!i` <kbd>$</kbd><br/>`!i` <kbd>end</kbd> | `move-to-last-character-of-line` |  |
-| `!i` <kbd>g_</kbd> | `move-to-last-nonblank-character-of-line-and-down` |  |
+| `!i` <kbd>g\_</kbd> | `move-to-last-nonblank-character-of-line-and-down` |  |
 | `!i` <kbd>^</kbd> | `move-to-first-character-of-line` |  |
 | `!i` <kbd>-</kbd> | `move-to-first-character-of-line-up` |  |
 | `!i` <kbd>+</kbd><br/>`!i` <kbd>⏎</kbd> | `move-to-first-character-of-line-down` |  |
-| `!i` <kbd>_</kbd> | `move-to-first-character-of-line-and-down` |  |
+| `!i` <kbd>\_</kbd> | `move-to-first-character-of-line-and-down` |  |
 | `!i` <kbd>gg</kbd> | `move-to-first-line` |  |
 | `!i` <kbd>G</kbd> | `move-to-last-line` |  |
 | `.with-count!i` <kbd>%</kbd> | `move-to-line-by-percent` |  |
@@ -130,7 +130,7 @@
 | `!i` <kbd>T</kbd> | `till-backwards` |  |
 | `!i` <kbd>;</kbd> | `repeat-find` |  |
 | `!i` <kbd>,</kbd> | `repeat-find-reverse` |  |
-| `!i` <kbd>`</kbd> | `move-to-mark` |  |
+| `!i` <kbd>\`</kbd> | `move-to-mark` |  |
 | `!i` <kbd>'</kbd> | `move-to-mark-line` |  |
 | `!i` <kbd>/</kbd> | `search` |  |
 | `!i` <kbd>?</kbd> | `search-backwards` |  |
@@ -156,58 +156,58 @@
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `o, v` <kbd>aw</kbd> | `a-word` |  |
-| `o, v` <kbd>iw</kbd> | `inner-word` |  |
-| `o, v` <kbd>aW</kbd> | `a-whole-word` |  |
-| `o, v` <kbd>iW</kbd> | `inner-whole-word` |  |
+| `o,v` <kbd>aw</kbd> | `a-word` |  |
+| `o,v` <kbd>iw</kbd> | `inner-word` |  |
+| `o,v` <kbd>aW</kbd> | `a-whole-word` |  |
+| `o,v` <kbd>iW</kbd> | `inner-whole-word` |  |
 |  | `a-smart-word` | A word that consists of alphanumeric chars(`/[A-Za-z0-9_]/`) and hyphen `-` |
 |  | `inner-smart-word` | Currently No diff from `a-smart-word` |
-| `o, v` <kbd>as</kbd> | `a-any-pair` |  |
-| `o, v` <kbd>is</kbd> | `inner-any-pair` |  |
+| `o,v` <kbd>as</kbd> | `a-any-pair` |  |
+| `o,v` <kbd>is</kbd> | `inner-any-pair` |  |
 |  | `a-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
 |  | `inner-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
-| `o, v` <kbd>aq</kbd> | `a-any-quote` |  |
-| `o, v` <kbd>iq</kbd> | `inner-any-quote` |  |
-| `o, v` <kbd>a"</kbd> | `a-double-quote` |  |
-| `o, v` <kbd>i"</kbd> | `inner-double-quote` |  |
-| `o, v` <kbd>a'</kbd> | `a-single-quote` |  |
-| `o, v` <kbd>i'</kbd> | `inner-single-quote` |  |
-| `o, v` <kbd>a`</kbd> | `a-back-tick` |  |
-| `o, v` <kbd>i`</kbd> | `inner-back-tick` |  |
-| `o, v` <kbd>a{</kbd><br/>`o, v` <kbd>a}</kbd><br/>`o, v` <kbd>aB</kbd> | `a-curly-bracket` |  |
-| `o, v` <kbd>i{</kbd><br/>`o, v` <kbd>i}</kbd><br/>`o, v` <kbd>iB</kbd> | `inner-curly-bracket` |  |
+| `o,v` <kbd>aq</kbd> | `a-any-quote` |  |
+| `o,v` <kbd>iq</kbd> | `inner-any-quote` |  |
+| `o,v` <kbd>a"</kbd> | `a-double-quote` |  |
+| `o,v` <kbd>i"</kbd> | `inner-double-quote` |  |
+| `o,v` <kbd>a'</kbd> | `a-single-quote` |  |
+| `o,v` <kbd>i'</kbd> | `inner-single-quote` |  |
+| `o,v` <kbd>a\`</kbd> | `a-back-tick` |  |
+| `o,v` <kbd>i\`</kbd> | `inner-back-tick` |  |
+| `o,v` <kbd>a{</kbd><br/>`o,v` <kbd>a}</kbd><br/>`o,v` <kbd>aB</kbd> | `a-curly-bracket` |  |
+| `o,v` <kbd>i{</kbd><br/>`o,v` <kbd>i}</kbd><br/>`o,v` <kbd>iB</kbd> | `inner-curly-bracket` |  |
 |  | `a-curly-bracket-allow-forwarding` |  |
 |  | `inner-curly-bracket-allow-forwarding` |  |
-| `o, v` <kbd>a[</kbd><br/>`o, v` <kbd>a]</kbd> | `a-square-bracket` |  |
-| `o, v` <kbd>i[</kbd><br/>`o, v` <kbd>i]</kbd> | `inner-square-bracket` |  |
+| `o,v` <kbd>a[</kbd><br/>`o,v` <kbd>a]</kbd> | `a-square-bracket` |  |
+| `o,v` <kbd>i[</kbd><br/>`o,v` <kbd>i]</kbd> | `inner-square-bracket` |  |
 |  | `a-square-bracket-allow-forwarding` |  |
 |  | `inner-square-bracket-allow-forwarding` |  |
-| `o, v` <kbd>a(</kbd><br/>`o, v` <kbd>a)</kbd><br/>`o, v` <kbd>ab</kbd> | `a-parenthesis` |  |
-| `o, v` <kbd>i(</kbd><br/>`o, v` <kbd>i)</kbd><br/>`o, v` <kbd>ib</kbd> | `inner-parenthesis` |  |
+| `o,v` <kbd>a(</kbd><br/>`o,v` <kbd>a)</kbd><br/>`o,v` <kbd>ab</kbd> | `a-parenthesis` |  |
+| `o,v` <kbd>i(</kbd><br/>`o,v` <kbd>i)</kbd><br/>`o,v` <kbd>ib</kbd> | `inner-parenthesis` |  |
 |  | `a-parenthesis-allow-forwarding` |  |
 |  | `inner-parenthesis-allow-forwarding` |  |
-| `o, v` <kbd>a<</kbd><br/>`o, v` <kbd>a></kbd> | `a-angle-bracket` |  |
-| `o, v` <kbd>i<</kbd><br/>`o, v` <kbd>i></kbd> | `inner-angle-bracket` |  |
+| `o,v` <kbd>a<</kbd><br/>`o,v` <kbd>a></kbd> | `a-angle-bracket` |  |
+| `o,v` <kbd>i<</kbd><br/>`o,v` <kbd>i></kbd> | `inner-angle-bracket` |  |
 |  | `a-angle-bracket-allow-forwarding` |  |
 |  | `inner-angle-bracket-allow-forwarding` |  |
-| `o, v` <kbd>at</kbd> | `a-tag` |  |
-| `o, v` <kbd>it</kbd> | `inner-tag` |  |
-| `o, v` <kbd>ap</kbd> | `a-paragraph` |  |
-| `o, v` <kbd>ip</kbd> | `inner-paragraph` |  |
-| `o, v` <kbd>a/</kbd> | `a-comment` |  |
-| `o, v` <kbd>i/</kbd> | `inner-comment` |  |
-| `o, v` <kbd>ai</kbd> | `a-indentation` |  |
-| `o, v` <kbd>ii</kbd> | `inner-indentation` |  |
-| `o, v` <kbd>az</kbd> | `a-fold` |  |
-| `o, v` <kbd>iz</kbd> | `inner-fold` |  |
-| `o, v` <kbd>af</kbd> | `a-function` |  |
-| `o, v` <kbd>if</kbd> | `inner-function` |  |
-| `o, v` <kbd>al</kbd> | `a-current-line` |  |
-| `o, v` <kbd>il</kbd> | `inner-current-line` |  |
-| `o, v` <kbd>ae</kbd> | `a-entire` |  |
-| `o, v` <kbd>ie</kbd> | `inner-entire` |  |
-| `o, v` <kbd>ac</kbd> | `a-latest-change` |  |
-| `o, v` <kbd>ic</kbd> | `inner-latest-change` |  |
+| `o,v` <kbd>at</kbd> | `a-tag` |  |
+| `o,v` <kbd>it</kbd> | `inner-tag` |  |
+| `o,v` <kbd>ap</kbd> | `a-paragraph` |  |
+| `o,v` <kbd>ip</kbd> | `inner-paragraph` |  |
+| `o,v` <kbd>a/</kbd> | `a-comment` |  |
+| `o,v` <kbd>i/</kbd> | `inner-comment` |  |
+| `o,v` <kbd>ai</kbd> | `a-indentation` |  |
+| `o,v` <kbd>ii</kbd> | `inner-indentation` |  |
+| `o,v` <kbd>az</kbd> | `a-fold` |  |
+| `o,v` <kbd>iz</kbd> | `inner-fold` |  |
+| `o,v` <kbd>af</kbd> | `a-function` |  |
+| `o,v` <kbd>if</kbd> | `inner-function` |  |
+| `o,v` <kbd>al</kbd> | `a-current-line` |  |
+| `o,v` <kbd>il</kbd> | `inner-current-line` |  |
+| `o,v` <kbd>ae</kbd> | `a-entire` |  |
+| `o,v` <kbd>ie</kbd> | `inner-entire` |  |
+| `o,v` <kbd>ac</kbd> | `a-latest-change` |  |
+| `o,v` <kbd>ic</kbd> | `inner-latest-change` |  |
 
 ## InsertMode
 
