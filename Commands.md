@@ -58,10 +58,10 @@
 |  | `reverse` | Reverse lines(e.g reverse selected three line) |
 | `n` <kbd>.</kbd> | `repeat` |  |
 | `!i` <kbd>m</kbd> | `mark` |  |
-| `!i` <kbd>c-a</kbd> | `increase` |  |
-| `!i` <kbd>c-x</kbd> | `decrease` |  |
-| `!i` <kbd>gc-a</kbd> | `increment-number` |  |
-| `!i` <kbd>gc-x</kbd> | `decrement-number` |  |
+| `!i` <kbd>⌃a</kbd> | `increase` |  |
+| `!i` <kbd>⌃x</kbd> | `decrease` |  |
+| `!i` <kbd>g⌃a</kbd> | `increment-number` |  |
+| `!i` <kbd>g⌃x</kbd> | `decrement-number` |  |
 | `!i` <kbd>P</kbd> | `put-before` |  |
 | `!i` <kbd>p</kbd> | `put-after` |  |
 |  | `put-before-and-select` | Paste before then select |
@@ -88,10 +88,10 @@
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `!i` <kbd>h</kbd><br/>`!i` <kbd>left</kbd> | `move-left` |  |
-| `!i` <kbd>l</kbd><br/>`!i` <kbd>SPC</kbd><br/>`!i` <kbd>right</kbd> | `move-right` |  |
-| `!i` <kbd>k</kbd><br/>`!i` <kbd>up</kbd> | `move-up` |  |
-| `!i` <kbd>j</kbd><br/>`!i` <kbd>down</kbd> | `move-down` |  |
+| `!i` <kbd>h</kbd><br/>`!i` <kbd>←</kbd> | `move-left` |  |
+| `!i` <kbd>l</kbd><br/>`!i` <kbd>SPC</kbd><br/>`!i` <kbd>→</kbd> | `move-right` |  |
+| `!i` <kbd>k</kbd><br/>`!i` <kbd>↑</kbd> | `move-up` |  |
+| `!i` <kbd>j</kbd><br/>`!i` <kbd>↓</kbd> | `move-down` |  |
 |  | `move-up-to-non-blank` | Move cursor up to non-blank char at same-column |
 |  | `move-down-to-non-blank` | Move cursor down to non-blank char at same-column |
 |  | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
@@ -112,7 +112,7 @@
 | `!i` <kbd>g_</kbd> | `move-to-last-nonblank-character-of-line-and-down` |  |
 | `!i` <kbd>^</kbd> | `move-to-first-character-of-line` |  |
 | `!i` <kbd>-</kbd> | `move-to-first-character-of-line-up` |  |
-| `!i` <kbd>+</kbd><br/>`!i` <kbd>enter</kbd> | `move-to-first-character-of-line-down` |  |
+| `!i` <kbd>+</kbd><br/>`!i` <kbd>⏎</kbd> | `move-to-first-character-of-line-down` |  |
 | `!i` <kbd>_</kbd> | `move-to-first-character-of-line-and-down` |  |
 | `!i` <kbd>gg</kbd> | `move-to-first-line` |  |
 | `!i` <kbd>G</kbd> | `move-to-last-line` |  |
@@ -120,10 +120,10 @@
 | `!i` <kbd>H</kbd> | `move-to-top-of-screen` |  |
 | `!i` <kbd>M</kbd> | `move-to-middle-of-screen` |  |
 | `!i` <kbd>L</kbd> | `move-to-bottom-of-screen` |  |
-| `!i` <kbd>c-f</kbd> | `scroll-full-screen-down` |  |
-| `!i` <kbd>c-b</kbd> | `scroll-full-screen-up` |  |
-| `!i` <kbd>c-d</kbd> | `scroll-half-screen-down` |  |
-| `!i` <kbd>c-u</kbd> | `scroll-half-screen-up` |  |
+| `!i` <kbd>⌃f</kbd> | `scroll-full-screen-down` |  |
+| `!i` <kbd>⌃b</kbd> | `scroll-full-screen-up` |  |
+| `!i` <kbd>⌃d</kbd> | `scroll-half-screen-down` |  |
+| `!i` <kbd>⌃u</kbd> | `scroll-half-screen-up` |  |
 | `!i` <kbd>f</kbd> | `find` |  |
 | `!i` <kbd>F</kbd> | `find-backwards` |  |
 | `!i` <kbd>t</kbd> | `till` |  |
@@ -213,9 +213,9 @@
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `i` <kbd>c-r</kbd> | `insert-register` |  |
+| `i` <kbd>⌃r</kbd> | `insert-register` |  |
 |  | `insert-last-inserted` | Insert text inserted in latest insert-mode. Equivalent to *i_CTRL-A* of pure Vim |
-| `i` <kbd>c-y</kbd> | `copy-from-line-above` | Insert character of same-column of above line. Equivalent to *i_CTRL-Y* of pure Vim |
+| `i` <kbd>⌃y</kbd> | `copy-from-line-above` | Insert character of same-column of above line. Equivalent to *i_CTRL-Y* of pure Vim |
 |  | `copy-from-line-below` | Insert character of same-column of above line. Equivalent to *i_CTRL-E* of pure Vim |
 
 ## Misc
@@ -224,18 +224,18 @@
 |:-------|:--------|:------------|
 | `v` <kbd>o</kbd><br/>`vB` <kbd>O</kbd> | `reverse-selections` |  |
 | `n` <kbd>u</kbd> | `undo` |  |
-| `n` <kbd>c-r</kbd> | `redo` |  |
+| `n` <kbd>⌃r</kbd> | `redo` |  |
 | `!i` <kbd>za</kbd> | `toggle-fold` |  |
-| `iR` <kbd>c-h</kbd><br/>`iR` <kbd>BS</kbd> | `replace-mode-backspace` |  |
+| `iR` <kbd>⌃h</kbd><br/>`iR` <kbd>BS</kbd> | `replace-mode-backspace` |  |
 |  | `maximize-pane` |  |
 
 ## Scroll
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `!i` <kbd>c-e</kbd> | `scroll-down` |  |
-| `!i` <kbd>c-y</kbd> | `scroll-up` |  |
-| `!i` <kbd>zenter</kbd> | `scroll-cursor-to-top` |  |
+| `!i` <kbd>⌃e</kbd> | `scroll-down` |  |
+| `!i` <kbd>⌃y</kbd> | `scroll-up` |  |
+| `!i` <kbd>z⏎</kbd> | `scroll-cursor-to-top` |  |
 | `!i` <kbd>zt</kbd> | `scroll-cursor-to-top-leave` |  |
 | `!i` <kbd>z-</kbd> | `scroll-cursor-to-bottom` |  |
 | `!i` <kbd>zb</kbd> | `scroll-cursor-to-bottom-leave` |  |
@@ -249,8 +249,8 @@
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 | `vB` <kbd>o</kbd> | `blockwise-other-end` |  |
-| `vB` <kbd>j</kbd><br/>`vB` <kbd>down</kbd> | `blockwise-move-down` |  |
-| `vB` <kbd>k</kbd><br/>`vB` <kbd>up</kbd> | `blockwise-move-up` |  |
+| `vB` <kbd>j</kbd><br/>`vB` <kbd>↓</kbd> | `blockwise-move-down` |  |
+| `vB` <kbd>k</kbd><br/>`vB` <kbd>↑</kbd> | `blockwise-move-up` |  |
 | `vB` <kbd>D</kbd> | `blockwise-delete-to-last-character-of-line` |  |
 | `vB` <kbd>C</kbd> | `blockwise-change-to-last-character-of-line` |  |
 | `vB` <kbd>I</kbd> | `blockwise-insert-at-beginning-of-line` |  |
