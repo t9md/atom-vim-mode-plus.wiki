@@ -1,5 +1,5 @@
 vim-mode-plus version: 0.28.0-dev
-*generated at 2016-03-24T16:44:26.734Z*
+*generated at 2016-03-25T06:29:09.505Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -7,13 +7,13 @@ vim-mode-plus version: 0.28.0-dev
       - [CopyFromLineBelow](#copyfromlinebelow--copyfromlineabove)
     - [InsertLastInserted](#insertlastinserted--insertmode)
     - [InsertRegister](#insertregister--insertmode)
-  - [Misc](#misc--base)
-    - [MaximizePane](#maximizepane--misc)
-    - [ReplaceModeBackspace](#replacemodebackspace--misc)
-    - [ReverseSelections](#reverseselections--misc)
+  - [MiscCommand](#misccommand--base)
+    - [MaximizePane](#maximizepane--misccommand)
+    - [ReplaceModeBackspace](#replacemodebackspace--misccommand)
+    - [ReverseSelections](#reverseselections--misccommand)
       - [BlockwiseOtherEnd](#blockwiseotherend--reverseselections)
-    - [ToggleFold](#togglefold--misc)
-    - [Undo](#undo--misc)
+    - [ToggleFold](#togglefold--misccommand)
+    - [Undo](#undo--misccommand)
       - [Redo](#redo--undo)
   - [Motion](#motion--base)
     - [CurrentSelection](#currentselection--motion)
@@ -342,21 +342,21 @@ vim-mode-plus version: 0.28.0-dev
 - ::initialize`()`
 - ::execute`()`
 
-### Misc < Base
+### MiscCommand < Base
 - ::constructor`()`: `super`: **Overridden**
 
-### MaximizePane < Misc
+### MaximizePane < MiscCommand
 - command: `vim-mode-plus:maximize-pane`
 - ::execute`()`
 
-### ReplaceModeBackspace < Misc
+### ReplaceModeBackspace < MiscCommand
 - command: `vim-mode-plus:replace-mode-backspace`
   - keymaps
     - `atom-text-editor.vim-mode-plus.insert-mode.replace`: <kbd>ctrl-h</kbd>
     - `atom-text-editor.vim-mode-plus.insert-mode.replace`: <kbd>backspace</kbd>
 - ::execute`()`
 
-### ReverseSelections < Misc
+### ReverseSelections < MiscCommand
 - command: `vim-mode-plus:reverse-selections`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>o</kbd>
@@ -369,13 +369,13 @@ vim-mode-plus version: 0.28.0-dev
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>o</kbd>
 - ::execute`()`: `super`: **Overridden**
 
-### ToggleFold < Misc
+### ToggleFold < MiscCommand
 - command: `vim-mode-plus:toggle-fold`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z a</kbd>
 - ::execute`()`
 
-### Undo < Misc
+### Undo < MiscCommand
 - command: `vim-mode-plus:undo`
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>u</kbd>
