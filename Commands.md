@@ -225,7 +225,7 @@ In this document, following abbreviations are used for shortness.
 | `i` <kbd>⌃y</kbd> | `copy-from-line-above` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-Y* of pure Vim |
 |  | `copy-from-line-below` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-E* of pure Vim |
 
-## Misc
+## MiscCommand
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
