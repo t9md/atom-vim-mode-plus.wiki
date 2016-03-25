@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.28.0-dev
-*generated at 2016-03-25T06:29:09.505Z*
+vim-mode-plus version: 0.28.0  
+*generated at 2016-03-25T07:54:30.808Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -309,6 +309,7 @@ vim-mode-plus version: 0.28.0-dev
 - ::isMotion`()`
 - ::isTextObject`()`
 - ::directInstanceof`(klassName)`
+- ::getName`()`
 - ::toString`()`
 - ::emitWillSelectTarget`()`
 - ::emitDidSelectTarget`()`
