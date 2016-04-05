@@ -1,5 +1,5 @@
 vim-mode-plus version: 0.31.0  
-*generated at 2016-04-05T18:24:32.428Z*
+*generated at 2016-04-05T18:27:17.488Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -1504,14 +1504,7 @@ vim-mode-plus version: 0.31.0
   'SplitString',
   'LowerCase',
   'UpperCase',
-  'ToggleCase',
-  [Object],
-  [Object],
-  [Object],
-  [Object],
-  [Object],
-  [Object],
-  [Object] ]```
+  'ToggleCase' ]```
 - ::getItems`()`
 - ::initialize`()`
 - ::execute`()`: **Overridden**
