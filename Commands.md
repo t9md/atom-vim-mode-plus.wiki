@@ -112,6 +112,9 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-next-alphanumeric-word` | Move to next alphanumeric(`/w+/`) word |
 |  | `move-to-previous-alphanumeric-word` | Move to previous alphanumeric(`/w+/`) word |
 |  | `move-to-end-of-alphanumeric-word` | Move to end of alphanumeric(`/w+/`) word |
+|  | `move-to-next-smart-word` | Move to next smart word (`/[w-]+/`) word |
+|  | `move-to-previous-smart-word` | Move to previous smart word (`/[w-]+/`) word |
+|  | `move-to-end-of-smart-word` | Move to end of smart word (`/[w-]+/`) word |
 | `!i` <kbd>}</kbd> | `move-to-next-paragraph` |  |
 | `!i` <kbd>{</kbd> | `move-to-previous-paragraph` |  |
 | `!i` <kbd>0</kbd><br/>`!i` <kbd>home</kbd> | `move-to-beginning-of-line` |  |
@@ -236,11 +239,6 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>za</kbd> | `toggle-fold` |  |
 | `iR` <kbd>⌃h</kbd><br/>`iR` <kbd>BS</kbd> | `replace-mode-backspace` |  |
 |  | `maximize-pane` |  |
-
-## Scroll
-
-| Keymap | Command | Description |
-|:-------|:--------|:------------|
 | `!i` <kbd>⌃e</kbd> | `scroll-down` |  |
 | `!i` <kbd>⌃y</kbd> | `scroll-up` |  |
 | `!i` <kbd>z⏎</kbd> | `scroll-cursor-to-top` |  |

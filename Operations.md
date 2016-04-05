@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.29.0  
-*generated at 2016-03-30T18:17:55.834Z*
+vim-mode-plus version: 0.31.0  
+*generated at 2016-04-05T18:24:32.428Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -12,6 +12,18 @@ vim-mode-plus version: 0.29.0
     - [ReplaceModeBackspace](#replacemodebackspace--misccommand)
     - [ReverseSelections](#reverseselections--misccommand)
       - [BlockwiseOtherEnd](#blockwiseotherend--reverseselections)
+    - [Scroll](#scroll--misccommand)
+      - [ScrollCursor](#scrollcursor--scroll)
+        - [ScrollCursorToBottom](#scrollcursortobottom--scrollcursor)
+          - [ScrollCursorToBottomLeave](#scrollcursortobottomleave--scrollcursortobottom)
+        - [ScrollCursorToMiddle](#scrollcursortomiddle--scrollcursor)
+          - [ScrollCursorToMiddleLeave](#scrollcursortomiddleleave--scrollcursortomiddle)
+        - [ScrollCursorToTop](#scrollcursortotop--scrollcursor)
+          - [ScrollCursorToTopLeave](#scrollcursortotopleave--scrollcursortotop)
+      - [ScrollCursorToLeft](#scrollcursortoleft--scroll)
+        - [ScrollCursorToRight](#scrollcursortoright--scrollcursortoleft)
+      - [ScrollDown](#scrolldown--scroll)
+        - [ScrollUp](#scrollup--scrolldown)
     - [ToggleFold](#togglefold--misccommand)
     - [Undo](#undo--misccommand)
       - [Redo](#redo--undo)
@@ -28,6 +40,7 @@ vim-mode-plus version: 0.29.0
     - [MoveToBeginningOfLine](#movetobeginningofline--motion)
     - [MoveToEndOfWord](#movetoendofword--motion)
       - [MoveToEndOfAlphanumericWord](#movetoendofalphanumericword--movetoendofword)
+      - [MoveToEndOfSmartWord](#movetoendofsmartword--movetoendofword)
       - [MoveToEndOfWholeWord](#movetoendofwholeword--movetoendofword)
     - [MoveToFirstCharacterOfLine](#movetofirstcharacterofline--motion)
       - [MoveToFirstCharacterOfLineDown](#movetofirstcharacteroflinedown--movetofirstcharacterofline)
@@ -44,6 +57,7 @@ vim-mode-plus version: 0.29.0
       - [MoveToPreviousParagraph](#movetopreviousparagraph--movetonextparagraph)
     - [MoveToNextWord](#movetonextword--motion)
       - [MoveToNextAlphanumericWord](#movetonextalphanumericword--movetonextword)
+      - [MoveToNextSmartWord](#movetonextsmartword--movetonextword)
       - [MoveToNextWholeWord](#movetonextwholeword--movetonextword)
     - [MoveToPair](#movetopair--motion)
     - [MoveToPositionByScope](#movetopositionbyscope--motion)
@@ -61,6 +75,7 @@ vim-mode-plus version: 0.29.0
         - [MoveToNextFunction](#movetonextfunction--movetopreviousfunction)
     - [MoveToPreviousWord](#movetopreviousword--motion)
       - [MoveToPreviousAlphanumericWord](#movetopreviousalphanumericword--movetopreviousword)
+      - [MoveToPreviousSmartWord](#movetoprevioussmartword--movetopreviousword)
       - [MoveToPreviousWholeWord](#movetopreviouswholeword--movetopreviousword)
     - [MoveToRelativeLine](#movetorelativeline--motion)
       - [MoveToRelativeLineWithMinimum](#movetorelativelinewithminimum--movetorelativeline)
@@ -161,18 +176,6 @@ vim-mode-plus version: 0.29.0
     - [Yank](#yank--operator)
       - [YankLine](#yankline--yank)
   - [OperatorError](#operatorerror--base)
-  - [Scroll](#scroll--base)
-    - [ScrollCursor](#scrollcursor--scroll)
-      - [ScrollCursorToBottom](#scrollcursortobottom--scrollcursor)
-        - [ScrollCursorToBottomLeave](#scrollcursortobottomleave--scrollcursortobottom)
-      - [ScrollCursorToMiddle](#scrollcursortomiddle--scrollcursor)
-        - [ScrollCursorToMiddleLeave](#scrollcursortomiddleleave--scrollcursortomiddle)
-      - [ScrollCursorToTop](#scrollcursortotop--scrollcursor)
-        - [ScrollCursorToTopLeave](#scrollcursortotopleave--scrollcursortotop)
-    - [ScrollCursorToLeft](#scrollcursortoleft--scroll)
-      - [ScrollCursorToRight](#scrollcursortoright--scrollcursortoleft)
-    - [ScrollDown](#scrolldown--scroll)
-      - [ScrollUp](#scrollup--scrolldown)
   - [TextObject](#textobject--base)
     - [CurrentLine](#currentline--textobject)
       - [ACurrentLine](#acurrentline--currentline)
@@ -370,6 +373,84 @@ vim-mode-plus version: 0.29.0
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>o</kbd>
 - ::execute`()`: `super`: **Overridden**
 
+### Scroll < MiscCommand
+- ::scrolloff: ```2```
+- ::cursorPixel: ```null```
+- ::getFirstVisibleScreenRow`()`
+- ::getLastVisibleScreenRow`()`
+- ::getLastScreenRow`()`
+- ::getCursorPixel`()`
+
+### ScrollCursor < Scroll
+- ::execute`()`
+- ::moveToFirstCharacterOfLine`()`
+- ::getOffSetPixelHeight`(lineDelta)`
+
+### ScrollCursorToBottom < ScrollCursor
+- command: `vim-mode-plus:scroll-cursor-to-bottom`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z -</kbd>
+- ::isScrollable`()`
+- ::getScrollTop`()`
+
+### ScrollCursorToBottomLeave < ScrollCursorToBottom
+- command: `vim-mode-plus:scroll-cursor-to-bottom-leave`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z b</kbd>
+- ::moveToFirstCharacterOfLine: ```null```: **Overridden**
+
+### ScrollCursorToMiddle < ScrollCursor
+- command: `vim-mode-plus:scroll-cursor-to-middle`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z .</kbd>
+- ::isScrollable`()`
+- ::getScrollTop`()`
+
+### ScrollCursorToMiddleLeave < ScrollCursorToMiddle
+- command: `vim-mode-plus:scroll-cursor-to-middle-leave`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z z</kbd>
+- ::moveToFirstCharacterOfLine: ```null```: **Overridden**
+
+### ScrollCursorToTop < ScrollCursor
+- command: `vim-mode-plus:scroll-cursor-to-top`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z enter</kbd>
+- ::isScrollable`()`
+- ::getScrollTop`()`
+
+### ScrollCursorToTopLeave < ScrollCursorToTop
+- command: `vim-mode-plus:scroll-cursor-to-top-leave`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z t</kbd>
+- ::moveToFirstCharacterOfLine: ```null```: **Overridden**
+
+### ScrollCursorToLeft < Scroll
+- command: `vim-mode-plus:scroll-cursor-to-left`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z s</kbd>
+- ::execute`()`
+
+### ScrollCursorToRight < ScrollCursorToLeft
+- command: `vim-mode-plus:scroll-cursor-to-right`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z e</kbd>
+- ::execute`()`: **Overridden**
+
+### ScrollDown < Scroll
+- command: `vim-mode-plus:scroll-down`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-e</kbd>
+- ::direction: ```'down'```
+- ::execute`()`
+- ::keepCursorOnScreen`()`
+
+### ScrollUp < ScrollDown
+- command: `vim-mode-plus:scroll-up`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-y</kbd>
+- ::direction: ```'up'```: **Overridden**
+
 ### ToggleFold < MiscCommand
 - command: `vim-mode-plus:toggle-fold`
   - keymaps
@@ -405,7 +486,6 @@ vim-mode-plus version: 0.29.0
 - ::selectLinewise`(selection)`
 - ::selectBlockwise`(selection)`
 - ::selectInclusively`(selection)`
-- ::normalizeVisualModeCursorPositions`()`
 
 ### CurrentSelection < Motion
 - ::selectionExtent: ```null```
@@ -500,6 +580,10 @@ vim-mode-plus version: 0.29.0
 ### MoveToEndOfAlphanumericWord < MoveToEndOfWord
 - command: `vim-mode-plus:move-to-end-of-alphanumeric-word`
 - ::wordRegex: ```/\w+/```: **Overridden**
+
+### MoveToEndOfSmartWord < MoveToEndOfWord
+- command: `vim-mode-plus:move-to-end-of-smart-word`
+- ::wordRegex: ```/[\w-]+/```: **Overridden**
 
 ### MoveToEndOfWholeWord < MoveToEndOfWord
 - command: `vim-mode-plus:move-to-end-of-whole-word`
@@ -617,6 +701,10 @@ vim-mode-plus version: 0.29.0
 - command: `vim-mode-plus:move-to-next-alphanumeric-word`
 - ::wordRegex: ```/\w+/g```: **Overridden**
 
+### MoveToNextSmartWord < MoveToNextWord
+- command: `vim-mode-plus:move-to-next-smart-word`
+- ::wordRegex: ```/[\w-]+/g```: **Overridden**
+
 ### MoveToNextWholeWord < MoveToNextWord
 - command: `vim-mode-plus:move-to-next-whole-word`
   - keymaps
@@ -705,6 +793,10 @@ vim-mode-plus version: 0.29.0
 ### MoveToPreviousAlphanumericWord < MoveToPreviousWord
 - command: `vim-mode-plus:move-to-previous-alphanumeric-word`
 - ::wordRegex: ```/\w+/```: **Overridden**
+
+### MoveToPreviousSmartWord < MoveToPreviousWord
+- command: `vim-mode-plus:move-to-previous-smart-word`
+- ::wordRegex: ```/[\w-]+/```: **Overridden**
 
 ### MoveToPreviousWholeWord < MoveToPreviousWord
 - command: `vim-mode-plus:move-to-previous-whole-word`
@@ -1419,8 +1511,6 @@ vim-mode-plus version: 0.29.0
   [Object],
   [Object],
   [Object],
-  [Object],
-  [Object],
   [Object] ]```
 - ::getItems`()`
 - ::initialize`()`
@@ -1451,87 +1541,6 @@ vim-mode-plus version: 0.29.0
 
 ### OperatorError < Base
 - ::constructor`(@message)`: **Overridden**
-
-### Scroll < Base
-- ::constructor`()`: `super`: **Overridden**
-- ::scrolloff: ```2```
-- ::cursorPixel: ```null```
-- ::getFirstVisibleScreenRow`()`
-- ::getLastVisibleScreenRow`()`
-- ::getLastScreenRow`()`
-- ::getCursorPixel`()`
-
-### ScrollCursor < Scroll
-- ::execute`()`
-- ::moveToFirstCharacterOfLine`()`
-- ::getOffSetPixelHeight`(lineDelta)`
-
-### ScrollCursorToBottom < ScrollCursor
-- command: `vim-mode-plus:scroll-cursor-to-bottom`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z -</kbd>
-- ::isScrollable`()`
-- ::getScrollTop`()`
-
-### ScrollCursorToBottomLeave < ScrollCursorToBottom
-- command: `vim-mode-plus:scroll-cursor-to-bottom-leave`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z b</kbd>
-- ::moveToFirstCharacterOfLine: ```null```: **Overridden**
-
-### ScrollCursorToMiddle < ScrollCursor
-- command: `vim-mode-plus:scroll-cursor-to-middle`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z .</kbd>
-- ::isScrollable`()`
-- ::getScrollTop`()`
-
-### ScrollCursorToMiddleLeave < ScrollCursorToMiddle
-- command: `vim-mode-plus:scroll-cursor-to-middle-leave`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z z</kbd>
-- ::moveToFirstCharacterOfLine: ```null```: **Overridden**
-
-### ScrollCursorToTop < ScrollCursor
-- command: `vim-mode-plus:scroll-cursor-to-top`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z enter</kbd>
-- ::isScrollable`()`
-- ::getScrollTop`()`
-
-### ScrollCursorToTopLeave < ScrollCursorToTop
-- command: `vim-mode-plus:scroll-cursor-to-top-leave`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z t</kbd>
-- ::moveToFirstCharacterOfLine: ```null```: **Overridden**
-
-### ScrollCursorToLeft < Scroll
-- command: `vim-mode-plus:scroll-cursor-to-left`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z s</kbd>
-- ::direction: ```'left'```
-- ::execute`()`
-
-### ScrollCursorToRight < ScrollCursorToLeft
-- command: `vim-mode-plus:scroll-cursor-to-right`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z e</kbd>
-- ::direction: ```'right'```: **Overridden**
-- ::execute`()`: **Overridden**
-
-### ScrollDown < Scroll
-- command: `vim-mode-plus:scroll-down`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-e</kbd>
-- ::direction: ```'down'```
-- ::execute`()`
-- ::keepCursorOnScreen`()`
-
-### ScrollUp < ScrollDown
-- command: `vim-mode-plus:scroll-up`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-y</kbd>
-- ::direction: ```'up'```: **Overridden**
 
 ### TextObject < Base
 - ::constructor`()`: `super`: **Overridden**
