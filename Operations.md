@@ -1,5 +1,5 @@
 vim-mode-plus version: 0.31.0  
-*generated at 2016-04-05T18:27:17.488Z*
+*generated at 2016-04-05T18:32:12.657Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -1371,7 +1371,7 @@ vim-mode-plus version: 0.31.0
 ### Surround < TransformString
 - command: `vim-mode-plus:surround`
 - ::displayName: ```'Surround ()'```
-- ::pairs: ```[ [Object], [Object], [Object], [Object] ]```
+- ::pairs: ```[ [ '[', ']' ], [ '(', ')' ], [ '{', '}' ], [ '<', '>' ] ]```
 - ::input: ```null```: **Overridden**
 - ::charsMax: ```1```
 - ::hover: ```{ icon: ':surround:', emoji: ':two_women_holding_hands:' }```
