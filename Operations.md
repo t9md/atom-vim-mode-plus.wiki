@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.31.0  
-*generated at 2016-04-05T18:32:12.657Z*
+vim-mode-plus version: 0.32.0  
+*generated at 2016-04-06T14:12:42.430Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -986,6 +986,7 @@ vim-mode-plus version: 0.31.0
 - ::needTrackChange`()`
 - ::needStay`()`
 - ::markSelectedBufferRange`()`
+- ::restorePoint`(selection)`
 - ::observeSelectAction`()`
 - ::setTarget`(@target)`
 - ::selectTarget`()`
