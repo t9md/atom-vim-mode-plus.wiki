@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.32.0  
-*generated at 2016-04-06T14:12:42.430Z*
+vim-mode-plus version: 0.33.0  
+*generated at 2016-04-09T04:58:20.641Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -137,6 +137,7 @@ vim-mode-plus version: 0.32.0
     - [Replace](#replace--operator)
     - [Select](#select--operator)
       - [SelectLatestChange](#selectlatestchange--select)
+    - [SelectPreviousSelection](#selectpreviousselection--operator)
     - [TransformString](#transformstring--operator)
       - [CamelCase](#camelcase--transformstring)
       - [DashCase](#dashcase--transformstring)
@@ -274,6 +275,7 @@ vim-mode-plus version: 0.32.0
 - ::isMode`()`
 - ::hasCount`()`
 - ::getBlockwiseSelections`()`
+- ::updateSelectionProperties`()`
 - ::isComplete`()`
 - ::target: ```null```
 - ::hasTarget`()`
@@ -483,15 +485,13 @@ vim-mode-plus version: 0.32.0
 - ::isInclusive`()`
 - ::execute`()`
 - ::select`()`
-- ::selectLinewise`(selection)`
-- ::selectBlockwise`(selection)`
 - ::selectInclusively`(selection)`
 
 ### CurrentSelection < Motion
 - ::selectionExtent: ```null```
+- ::inclusive: ```true```: **Overridden**
 - ::execute`()`: **Overridden**
-- ::select`()`: **Overridden**
-- ::replaySelection`()`
+- ::moveCursor`(cursor)`
 
 ### Find < Motion
 - command: `vim-mode-plus:find`
@@ -1253,6 +1253,14 @@ vim-mode-plus version: 0.32.0
 ### SelectLatestChange < Select
 - command: `vim-mode-plus:select-latest-change`
 - ::target: ```'ALatestChange'```: **Overridden**
+
+### SelectPreviousSelection < Operator
+- command: `vim-mode-plus:select-previous-selection`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>g v</kbd>
+- ::requireTarget: ```false```: **Overridden**
+- ::recordable: ```false```: **Overridden**
+- ::execute`()`: **Overridden**
 
 ### TransformString < Operator
 - ::trackChange: ```true```: **Overridden**

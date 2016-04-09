@@ -20,6 +20,7 @@ In this document, following abbreviations are used for shortness.
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 |  | `select-latest-change` | Select latest yanked or changed range |
+| `n` <kbd>gv</kbd> | `select-previous-selection` | Select last selected visual area in current buffer |
 | `!i` <kbd>d</kbd><br/>`v` <kbd>x</kbd> | `delete` |  |
 | `n` <kbd>x</kbd> | `delete-right` |  |
 | `n` <kbd>X</kbd> | `delete-left` |  |
