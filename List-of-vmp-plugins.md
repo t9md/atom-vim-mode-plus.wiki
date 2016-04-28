@@ -1,6 +1,6 @@
-Intentionally use word **plugin** to distinguish vim-mode-plus package itself.
+Intentionally use word **plugin** to distinguish it from normal general Atom package.
 
-Which link should I put here? Should **use link to package on atom.io** user can jump to github repo from there.  
+**Use link to package on atom.io**. User can jump to github repo from there.  
 
 # kind
 
@@ -35,6 +35,12 @@ Replace selected text with the result of stdout of execution.
 
 Move selected text like object.  
 Feature migration from [vim-textmanip](https://github.com/t9md/vim-textmanip) plugin for pure Vim.  
+
+### [quick-highlight](https://atom.io/packages/quick-highlight) by t9md
+
+This package is not vmp specific, it can create multiple persisted highlight.  
+This package includes `vim-mode-plus-user:quick-highlight` commands.  
+This is operator to highlight keyword specified as operator target.  
 
 # Other package
 
