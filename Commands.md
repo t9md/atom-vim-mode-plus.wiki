@@ -63,7 +63,6 @@ In this document, following abbreviations are used for shortness.
 |  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
 |  | `reverse` | Reverse lines(e.g reverse selected three line) |
 | `n` <kbd>.</kbd> | `repeat` |  |
-| `!i` <kbd>m</kbd> | `mark` |  |
 | `!i` <kbd>⌃a</kbd> | `increase` |  |
 | `!i` <kbd>⌃x</kbd> | `decrease` |  |
 | `!i` <kbd>g⌃a</kbd> | `increment-number` |  |
@@ -73,20 +72,27 @@ In this document, following abbreviations are used for shortness.
 |  | `put-before-and-select` | Paste before then select |
 |  | `put-after-and-select` | Paste after then select |
 | `!i` <kbd>r</kbd> | `replace` |  |
+|  | `add-selection` |  |
+| `.with-range-marker!i` <kbd>⌘-d</kbd> | `select-all-in-range-marker` |  |
+|  | `set-cursors-to-start-of-target` |  |
+|  | `set-cursors-to-start-of-marked-range` |  |
+|  | `mark-range` |  |
 | `n` <kbd>i</kbd> | `activate-insert-mode` |  |
-| `n` <kbd>gi</kbd> | `insert-at-last-insert` |  |
-| `vB` <kbd>I</kbd> | `insert-at-start-of-selection` |  |
-| `vB` <kbd>A</kbd> | `insert-at-end-of-selection` |  |
 | `n` <kbd>R</kbd> | `activate-replace-mode` |  |
 | `n` <kbd>a</kbd> | `insert-after` |  |
 | `n` <kbd>A</kbd> | `insert-after-end-of-line` |  |
 | `!i` <kbd>I</kbd> | `insert-at-beginning-of-line` |  |
-|  | `insert-by-motion` | Move by specified motion then enter insert-mode(`i`) |
-|  | `insert-after-by-motion` | Move by specified motion then enter insert-mode(`a`) |
-|  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
-|  | `insert-at-next-fold-start` | Move to next fold start then enter insert-mode |
+| `n` <kbd>gi</kbd> | `insert-at-last-insert` |  |
 | `n` <kbd>O</kbd> | `insert-above-with-newline` |  |
 | `n` <kbd>o</kbd> | `insert-below-with-newline` |  |
+|  | `insert-at-start-of-target` |  |
+| `vB` <kbd>I</kbd> | `insert-at-start-of-selection` |  |
+|  | `insert-at-end-of-target` |  |
+| `vB` <kbd>A</kbd> | `insert-at-end-of-selection` |  |
+|  | `insert-at-head-of-target` |  |
+|  | `insert-at-tail-of-target` |  |
+|  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
+|  | `insert-at-next-fold-start` | Move to next fold start then enter insert-mode |
 | `!i` <kbd>c</kbd><br/>`v` <kbd>s</kbd> | `change` |  |
 | `n` <kbd>s</kbd> | `substitute` |  |
 | `!i` <kbd>S</kbd> | `substitute-line` |  |
@@ -100,8 +106,6 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>l</kbd><br/>`!i` <kbd>SPC</kbd><br/>`!i` <kbd>→</kbd> | `move-right` |  |
 | `!i` <kbd>k</kbd><br/>`!i` <kbd>↑</kbd> | `move-up` |  |
 | `!i` <kbd>j</kbd><br/>`!i` <kbd>↓</kbd> | `move-down` |  |
-|  | `move-up-to-non-blank` | Move cursor up to non-blank char at same-column |
-|  | `move-down-to-non-blank` | Move cursor down to non-blank char at same-column |
 |  | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
 |  | `move-down-to-edge` | Move cursor down to **edge** char at same-column |
 | `!i` <kbd>w</kbd> | `move-to-next-word` |  |
@@ -119,6 +123,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>}</kbd> | `move-to-next-paragraph` |  |
 | `!i` <kbd>{</kbd> | `move-to-previous-paragraph` |  |
 | `!i` <kbd>0</kbd><br/>`!i` <kbd>home</kbd> | `move-to-beginning-of-line` |  |
+| `!i` <kbd>|</kbd> | `move-to-column` |  |
 | `!i` <kbd>$</kbd><br/>`!i` <kbd>end</kbd> | `move-to-last-character-of-line` |  |
 | `!i` <kbd>g\_</kbd> | `move-to-last-nonblank-character-of-line-and-down` |  |
 | `!i` <kbd>^</kbd> | `move-to-first-character-of-line` |  |
@@ -141,8 +146,8 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>T</kbd> | `till-backwards` |  |
 | `!i` <kbd>;</kbd> | `repeat-find` |  |
 | `!i` <kbd>,</kbd> | `repeat-find-reverse` |  |
-| `!i` <kbd>\`</kbd> | `move-to-mark` |  |
-| `!i` <kbd>'</kbd> | `move-to-mark-line` |  |
+|  | `move-to-mark` |  |
+|  | `move-to-mark-line` |  |
 | `!i` <kbd>/</kbd> | `search` |  |
 | `!i` <kbd>?</kbd> | `search-backwards` |  |
 | `!i` <kbd>*</kbd> | `search-current-word` |  |
@@ -219,6 +224,10 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <kbd>ie</kbd> | `inner-entire` |  |
 | `o,v` <kbd>ac</kbd> | `a-latest-change` |  |
 | `o,v` <kbd>ic</kbd> | `inner-latest-change` |  |
+| `!i` <kbd>gn</kbd> | `search-match-forward` |  |
+| `!i` <kbd>gN</kbd> | `search-match-backward` |  |
+| `o,v` <kbd>gv</kbd> | `previous-selection` |  |
+| `.with-range-marker!i` <kbd>⌃cmd-g</kbd><br/>`o,v` <kbd>ir</kbd> | `marked-range` |  |
 
 ## InsertMode
 
@@ -239,7 +248,6 @@ In this document, following abbreviations are used for shortness.
 | `n` <kbd>⌃r</kbd> | `redo` |  |
 | `!i` <kbd>za</kbd> | `toggle-fold` |  |
 | `iR` <kbd>⌃h</kbd><br/>`iR` <kbd>BS</kbd> | `replace-mode-backspace` |  |
-|  | `maximize-pane` |  |
 | `!i` <kbd>⌃e</kbd> | `scroll-down` |  |
 | `!i` <kbd>⌃y</kbd> | `scroll-up` |  |
 | `!i` <kbd>z⏎</kbd> | `scroll-cursor-to-top` |  |

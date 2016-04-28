@@ -9,72 +9,98 @@ Some commands which is not so useful(I commented in bellow) might be deleted in 
 
 # Summary
 
-| Kind | Command | Description |
-|:-----|:--------|:------------|
-| Operator | select-latest-change | Select latest yanked or changed range |
-| Operator | snake-case | CamelCase -> camel_case |
-| Operator | title-case | CamelCase -> Camel Case |
-| Operator | encode-uri-component | URI encode string |
-| Operator | decode-uri-component | Decode URL encoded string |
-| Operator | transform-string-by-select-list | Transform string by specified oprator selected from select-list |
-| Operator | transform-word-by-select-list | Transform string by specified oprator selected from select-list |
-| Operator | transform-smart-word-by-select-list | Transform InnerSmartWord by `transform-string-by-select-list` |
-| Operator | replace-with-register | Replace target with specified register value |
-| Operator | swap-with-register | Swap register value with target |
-| Operator | surround | Surround target by specified character like `(`, `[`, `"` |
-| Operator | surround-word | Surround **word** |
-| Operator | surround-smart-word | Surround **smart-word** |
-| Operator | map-surround | Surround each word(/w+/) within target |
-| Operator | delete-surround | Delete specified surround character like `(`, `[`, `"` |
-| Operator | delete-surround-any-pair | Delete surround character by auto-detect paired char from cursor enclosed pair |
-| Operator | delete-surround-any-pair-allow-forwarding | Delete surround character by auto-detect paired char from cursor enclosed pair and forwarding pair within same line |
-| Operator | change-surround | Change surround character, specify both from and to pair char |
-| Operator | change-surround-any-pair | Change surround character, from char is auto-detected |
-| Operator | change-surround-any-pair-allow-forwarding | Change surround character, from char is auto-detected from enclosed and forwarding area |
-| Operator | join-by-input | Transform multi-line to single-line by with specified separator character |
-| Operator | join-by-input-with-keeping-space | Join lines without padding space between each line |
-| Operator | split-string | Split single-line into multi-line by splitting specified separator chars |
-| Operator | reverse | Reverse lines(e.g reverse selected three line) |
-| Operator | put-before-and-select | Paste before then select |
-| Operator | put-after-and-select | Paste after then select |
-| Operator | insert-by-motion | Move by specified motion then enter insert-mode(`i`) |
-| Operator | insert-after-by-motion | Move by specified motion then enter insert-mode(`a`) |
-| Operator | insert-at-previous-fold-start | Move to previous fold start then enter insert-mode |
-| Operator | insert-at-next-fold-start | Move to next fold start then enter insert-mode |
-| Motion | move-up-to-non-blank | Move cursor up to non-blank char at same-column |
-| Motion | move-down-to-non-blank | Move cursor down to non-blank char at same-column |
-| Motion | move-up-to-edge | Move cursor up to **edge** char at same-column |
-| Motion | move-down-to-edge | Move cursor down to **edge** char at same-column |
-| Motion | move-to-next-alphanumeric-word | Move to next alphanumeric(`/w+/`) word |
-| Motion | move-to-previous-alphanumeric-word | Move to previous alphanumeric(`/w+/`) word |
-| Motion | move-to-end-of-alphanumeric-word | Move to end of alphanumeric(`/w+/`) word |
-| Motion | move-to-previous-fold-start | Move to previous fold start |
-| Motion | move-to-next-fold-start | Move to next fold start |
-| Motion | move-to-previous-fold-start-with-same-indent | Move to previous same-indented fold start |
-| Motion | move-to-next-fold-start-with-same-indent | Move to next same-indented fold start |
-| Motion | move-to-previous-fold-end | Move to previous fold end |
-| Motion | move-to-next-fold-end | Move to next fold end |
-| Motion | move-to-previous-function | Move to previous function |
-| Motion | move-to-next-function | Move to next function |
-| Motion | move-to-previous-string | Move to previous string(searched by `string.begin` scope) |
-| Motion | move-to-next-string | Move to next string(searched by `string.begin` scope) |
-| Motion | move-to-previous-number | Move to previous number(searched by `constant.numeric` scope) |
-| Motion | move-to-next-number | Move to next number(searched by `constant.numeric` scope) |
-| TextObject | a-smart-word | A word that consists of alphanumeric chars(`/[A-Za-z0-9_]/`) and hyphen `-` |
-| TextObject | inner-smart-word | Currently No diff from `a-smart-word` |
-| TextObject | a-any-pair-allow-forwarding | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
-| TextObject | inner-any-pair-allow-forwarding | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
-| TextObject | a-curly-bracket-allow-forwarding |  |
-| TextObject | inner-curly-bracket-allow-forwarding |  |
-| TextObject | a-square-bracket-allow-forwarding |  |
-| TextObject | inner-square-bracket-allow-forwarding |  |
-| TextObject | a-parenthesis-allow-forwarding |  |
-| TextObject | inner-parenthesis-allow-forwarding |  |
-| TextObject | a-angle-bracket-allow-forwarding |  |
-| TextObject | inner-angle-bracket-allow-forwarding |  |
-| InsertMode | insert-last-inserted | Insert text inserted in latest insert-mode. Equivalent to *i_CTRL-A* of pure Vim |
-| InsertMode | copy-from-line-below | Insert character of same-column of above line. Equivalent to *i_CTRL-E* of pure Vim |
-| Misc | maximize-pane |  |
+## Operator
+
+| Keymap | Command | Description |
+|:-------|:--------|:------------|
+|  | `select-latest-change` | Select latest yanked or changed range |
+|  | `snake-case` | CamelCase -> camel_case |
+|  | `title-case` | CamelCase -> Camel Case |
+|  | `encode-uri-component` | URI encode string |
+|  | `decode-uri-component` | Decode URL encoded string |
+|  | `transform-string-by-select-list` | Transform string by specified oprator selected from select-list |
+|  | `transform-word-by-select-list` | Transform string by specified oprator selected from select-list |
+|  | `transform-smart-word-by-select-list` | Transform InnerSmartWord by `transform-string-by-select-list` |
+|  | `replace-with-register` | Replace target with specified register value |
+|  | `swap-with-register` | Swap register value with target |
+|  | `surround` | Surround target by specified character like `(`, `[`, `"` |
+|  | `surround-word` | Surround **word** |
+|  | `surround-smart-word` | Surround **smart-word** |
+|  | `map-surround` | Surround each word(`/w+/`) within target |
+|  | `delete-surround` | Delete specified surround character like `(`, `[`, `"` |
+|  | `delete-surround-any-pair` | Delete surround character by auto-detect paired char from cursor enclosed pair |
+|  | `delete-surround-any-pair-allow-forwarding` | Delete surround character by auto-detect paired char from cursor enclosed pair and forwarding pair within same line |
+|  | `change-surround` | Change surround character, specify both from and to pair char |
+|  | `change-surround-any-pair` | Change surround character, from char is auto-detected |
+|  | `change-surround-any-pair-allow-forwarding` | Change surround character, from char is auto-detected from enclosed and forwarding area |
+|  | `join-by-input` | Transform multi-line to single-line by with specified separator character |
+|  | `join-by-input-with-keeping-space` | Join lines without padding space between each line |
+|  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
+|  | `reverse` | Reverse lines(e.g reverse selected three line) |
+|  | `put-before-and-select` | Paste before then select |
+|  | `put-after-and-select` | Paste after then select |
+|  | `add-selection` |  |
+|  | `set-cursors-to-start-of-target` |  |
+|  | `set-cursors-to-start-of-marked-range` |  |
+|  | `mark-range` |  |
+|  | `insert-at-start-of-target` |  |
+|  | `insert-at-end-of-target` |  |
+|  | `insert-at-head-of-target` |  |
+|  | `insert-at-tail-of-target` |  |
+|  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
+|  | `insert-at-next-fold-start` | Move to next fold start then enter insert-mode |
+
+## Motion
+
+| Keymap | Command | Description |
+|:-------|:--------|:------------|
+|  | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
+|  | `move-down-to-edge` | Move cursor down to **edge** char at same-column |
+|  | `move-to-next-alphanumeric-word` | Move to next alphanumeric(`/w+/`) word |
+|  | `move-to-previous-alphanumeric-word` | Move to previous alphanumeric(`/w+/`) word |
+|  | `move-to-end-of-alphanumeric-word` | Move to end of alphanumeric(`/w+/`) word |
+|  | `move-to-next-smart-word` | Move to next smart word (`/[w-]+/`) word |
+|  | `move-to-previous-smart-word` | Move to previous smart word (`/[w-]+/`) word |
+|  | `move-to-end-of-smart-word` | Move to end of smart word (`/[w-]+/`) word |
+|  | `move-to-mark` |  |
+|  | `move-to-mark-line` |  |
+|  | `move-to-previous-fold-start` | Move to previous fold start |
+|  | `move-to-next-fold-start` | Move to next fold start |
+|  | `move-to-previous-fold-start-with-same-indent` | Move to previous same-indented fold start |
+|  | `move-to-next-fold-start-with-same-indent` | Move to next same-indented fold start |
+|  | `move-to-previous-fold-end` | Move to previous fold end |
+|  | `move-to-next-fold-end` | Move to next fold end |
+|  | `move-to-previous-function` | Move to previous function |
+|  | `move-to-next-function` | Move to next function |
+|  | `move-to-previous-string` | Move to previous string(searched by `string.begin` scope) |
+|  | `move-to-next-string` | Move to next string(searched by `string.begin` scope) |
+|  | `move-to-previous-number` | Move to previous number(searched by `constant.numeric` scope) |
+|  | `move-to-next-number` | Move to next number(searched by `constant.numeric` scope) |
+
+## TextObject
+
+| Keymap | Command | Description |
+|:-------|:--------|:------------|
+|  | `a-smart-word` | A word that consists of alphanumeric chars(`/[A-Za-z0-9_]/`) and hyphen `-` |
+|  | `inner-smart-word` | Currently No diff from `a-smart-word` |
+|  | `a-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
+|  | `inner-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
+|  | `a-curly-bracket-allow-forwarding` |  |
+|  | `inner-curly-bracket-allow-forwarding` |  |
+|  | `a-square-bracket-allow-forwarding` |  |
+|  | `inner-square-bracket-allow-forwarding` |  |
+|  | `a-parenthesis-allow-forwarding` |  |
+|  | `inner-parenthesis-allow-forwarding` |  |
+|  | `a-angle-bracket-allow-forwarding` |  |
+|  | `inner-angle-bracket-allow-forwarding` |  |
+
+## InsertMode
+
+| Keymap | Command | Description |
+|:-------|:--------|:------------|
+|  | `insert-last-inserted` | Insert text inserted in latest insert-mode.<br/>Equivalent to *i_CTRL-A* of pure Vim |
+|  | `copy-from-line-below` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-E* of pure Vim |
+
 
 # Normal mode
 
