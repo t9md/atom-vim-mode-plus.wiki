@@ -42,7 +42,7 @@ This package is not vmp specific, it can create multiple persisted highlight.
 This package includes `vim-mode-plus-user:quick-highlight` commands.  
 This is operator to highlight keyword specified as operator target.  
 
-### [project-find-from-search](ttps://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md
+### [project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md
 
 Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
 
