@@ -22,7 +22,7 @@ Backgraund:
 [#265](https://github.com/t9md/atom-vim-mode-plus/issues/265)
 [#266](https://github.com/t9md/atom-vim-mode-plus/issues/266)
 
-Put following code in your `init.coffee`.
+Put following code in your `init.coffee`.  
 Ctrl, cmd combination keystroke is not supported in following code, extend it if you need.
 
 ```coffeescript
