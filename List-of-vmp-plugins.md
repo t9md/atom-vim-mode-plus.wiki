@@ -49,3 +49,9 @@ This is operator to highlight keyword specified as operator target.
 ### [project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md
 
 Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
+
+### [narrow](https://atom.io/packages/narrow) by t9md
+
+It's general purpose package similar to `unite.vim` or `helm-emacs`.  
+It have special integration with vmp.  
+From vmp's search input-ui, directly start `narrow:line` or `narrow:search`.  
