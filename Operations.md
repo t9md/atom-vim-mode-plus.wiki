@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.38.0  
-*generated at 2016-04-28T16:25:16.827Z*
+vim-mode-plus version: 0.40.0  
+*generated at 2016-05-12T06:07:22.522Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -158,6 +158,7 @@ vim-mode-plus version: 0.38.0
       - [ReplaceWithRegister](#replacewithregister--transformstring)
       - [Reverse](#reverse--transformstring)
       - [SnakeCase](#snakecase--transformstring)
+      - [SplitCharacter](#splitcharacter--transformstring)
       - [SplitString](#splitstring--transformstring)
       - [Surround](#surround--transformstring)
         - [DeleteSurround](#deletesurround--surround)
@@ -181,6 +182,7 @@ vim-mode-plus version: 0.38.0
       - [TransformWordBySelectList](#transformwordbyselectlist--transformstringbyselectlist)
     - [Yank](#yank--operator)
       - [YankLine](#yankline--yank)
+      - [YankToLastCharacterOfLine](#yanktolastcharacterofline--yank)
   - [OperatorError](#operatorerror--base)
   - [TextObject](#textobject--base)
     - [CurrentLine](#currentline--textobject)
@@ -771,7 +773,7 @@ vim-mode-plus version: 0.38.0
 - ::which: ```'start'```
 - ::direction: ```'prev'```
 - ::initialize`()`
-- ::getFoldRow`(which)`
+- ::getFoldRows`(which)`
 - ::getScanRows`(cursor)`
 - ::detectRow`(cursor)`
 - ::moveCursor`(cursor)`
@@ -1001,7 +1003,6 @@ vim-mode-plus version: 0.38.0
 - ::needFlash`()`
 - ::needTrackChange`()`
 - ::needStay`()`
-- ::markSelectedBufferRange`()`
 - ::restorePoint`(selection)`
 - ::observeSelectAction`()`
 - ::setTarget`(@target)`
@@ -1154,6 +1155,7 @@ vim-mode-plus version: 0.38.0
 - command: `vim-mode-plus:select-all-in-range-marker`
   - keymaps
     - `atom-text-editor.vim-mode-plus.with-range-marker:not(.insert-mode)`: <kbd>cmd-d</kbd>
+- ::requireTarget: ```false```: **Overridden**
 - ::target: ```'MarkedRange'```: **Overridden**
 - ::flashTarget: ```false```: **Overridden**
 
@@ -1415,6 +1417,10 @@ vim-mode-plus version: 0.38.0
 - ::hover: ```{ icon: ':snake-case:', emoji: ':snake:' }```
 - ::getNewText`(text)`
 
+### SplitCharacter < TransformString
+- command: `vim-mode-plus:split-character`
+- ::getNewText`(text)`
+
 ### SplitString < TransformString
 - command: `vim-mode-plus:split-string`
 - ::hover: ```{ icon: ':split-string:', emoji: ':hocho:' }```
@@ -1586,6 +1592,10 @@ vim-mode-plus version: 0.38.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>Y</kbd>
 - ::target: ```'MoveToRelativeLine'```: **Overridden**
+
+### YankToLastCharacterOfLine < Yank
+- command: `vim-mode-plus:yank-to-last-character-of-line`
+- ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
 
 ### OperatorError < Base
 - ::constructor`(@message)`: **Overridden**

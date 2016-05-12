@@ -14,6 +14,7 @@ Some commands which is not so useful(I commented in bellow) might be deleted in 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 |  | `select-latest-change` | Select latest yanked or changed range |
+|  | `split-character` |  |
 |  | `snake-case` | CamelCase -> camel_case |
 |  | `title-case` | CamelCase -> Camel Case |
 |  | `encode-uri-component` | URI encode string |
@@ -33,6 +34,7 @@ Some commands which is not so useful(I commented in bellow) might be deleted in 
 |  | `change-surround` | Change surround character, specify both from and to pair char |
 |  | `change-surround-any-pair` | Change surround character, from char is auto-detected |
 |  | `change-surround-any-pair-allow-forwarding` | Change surround character, from char is auto-detected from enclosed and forwarding area |
+|  | `yank-to-last-character-of-line` |  |
 |  | `join-by-input` | Transform multi-line to single-line by with specified separator character |
 |  | `join-by-input-with-keeping-space` | Join lines without padding space between each line |
 |  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
@@ -100,7 +102,6 @@ Some commands which is not so useful(I commented in bellow) might be deleted in 
 |:-------|:--------|:------------|
 |  | `insert-last-inserted` | Insert text inserted in latest insert-mode.<br/>Equivalent to *i_CTRL-A* of pure Vim |
 |  | `copy-from-line-below` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-E* of pure Vim |
-
 
 # Normal mode
 

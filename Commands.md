@@ -29,6 +29,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>~</kbd> | `toggle-case-and-move-right` |  |
 | `!i` <kbd>gU</kbd><br/>`o,v` <kbd>U</kbd> | `upper-case` |  |
 | `!i` <kbd>gu</kbd><br/>`o,v` <kbd>u</kbd> | `lower-case` |  |
+|  | `split-character` |  |
 | `!i` <kbd>gc</kbd> | `camel-case` |  |
 |  | `snake-case` | CamelCase -> camel_case |
 | `!i` <kbd>g-</kbd> | `dash-case` |  |
@@ -56,6 +57,7 @@ In this document, following abbreviations are used for shortness.
 |  | `change-surround-any-pair-allow-forwarding` | Change surround character, from char is auto-detected from enclosed and forwarding area |
 | `!i` <kbd>y</kbd> | `yank` |  |
 | `!i` <kbd>Y</kbd> | `yank-line` |  |
+|  | `yank-to-last-character-of-line` |  |
 | `!i` <kbd>J</kbd> | `join` |  |
 | `!i` <kbd>gJ</kbd> | `join-with-keeping-space` |  |
 |  | `join-by-input` | Transform multi-line to single-line by with specified separator character |
