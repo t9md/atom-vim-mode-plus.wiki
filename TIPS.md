@@ -32,7 +32,7 @@ So, you have to
 1. Disable **each** keymap by mapping it to `unset!`.
 2. Then map `ctrl-w` to `core:close` which close pane.
 
-For step1, you have to find all the keymaps using `ctrl-w` as prefix by observing key-binding-resolve(`cmd-.`).  
+For step1, you have to find all the keymaps which use `ctrl-w` as prefix by observing key-binding-resolver(`cmd-.`).  
 You can use [disable-keybindings](https://atom.io/packages/disable-keybindings) to make this process easier.  
 
 Here is example when you don't use disable-keybindings package with vim-mode-plus v0.44.1.
