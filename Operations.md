@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.40.0  
-*generated at 2016-05-12T06:07:22.522Z*
+vim-mode-plus version: 0.44.1  
+*generated at 2016-06-15T01:14:49.351Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -8,6 +8,7 @@ vim-mode-plus version: 0.40.0
     - [InsertLastInserted](#insertlastinserted--insertmode)
     - [InsertRegister](#insertregister--insertmode)
   - [MiscCommand](#misccommand--base)
+    - [ActivateNormalModeOnce](#activatenormalmodeonce--misccommand)
     - [ReplaceModeBackspace](#replacemodebackspace--misccommand)
     - [ReverseSelections](#reverseselections--misccommand)
       - [BlockwiseOtherEnd](#blockwiseotherend--reverseselections)
@@ -22,7 +23,7 @@ vim-mode-plus version: 0.40.0
       - [ScrollCursorToLeft](#scrollcursortoleft--scroll)
         - [ScrollCursorToRight](#scrollcursortoright--scrollcursortoleft)
       - [ScrollDown](#scrolldown--scroll)
-        - [ScrollUp](#scrollup--scrolldown)
+      - [ScrollUp](#scrollup--scroll)
     - [ToggleFold](#togglefold--misccommand)
     - [Undo](#undo--misccommand)
       - [Redo](#redo--undo)
@@ -124,6 +125,7 @@ vim-mode-plus version: 0.40.0
       - [SelectAllInRangeMarker](#selectallinrangemarker--addselection)
     - [Delete](#delete--operator)
       - [DeleteLeft](#deleteleft--delete)
+      - [DeleteLine](#deleteline--delete)
       - [DeleteRight](#deleteright--delete)
       - [DeleteToLastCharacterOfLine](#deletetolastcharacterofline--delete)
     - [Increase](#increase--operator)
@@ -144,6 +146,7 @@ vim-mode-plus version: 0.40.0
       - [SetCursorsToStartOfMarkedRange](#setcursorstostartofmarkedrange--setcursorstostartoftarget)
     - [TransformString](#transformstring--operator)
       - [CamelCase](#camelcase--transformstring)
+      - [CompactSpaces](#compactspaces--transformstring)
       - [DashCase](#dashcase--transformstring)
       - [DecodeUriComponent](#decodeuricomponent--transformstring)
       - [EncodeUriComponent](#encodeuricomponent--transformstring)
@@ -155,10 +158,11 @@ vim-mode-plus version: 0.40.0
         - [JoinByInput](#joinbyinput--joinwithkeepingspace)
           - [JoinByInputWithKeepingSpace](#joinbyinputwithkeepingspace--joinbyinput)
       - [LowerCase](#lowercase--transformstring)
+      - [PascalCase](#pascalcase--transformstring)
       - [ReplaceWithRegister](#replacewithregister--transformstring)
       - [Reverse](#reverse--transformstring)
       - [SnakeCase](#snakecase--transformstring)
-      - [SplitCharacter](#splitcharacter--transformstring)
+      - [SplitByCharacter](#splitbycharacter--transformstring)
       - [SplitString](#splitstring--transformstring)
       - [Surround](#surround--transformstring)
         - [DeleteSurround](#deletesurround--surround)
@@ -287,6 +291,7 @@ vim-mode-plus version: 0.40.0
 - ::hasCount`()`
 - ::getBlockwiseSelections`()`
 - ::updateSelectionProperties`()`
+- ::preserveCount`()`
 - ::isComplete`()`
 - ::target: ```null```
 - ::hasTarget`()`
@@ -342,7 +347,6 @@ vim-mode-plus version: 0.40.0
   - keymaps
     - `atom-text-editor.vim-mode-plus.insert-mode`: <kbd>ctrl-y</kbd>
 - ::rowDelta: ```-1```
-- ::getTargetRange`(cursor, translation)`
 - ::execute`()`
 
 ### CopyFromLineBelow < CopyFromLineAbove
@@ -364,6 +368,13 @@ vim-mode-plus version: 0.40.0
 
 ### MiscCommand < Base
 - ::constructor`()`: `super`: **Overridden**
+
+### ActivateNormalModeOnce < MiscCommand
+- command: `vim-mode-plus:activate-normal-mode-once`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.insert-mode`: <kbd>ctrl-o</kbd>
+- ::thisCommandName: ```'vim-mode-plus:activate-normal-mode-once'```
+- ::execute`()`
 
 ### ReplaceModeBackspace < MiscCommand
 - command: `vim-mode-plus:replace-mode-backspace`
@@ -453,15 +464,13 @@ vim-mode-plus version: 0.40.0
 - command: `vim-mode-plus:scroll-down`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-e</kbd>
-- ::direction: ```'down'```
 - ::execute`()`
-- ::keepCursorOnScreen`()`
 
-### ScrollUp < ScrollDown
+### ScrollUp < Scroll
 - command: `vim-mode-plus:scroll-up`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-y</kbd>
-- ::direction: ```'up'```: **Overridden**
+- ::execute`()`
 
 ### ToggleFold < MiscCommand
 - command: `vim-mode-plus:toggle-fold`
@@ -739,7 +748,7 @@ vim-mode-plus version: 0.40.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>%</kbd>
 - ::inclusive: ```true```: **Overridden**
-- ::member: ```[ 'Parenthesis', 'CurlyBracket', 'SquareBracket' ]```
+- ::member: ```[ 'Parenthesis', 'CurlyBracket', 'SquareBracket', 'AngleBracket' ]```
 - ::moveCursor`(cursor)`
 - ::getPoint`(cursor)`
 
@@ -999,7 +1008,7 @@ vim-mode-plus version: 0.40.0
 - ::requireTarget: ```true```: **Overridden**
 - ::finalMode: ```'normal'```
 - ::finalSubmode: ```null```
-- ::setMarkForChange`(_arg)`
+- ::setMarkForChange`(range)`
 - ::needFlash`()`
 - ::needTrackChange`()`
 - ::needStay`()`
@@ -1047,7 +1056,6 @@ vim-mode-plus version: 0.40.0
 - ::requireTarget: ```true```: **Overridden**
 - ::trackChange: ```true```: **Overridden**
 - ::supportInsertionCount: ```false```: **Overridden**
-- ::getAutoIndentedTextForNewLine`(selection, text)`
 - ::execute`()`: `super`: **Overridden**
 
 ### ChangeToLastCharacterOfLine < Change
@@ -1175,6 +1183,12 @@ vim-mode-plus version: 0.40.0
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>X</kbd>
 - ::target: ```'MoveLeft'```: **Overridden**
 
+### DeleteLine < Delete
+- command: `vim-mode-plus:delete-line`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>D</kbd>
+- ::mutateSelection`(selection)`: `super`: **Overridden**
+
 ### DeleteRight < Delete
 - command: `vim-mode-plus:delete-right`
   - keymaps
@@ -1186,6 +1200,7 @@ vim-mode-plus version: 0.40.0
 - command: `vim-mode-plus:delete-to-last-character-of-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>D</kbd>
+    - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>D</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
 - ::initialize`()`
 - ::execute`()`: `super`: **Overridden**
@@ -1316,6 +1331,14 @@ vim-mode-plus version: 0.40.0
 - ::hover: ```{ icon: ':camel-case:', emoji: ':camel:' }```
 - ::getNewText`(text)`
 
+### CompactSpaces < TransformString
+- command: `vim-mode-plus:compact-spaces`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g space</kbd>
+- ::displayName: ```'Compact space'```
+- ::mutateSelection`(selection)`: **Overridden**
+- ::getNewText`(text)`
+
 ### DashCase < TransformString
 - command: `vim-mode-plus:dash-case`
   - keymaps
@@ -1402,6 +1425,14 @@ vim-mode-plus version: 0.40.0
 - ::hover: ```{ icon: ':lower-case:', emoji: ':point_down:' }```
 - ::getNewText`(text)`
 
+### PascalCase < TransformString
+- command: `vim-mode-plus:pascal-case`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g C</kbd>
+- ::displayName: ```'Pascalize'```
+- ::hover: ```{ icon: ':pascal-case:', emoji: ':triangular_ruler:' }```
+- ::getNewText`(text)`
+
 ### ReplaceWithRegister < TransformString
 - command: `vim-mode-plus:replace-with-register`
 - ::hover: ```{ icon: ':replace-with-register:', emoji: ':pencil:' }```
@@ -1417,8 +1448,8 @@ vim-mode-plus version: 0.40.0
 - ::hover: ```{ icon: ':snake-case:', emoji: ':snake:' }```
 - ::getNewText`(text)`
 
-### SplitCharacter < TransformString
-- command: `vim-mode-plus:split-character`
+### SplitByCharacter < TransformString
+- command: `vim-mode-plus:split-by-character`
 - ::getNewText`(text)`
 
 ### SplitString < TransformString

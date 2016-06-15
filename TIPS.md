@@ -23,3 +23,48 @@ Backgraund:
 [#266](https://github.com/t9md/atom-vim-mode-plus/issues/266)
 
 Use [keystroke](https://atom.io/packages/keystroke)
+
+## How can I use `ctrl-w` to close pane?
+
+`ctrl-w` is used as prefix key for many commands and Atom keymap currently not providing easy way to disable prefixed key in bulk.
+So, you have to
+
+1. Disable **each** keymap by mapping it to `unset!`.
+2. Then map `ctrl-w` to `core:close` which close pane.
+
+For step1, you have to find all the keymaps using `ctrl-w` as prefix by observing key-binding-resolve(`cmd-.`).  
+You can use [disable-keybindings](https://atom.io/packages/disable-keybindings) to make this process easier.  
+
+Here is example when you don't use disable-keybindings package with vim-mode-plus v0.44.1.
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  # Disable all the keymap defined in keymaps/vim-mode-plus.cson in this scope
+  'ctrl-w ctrl-h': 'unset!'
+  'ctrl-w h': 'unset!'
+  'ctrl-w left': 'unset!'
+  'ctrl-w ctrl-l': 'unset!'
+  'ctrl-w l': 'unset!'
+  'ctrl-w right': 'unset!'
+  'ctrl-w ctrl-k': 'unset!'
+  'ctrl-w k': 'unset!'
+  'ctrl-w up': 'unset!'
+  'ctrl-w ctrl-j': 'unset!'
+  'ctrl-w j': 'unset!'
+  'ctrl-w down': 'unset!'
+  'ctrl-w ctrl-w': 'unset!'
+  'ctrl-w w': 'unset!'
+  'ctrl-w ctrl-p': 'unset!'
+  'ctrl-w p': 'unset!'
+  'ctrl-w ctrl-c': 'unset!'
+  'ctrl-w c': 'unset!'
+  'ctrl-w ctrl-v': 'unset!'
+  'ctrl-w v': 'unset!'
+  'ctrl-w ctrl-s': 'unset!'
+  'ctrl-w s': 'unset!'
+  'ctrl-w ctrl-q': 'unset!'
+  'ctrl-w z': 'unset!'
+  'ctrl-w q': 'unset!'
+
+  'ctrl-w': 'core:close'
+```
