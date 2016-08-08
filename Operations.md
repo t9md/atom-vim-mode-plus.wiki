@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.44.1  
-*generated at 2016-06-15T01:14:49.351Z*
+vim-mode-plus version: 0.50.0  
+*generated at 2016-08-08T12:49:16.273Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -189,6 +189,9 @@ vim-mode-plus version: 0.44.1
       - [YankToLastCharacterOfLine](#yanktolastcharacterofline--yank)
   - [OperatorError](#operatorerror--base)
   - [TextObject](#textobject--base)
+    - [Comment](#comment--textobject)
+      - [AComment](#acomment--comment)
+      - [InnerComment](#innercomment--comment)
     - [CurrentLine](#currentline--textobject)
       - [ACurrentLine](#acurrentline--currentline)
       - [InnerCurrentLine](#innercurrentline--currentline)
@@ -250,9 +253,6 @@ vim-mode-plus version: 0.44.1
         - [InnerTag](#innertag--tag)
     - [Paragraph](#paragraph--textobject)
       - [AParagraph](#aparagraph--paragraph)
-      - [Comment](#comment--paragraph)
-        - [AComment](#acomment--comment)
-        - [InnerComment](#innercomment--comment)
       - [Indentation](#indentation--paragraph)
         - [AIndentation](#aindentation--indentation)
         - [InnerIndentation](#innerindentation--indentation)
@@ -910,7 +910,7 @@ vim-mode-plus version: 0.44.1
 - command: `vim-mode-plus:scroll-full-screen-down`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-f</kbd>
-- ::coefficient: ```1```
+- ::amountOfPage: ```1```
 - ::initialize`()`
 - ::scroll`()`
 - ::select`()`: `super`: **Overridden**
@@ -921,19 +921,19 @@ vim-mode-plus version: 0.44.1
 - command: `vim-mode-plus:scroll-full-screen-up`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-b</kbd>
-- ::coefficient: ```-1```: **Overridden**
+- ::amountOfPage: ```-1```: **Overridden**
 
 ### ScrollHalfScreenDown < ScrollFullScreenDown
 - command: `vim-mode-plus:scroll-half-screen-down`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-d</kbd>
-- ::coefficient: ```0.5```: **Overridden**
+- ::amountOfPage: ```0.5```: **Overridden**
 
 ### ScrollHalfScreenUp < ScrollHalfScreenDown
 - command: `vim-mode-plus:scroll-half-screen-up`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-u</kbd>
-- ::coefficient: ```-0.5```: **Overridden**
+- ::amountOfPage: ```-0.5```: **Overridden**
 
 ### SearchBase < Motion
 - ::backwards: ```false```
@@ -1015,6 +1015,7 @@ vim-mode-plus version: 0.44.1
 - ::restorePoint`(selection)`
 - ::observeSelectAction`()`
 - ::setTarget`(@target)`
+- ::forceWise`(wise)`
 - ::selectTarget`()`
 - ::setTextToRegisterForSelection`(selection)`
 - ::setTextToRegister`(text, selection)`
@@ -1640,6 +1641,20 @@ vim-mode-plus version: 0.44.1
 - ::isLinewise`()`
 - ::select`()`
 
+### Comment < TextObject
+- ::selectTextObject`(selection)`
+- ::getRowRangeForCommentAtBufferRow`(row)`
+
+### AComment < Comment
+- command: `vim-mode-plus:a-comment`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a /</kbd>
+
+### InnerComment < Comment
+- command: `vim-mode-plus:inner-comment`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i /</kbd>
+
 ### CurrentLine < TextObject
 - ::selectTextObject`(selection)`
 
@@ -1738,6 +1753,7 @@ vim-mode-plus version: 0.44.1
 
 ### AngleBracket < Pair
 - ::pair: ```[ '<', '>' ]```: **Overridden**
+- ::inner: ```false```
 
 ### AAngleBracket < AngleBracket
 - command: `vim-mode-plus:a-angle-bracket`
@@ -1779,6 +1795,7 @@ vim-mode-plus version: 0.44.1
 - command: `vim-mode-plus:a-any-pair`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a s</kbd>
+- ::inner: ```false```
 
 ### AnyPairAllowForwarding < AnyPair
 - ::allowForwarding: ```true```: **Overridden**
@@ -1807,6 +1824,7 @@ vim-mode-plus version: 0.44.1
 - command: `vim-mode-plus:inner-any-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i q</kbd>
+- ::inner: ```true```
 
 ### InnerAnyPair < AnyPair
 - command: `vim-mode-plus:inner-any-pair`
@@ -1816,6 +1834,7 @@ vim-mode-plus version: 0.44.1
 ### CurlyBracket < Pair
 - ::pair: ```[ '{', '}' ]```: **Overridden**
 - ::allowNextLine: ```true```: **Overridden**
+- ::inner: ```false```
 
 ### ACurlyBracket < CurlyBracket
 - command: `vim-mode-plus:a-curly-bracket`
@@ -1842,6 +1861,7 @@ vim-mode-plus version: 0.44.1
 ### Parenthesis < Pair
 - ::pair: ```[ '(', ')' ]```: **Overridden**
 - ::allowNextLine: ```true```: **Overridden**
+- ::inner: ```false```
 
 ### AParenthesis < Parenthesis
 - command: `vim-mode-plus:a-parenthesis`
@@ -1871,6 +1891,7 @@ vim-mode-plus version: 0.44.1
 
 ### BackTick < Quote
 - ::pair: ```[ '`', '`' ]```: **Overridden**
+- ::inner: ```false```
 
 ### ABackTick < BackTick
 - command: `vim-mode-plus:a-back-tick`
@@ -1884,6 +1905,7 @@ vim-mode-plus version: 0.44.1
 
 ### DoubleQuote < Quote
 - ::pair: ```[ '"', '"' ]```: **Overridden**
+- ::inner: ```false```
 
 ### ADoubleQuote < DoubleQuote
 - command: `vim-mode-plus:a-double-quote`
@@ -1894,9 +1916,11 @@ vim-mode-plus version: 0.44.1
 - command: `vim-mode-plus:inner-double-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i "</kbd>
+- ::inner: ```true```: **Overridden**
 
 ### SingleQuote < Quote
 - ::pair: ```[ '\'', '\'' ]```: **Overridden**
+- ::inner: ```false```
 
 ### ASingleQuote < SingleQuote
 - command: `vim-mode-plus:a-single-quote`
@@ -1911,6 +1935,7 @@ vim-mode-plus version: 0.44.1
 ### SquareBracket < Pair
 - ::pair: ```[ '[', ']' ]```: **Overridden**
 - ::allowNextLine: ```true```: **Overridden**
+- ::inner: ```false```
 
 ### ASquareBracket < SquareBracket
 - command: `vim-mode-plus:a-square-bracket`
@@ -1942,6 +1967,7 @@ vim-mode-plus version: 0.44.1
 - ::findTagState`(stack, tagState)`
 - ::findOpen`(from, pattern)`: **Overridden**
 - ::findClose`(from, pattern)`: **Overridden**
+- ::inner: ```false```
 
 ### ATag < Tag
 - command: `vim-mode-plus:a-tag`
@@ -1957,26 +1983,13 @@ vim-mode-plus version: 0.44.1
 - ::getStartRow`(startRow, fn)`
 - ::getEndRow`(startRow, fn)`
 - ::getRange`(startRow)`
-- ::selectParagraph`(selection)`
+- ::selectParagraph`(selection, _arg)`
 - ::selectTextObject`(selection)`
 
 ### AParagraph < Paragraph
 - command: `vim-mode-plus:a-paragraph`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a p</kbd>
-
-### Comment < Paragraph
-- ::getRange`(startRow)`: **Overridden**
-
-### AComment < Comment
-- command: `vim-mode-plus:a-comment`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a /</kbd>
-
-### InnerComment < Comment
-- command: `vim-mode-plus:inner-comment`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i /</kbd>
 
 ### Indentation < Paragraph
 - ::getRange`(startRow)`: **Overridden**
@@ -2031,6 +2044,7 @@ vim-mode-plus version: 0.44.1
 - command: `vim-mode-plus:inner-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i w</kbd>
+- ::inner: ```true```
 
 ### SmartWord < Word
 - ::wordRegExp: ```/[\w-]+/```

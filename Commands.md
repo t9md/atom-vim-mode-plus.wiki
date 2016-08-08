@@ -24,18 +24,21 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>d</kbd><br/>`v` <kbd>x</kbd> | `delete` |  |
 | `n` <kbd>x</kbd> | `delete-right` |  |
 | `n` <kbd>X</kbd> | `delete-left` |  |
-| `!i` <kbd>D</kbd> | `delete-to-last-character-of-line` |  |
+| `!i` <kbd>D</kbd><br/>`vB` <kbd>D</kbd> | `delete-to-last-character-of-line` |  |
+| `v` <kbd>D</kbd> | `delete-line` |  |
 | `!i` <kbd>g~</kbd><br/>`o,v` <kbd>~</kbd> | `toggle-case` |  |
 | `!i` <kbd>~</kbd> | `toggle-case-and-move-right` |  |
 | `!i` <kbd>gU</kbd><br/>`o,v` <kbd>U</kbd> | `upper-case` |  |
 | `!i` <kbd>gu</kbd><br/>`o,v` <kbd>u</kbd> | `lower-case` |  |
-|  | `split-character` |  |
+|  | `split-by-character` |  |
 | `!i` <kbd>gc</kbd> | `camel-case` |  |
 |  | `snake-case` | CamelCase -> camel_case |
+| `!i` <kbd>gC</kbd> | `pascal-case` | text_before -> TextAfter |
 | `!i` <kbd>g-</kbd> | `dash-case` |  |
 |  | `title-case` | CamelCase -> Camel Case |
 |  | `encode-uri-component` | URI encode string |
 |  | `decode-uri-component` | Decode URL encoded string |
+| `!i` <kbd>gSPC</kbd> | `compact-spaces` | Compact multiple spaces to single space |
 |  | `transform-string-by-select-list` | Transform string by specified oprator selected from select-list |
 |  | `transform-word-by-select-list` | Transform string by specified oprator selected from select-list |
 |  | `transform-smart-word-by-select-list` | Transform InnerSmartWord by `transform-string-by-select-list` |
@@ -212,10 +215,10 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <kbd>it</kbd> | `inner-tag` |  |
 | `o,v` <kbd>ap</kbd> | `a-paragraph` |  |
 | `o,v` <kbd>ip</kbd> | `inner-paragraph` |  |
-| `o,v` <kbd>a/</kbd> | `a-comment` |  |
-| `o,v` <kbd>i/</kbd> | `inner-comment` |  |
 | `o,v` <kbd>ai</kbd> | `a-indentation` |  |
 | `o,v` <kbd>ii</kbd> | `inner-indentation` |  |
+| `o,v` <kbd>a/</kbd> | `a-comment` |  |
+| `o,v` <kbd>i/</kbd> | `inner-comment` |  |
 | `o,v` <kbd>az</kbd> | `a-fold` |  |
 | `o,v` <kbd>iz</kbd> | `inner-fold` |  |
 | `o,v` <kbd>af</kbd> | `a-function` |  |
@@ -260,3 +263,4 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>zz</kbd> | `scroll-cursor-to-middle-leave` |  |
 | `!i` <kbd>zs</kbd> | `scroll-cursor-to-left` |  |
 | `!i` <kbd>ze</kbd> | `scroll-cursor-to-right` |  |
+| `i` <kbd>⌃o</kbd> | `activate-normal-mode-once` |  |

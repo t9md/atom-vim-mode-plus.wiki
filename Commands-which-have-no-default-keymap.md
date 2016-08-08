@@ -14,7 +14,7 @@ Some commands which is not so useful(I commented in bellow) might be deleted in 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 |  | `select-latest-change` | Select latest yanked or changed range |
-|  | `split-character` |  |
+|  | `split-by-character` |  |
 |  | `snake-case` | CamelCase -> camel_case |
 |  | `title-case` | CamelCase -> Camel Case |
 |  | `encode-uri-component` | URI encode string |
@@ -102,6 +102,7 @@ Some commands which is not so useful(I commented in bellow) might be deleted in 
 |:-------|:--------|:------------|
 |  | `insert-last-inserted` | Insert text inserted in latest insert-mode.<br/>Equivalent to *i_CTRL-A* of pure Vim |
 |  | `copy-from-line-below` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-E* of pure Vim |
+
 
 # Normal mode
 
