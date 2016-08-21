@@ -21,3 +21,20 @@ Node    : 5.10.0
 - Understand that you can not use same scope selector twice in single `keymap.cson`. [Read this](https://github.com/t9md/atom-vim-mode-plus/issues/291#issuecomment-225481880)
 - You can invoke any commands via "Command Palette"(<kbd>Cmd+Shift+P</kbd>). Invoking that command directly via Command Palette works?
 - You can observe how Atom understand your keystroke by activating "Keybinding Resolver: Toggle"(<kdb>Cmd-.</kbd>). How "Keybinging Resolver" says against your keystroke.
+
+# Ideal issue reporting
+
+You can ignore following guide if you want.
+
+#### Carefully pick descriptive and concise issue subject.
+So that me and other user can easily identify distinctive issue.
+
+#### What do you want?(New feature? Config option? Fix behavior dissatisfaction?)
+Describe your expectation with short sentence, before diving into detailed explanation.
+
+#### But what actually is.
+If your expectation is to change current behavior, give me the sample text, operation(`keystrokes`) and result.
+
+### Why?
+Why do you think its important? You use it frequently?
+Give me typical use case. Other user also benefits by solving this problem?
