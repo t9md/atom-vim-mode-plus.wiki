@@ -7,16 +7,13 @@ First define following function in your `init.coffee`
 ```coffeescript
 # init.coffee
 # -------------------------
-# General service consumer factory
-getConsumer = (packageName, provider) ->
-  (fn) ->
-    atom.packages.onDidActivatePackage (pack) ->
-      return unless pack.name is packageName
-      service = pack.mainModule[provider]()
+# General service consumer function
+consumeService = (packageName, providerName, fn) ->
+  disposable = atom.packages.onDidActivatePackage (pack) ->
+    if pack.name is packageName
+      service = pack.mainModule[providerName]()
       fn(service)
-
-# get vim-mode-plus service API provider
-consumeVimModePlus = getConsumer 'vim-mode-plus', 'provideVimModePlus'
+      disposable.dispose()
 ```
 
 # Example
@@ -40,7 +37,7 @@ All the rest you have to do is set keymap for those commands.
 * init.coffee
 
 ```coffeescript
-consumeVimModePlus ({Base}) ->
+consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
   Motion = Base.getClass('Motion')
   class MoveUp extends Motion
     @commandPrefix: 'vim-mode-plus-user'
@@ -77,7 +74,7 @@ requireVimModePlus = (path) ->
   packPath = atom.packages.resolvePackagePath('vim-mode-plus')
   require "#{packPath}/lib/#{path}"
 
-consumeVimModePlus ({Base}) ->
+consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
   _ = require 'underscore-plus'
   {getIndentLevelForBufferRow} = requireVimModePlus './utils'
 
@@ -102,16 +99,12 @@ consumeVimModePlus ({Base}) ->
   MoveDownToSameIndent.registerCommand()
 ```
 
-## [Advanced] Releasing package as vmp plugin
-
-[[Create vmp plugin]]
-
 ## [Advanced] TransformString by external command
 
 By extending TransformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
 
 ```coffeescript
-consumeVimModePlus ({Base}) ->
+consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
   TransformStringByExternalCommand = Base.getClass('TransformStringByExternalCommand')
 
   class Sort extends TransformStringByExternalCommand
@@ -147,4 +140,18 @@ consumeVimModePlus ({Base}) ->
   # Just for demonstration, Simplify IncrementNumber and DecrementNumber
   Base.getClass('IncrementNumber')::displayName = '++'
   Base.getClass('DecrementNumber')::displayName = '--'
+```
+
+## [Advanced] Modifying existing motion
+
+In this example, directly modify existing motion to prevent cursor position change as a result of scrolling.
+Thus, making `ctrl-f`, `ctrl-b`, `ctrl-u` and `ctrl-d` to do only scroll without changing cursor position.
+You can go back to cursor position by `escape`.
+
+```coffeescript
+consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
+   # Override prototype function to do nothing(to prevent cursor position change.).
+   # This require understanding existing implementation and not recommended since it affects
+   # all the motions which inherits this class(in this case ctrl-b, ctrl-u, ctrl-d).
+  Base.getClass('ScrollFullScreenDown')::moveCursor = ->
 ```
