@@ -15,6 +15,23 @@ atom-text-editor::shadow div.lines div:last-child .line:last-child {
 }
 ```
 
+## Change style depending on operation mode.
+
+Set following code in your `styles.less` and modify it as you want.
+
+```less
+.cursor-line-background(@mode, @color) {
+  atom-text-editor.vim-mode-plus.@{mode}.is-focused::shadow {
+    & .lines .line.cursor-line {
+      background-color: @color
+    }
+  }
+}
+.cursor-line-background(normal-mode, fadeout(gray, 80%));
+.cursor-line-background(insert-mode, fadeout(green, 80%));
+.cursor-line-background(operator-pending-mode, fadeout(yellow, 80%));
+```
+
 ## Define command for multiple keystroke.
 
 Backgraund:
