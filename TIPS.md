@@ -86,6 +86,15 @@ Here is example when you don't use disable-keybindings package with vim-mode-plu
   'ctrl-w': 'core:close'
 ```
 
+## Escape from insert-mode by typing <kbd>jk</kbd> quickly.
+
+<kbd>Esc</kbd> is a little far from home position, and <kbd>ctrl-[</kbd> is difficult to type.
+
+```coffeescript
+'atom-text-editor.vim-mode-plus.insert-mode':
+  'j k': 'vim-mode-plus:activate-normal-mode' # jk to escape
+```
+
 ## Clear multiple selection when escaped from `insert` mode
 
 In vim-mode-plus, `visual-block` mode is achieved by using multiple-cursor(=or selection).  
