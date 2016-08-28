@@ -121,7 +121,7 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
         vimState.editor.clearSelections()
 ```
 
-## Escape from `insert-mode` when focus lost.
+## Escape `insert-mode` when focus lost.
 
 *Requirement: v0.53.0 and later*
 
