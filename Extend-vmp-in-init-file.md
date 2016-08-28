@@ -1,9 +1,9 @@
 <!-- TOC START -->
 - [Example](#example)
-  - [[Simple] moveUp/moveDown motion](#simplemoveupmovedownmotion)
-  - [[Advanced] move-up(down)-to-same-indent](#advancedmoveupdowntosameindent)
-  - [[Advanced] TransformString by external command](#advancedtransformstringbyexternalcommand)
-  - [[Advanced] Modifying existing motion](#advancedmodifyingexistingmotion)
+  - [[Simple] moveUp/moveDown motion](#simple-moveupmovedown-motion)
+  - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
+  - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
+  - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
 
 <!-- TOC END -->
 
