@@ -1,3 +1,12 @@
+<!-- TOC START -->
+- [Example](#example)
+  - [[Simple] moveUp/moveDown motion](#simplemoveupmovedownmotion)
+  - [[Advanced] move-up(down)-to-same-indent](#advancedmoveupdowntosameindent)
+  - [[Advanced] TransformString by external command](#advancedtransformstringbyexternalcommand)
+  - [[Advanced] Modifying existing motion](#advancedmodifyingexistingmotion)
+
+<!-- TOC END -->
+
 You can extends vim-mode-plus by adding your original Motion/Operator/TextObject.  
 You don't even create Atom package, just adding small code in your `init.coffee` is enough.  
 I'll explain here HOW-TO.  
