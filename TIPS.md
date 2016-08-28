@@ -120,3 +120,14 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
       if mode is 'insert'
         vimState.editor.clearSelections()
 ```
+
+## Escape from `insert-mode` when focus lost.
+
+*Requirement: v0.53.0 and later*
+
+Put following snippet in your `init.coffee`.  
+
+```coffeescript
+atom.commands.add 'atom-text-editor.vim-mode-plus.insert-mode', 'blur', ->
+  atom.commands.dispatch(this, 'vim-mode-plus:reset-normal-mode')
+```
