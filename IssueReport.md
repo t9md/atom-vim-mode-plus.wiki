@@ -1,3 +1,10 @@
+<!-- TOC START min:1 max:3 -->
+  - [For all issue.](#for-all-issue)
+  - [Some keybinding not working?](#some-keybinding-not-working)
+  - [Ideal issue reporting](#ideal-issue-reporting)
+
+<!-- TOC END -->
+
 Here is the information I need when you open issue.
 
 ## For all issue.
@@ -22,7 +29,7 @@ Node    : 5.10.0
 - You can invoke any commands via "Command Palette"(<kbd>Cmd+Shift+P</kbd>). Invoking that command directly via Command Palette works?
 - You can observe how Atom understand your keystroke by activating "Keybinding Resolver: Toggle"(<kdb>Cmd-.</kbd>). How "Keybinging Resolver" says against your keystroke.
 
-# Ideal issue reporting
+## Ideal issue reporting
 
 You can ignore following guide if you want.
 
@@ -35,6 +42,6 @@ Describe your expectation with short sentence, before diving into detailed expla
 #### But what actually is.
 If your expectation is to change current behavior, give me the sample text, operation(`keystrokes`) and result.
 
-### Why?
+#### Why?
 Why do you think its important? You use it frequently?
 Give me typical use case. Other user also benefits by solving this problem?

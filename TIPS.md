@@ -1,4 +1,4 @@
-<!-- TOC START -->
+<!-- TOC START min:1 max:3 -->
   - [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
   - [Change style depending on operation mode.](#change-style-depending-on-operation-mode)
   - [Define command for multiple keystroke.](#define-command-for-multiple-keystroke)
@@ -8,6 +8,7 @@
   - [Escape `insert-mode` when focus lost.](#escape-insert-mode-when-focus-lost)
 
 <!-- TOC END -->
+
 
 ## Hide indent-guide on last buffer row.
 

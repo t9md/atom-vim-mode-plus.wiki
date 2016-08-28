@@ -1,3 +1,13 @@
+<!-- TOC START min:1 max:3 -->
+- [Note for plugin author](#note-for-plugin-author)
+  - [What function of vmp core you can safely depend on in your plugin?](#what-function-of-vmp-core-you-can-safely-depend-on-in-your-plugin)
+  - [What's is `@extend()`? Do I need to call in my plugin class?](#whats-is-extend-do-i-need-to-call-in-my-plugin-class)
+- [General purpose class](#general-purpose-class)
+
+<!-- TOC END -->
+
+# Overview
+
 See also
 - [[Extend vmp in init file]]
 - [[List of vmp plugins]]

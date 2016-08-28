@@ -1,3 +1,21 @@
+<!-- TOC START max:3 -->
+- [kind](#kind)
+    - [Operations package](#operations-package)
+    - [Other package](#other-package)
+- [Operations package](#operations-package)
+    - [move-to-symbols by t9md](#move-to-symbols-by-t9md)
+    - [jasmine-increase-focus by t9md](#jasmine-increase-focus-by-t9md)
+    - [subword-movement by crshd](#subword-movement-by-crshd)
+    - [replace-with-execution by t9md](#replace-with-execution-by-t9md)
+    - [move-selected-text by t9md](#move-selected-text-by-t9md)
+    - [quick-highlight by t9md](#quick-highlight-by-t9md)
+- [Other package](#other-package)
+    - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
+    - [project-find-from-search by t9md](#project-find-from-search-by-t9md)
+    - [narrow by t9md](#narrow-by-t9md)
+
+<!-- TOC END -->
+
 Intentionally use word **plugin** to distinguish it from normal general Atom package.
 
 **Use link to package on atom.io**. User can jump to github repo from there.  

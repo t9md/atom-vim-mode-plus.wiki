@@ -1,4 +1,15 @@
-# Keymap selector abbreviations
+<!-- TOC START min:1 max:3 -->
+  - [Keymap selector abbreviations](#keymap-selector-abbreviations)
+  - [Operator](#operator)
+  - [Motion](#motion)
+  - [TextObject](#textobject)
+  - [InsertMode](#insertmode)
+  - [MiscCommand](#misccommand)
+
+<!-- TOC END -->
+
+
+## Keymap selector abbreviations
 
 In this document, following abbreviations are used for shortness.
 
