@@ -6,7 +6,8 @@
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
   - [Clear multiple selection when escaped from `insert` mode](#clear-multiple-selection-when-escaped-from-insert-mode)
   - [Escape `insert-mode` when focus lost.](#escape-insert-mode-when-focus-lost)
-<!-- /TOC END -->
+
+<!-- TOC END -->
 
 ## Hide indent-guide on last buffer row.
 
