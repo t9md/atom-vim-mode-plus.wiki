@@ -1,12 +1,3 @@
-
-- [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
-- [Change style depending on operation mode.](#change-style-depending-on-operation-mode)
-- [Define command for multiple keystroke.](#define-command-for-multiple-keystroke)
-- [How can I use `ctrl-w` to close pane?](#how-can-i-use-ctrl-w-to-close-pane)
-- [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-kbdjkkbd-quickly)
-- [Clear multiple selection when escaped from `insert` mode](#clear-multiple-selection-when-escaped-from-insert-mode)
-- [Escape from `insert-mode` when focus lost.](#escape-from-insert-mode-when-focus-lost)
-
 ## Hide indent-guide on last buffer row.
 
 vim-mode-plus prevents move cursor on Atom's last buffer row.  
