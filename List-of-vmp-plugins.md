@@ -1,4 +1,4 @@
-<!-- TOC START max:3 -->
+<!-- TOC START max:3 min:1 link:true update:true -->
 - [kind](#kind)
     - [Operations package](#operations-package)
     - [Other package](#other-package)

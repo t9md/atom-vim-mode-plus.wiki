@@ -1,6 +1,6 @@
-<!-- TOC START min:1 max:3 -->
+<!-- TOC START min:1 max:3 link:true update:true -->
   - [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
-  - [Change style depending on operation mode.](#change-style-depending-on-operation-mode)
+  - [Highlight cursor-line differently depending on current mode.](#highlight-cursor-line-differently-depending-on-current-mode)
   - [Define command for multiple keystroke.](#define-command-for-multiple-keystroke)
   - [How can I use `ctrl-w` to close pane?](#how-can-i-use-ctrl-w-to-close-pane)
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
@@ -27,7 +27,7 @@ atom-text-editor::shadow div.lines div:last-child .line:last-child {
 }
 ```
 
-## Change style depending on operation mode.
+## Highlight cursor-line differently depending on current mode.
 
 Set following code in your `styles.less` and modify it as you want.
 
