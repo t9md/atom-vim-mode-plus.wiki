@@ -1,4 +1,4 @@
-<!-- TOC START min:1 max:3 -->
+<!-- TOC START min:1 max:3 link:true update:true -->
   - [Keymap selector abbreviations](#keymap-selector-abbreviations)
   - [Operator](#operator)
   - [Motion](#motion)
@@ -7,7 +7,6 @@
   - [MiscCommand](#misccommand)
 
 <!-- TOC END -->
-
 
 ## Keymap selector abbreviations
 
@@ -49,6 +48,7 @@ In this document, following abbreviations are used for shortness.
 |  | `title-case` | CamelCase -> Camel Case |
 |  | `encode-uri-component` | URI encode string |
 |  | `decode-uri-component` | Decode URL encoded string |
+| `!i` <kbd>g|</kbd> | `trim-string` | trim() string |
 | `!i` <kbd>gSPC</kbd> | `compact-spaces` | Compact multiple spaces to single space |
 |  | `transform-string-by-select-list` | Transform string by specified oprator selected from select-list |
 |  | `transform-word-by-select-list` | Transform string by specified oprator selected from select-list |
@@ -88,11 +88,11 @@ In this document, following abbreviations are used for shortness.
 |  | `put-before-and-select` | Paste before then select |
 |  | `put-after-and-select` | Paste after then select |
 | `!i` <kbd>r</kbd> | `replace` |  |
-|  | `add-selection` |  |
+| `!i` <kbd>g⌘-d</kbd> | `add-selection` |  |
 | `.with-range-marker!i` <kbd>⌘-d</kbd> | `select-all-in-range-marker` |  |
 |  | `set-cursors-to-start-of-target` |  |
-|  | `set-cursors-to-start-of-marked-range` |  |
-|  | `mark-range` |  |
+|  | `set-cursors-to-start-of-range-marker` |  |
+|  | `create-range-marker` |  |
 | `n` <kbd>i</kbd> | `activate-insert-mode` |  |
 | `n` <kbd>R</kbd> | `activate-replace-mode` |  |
 | `n` <kbd>a</kbd> | `insert-after` |  |
@@ -102,9 +102,9 @@ In this document, following abbreviations are used for shortness.
 | `n` <kbd>O</kbd> | `insert-above-with-newline` |  |
 | `n` <kbd>o</kbd> | `insert-below-with-newline` |  |
 |  | `insert-at-start-of-target` |  |
-| `vB` <kbd>I</kbd> | `insert-at-start-of-selection` |  |
+| `v` <kbd>I</kbd> | `insert-at-start-of-selection` |  |
 |  | `insert-at-end-of-target` |  |
-| `vB` <kbd>A</kbd> | `insert-at-end-of-selection` |  |
+| `v` <kbd>A</kbd> | `insert-at-end-of-selection` |  |
 |  | `insert-at-head-of-target` |  |
 |  | `insert-at-tail-of-target` |  |
 |  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
@@ -243,7 +243,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <kbd>gn</kbd> | `search-match-forward` |  |
 | `!i` <kbd>gN</kbd> | `search-match-backward` |  |
 | `o,v` <kbd>gv</kbd> | `previous-selection` |  |
-| `.with-range-marker!i` <kbd>⌃cmd-g</kbd><br/>`o,v` <kbd>ir</kbd> | `marked-range` |  |
+| `.with-range-marker!i` <kbd>⌃cmd-g</kbd><br/>`o,v` <kbd>ir</kbd> | `range-marker` |  |
 
 ## InsertMode
 
