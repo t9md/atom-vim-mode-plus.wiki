@@ -45,7 +45,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>gc</code> | `camel-case` | `hello-world` -> `helloWorld` |
 |  | `snake-case` | `HelloWorld` -> `hello_world` |
 | `!i` <code>gC</code> | `pascal-case` | `hello_world` -> `HelloWorld` |
-| `!i` <code>g-</code> | `dash-case` | HelloWorld -> hello-world |
+| `!i` <code>g\-</code> | `dash-case` | HelloWorld -> hello-world |
 |  | `title-case` | `HelloWorld` -> `Hello World` |
 |  | `encode-uri-component` | `Hello World` -> `Hello%20World` |
 |  | `decode-uri-component` | `Hello%20World` -> `Hello World` |
@@ -79,7 +79,7 @@ In this document, following abbreviations are used for shortness.
 |  | `join-by-input-with-keeping-space` | Join lines without padding space between each line |
 |  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
 |  | `reverse` | Reverse lines(e.g reverse selected three line) |
-| `n` <code>.</code> | `repeat` |  |
+| `n` <code>\.</code> | `repeat` |  |
 | `!i` <code>⌃a</code> | `increase` |  |
 | `!i` <code>⌃x</code> | `decrease` |  |
 | `!i` <code>g⌃a</code> | `increment-number` |  |
@@ -137,16 +137,16 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-next-smart-word` | Move to next smart word (`/[w-]+/`) word |
 |  | `move-to-previous-smart-word` | Move to previous smart word (`/[w-]+/`) word |
 |  | `move-to-end-of-smart-word` | Move to end of smart word (`/[w-]+/`) word |
-| `!i` <code>}</code> | `move-to-next-paragraph` |  |
-| `!i` <code>{</code> | `move-to-previous-paragraph` |  |
+| `!i` <code>\}</code> | `move-to-next-paragraph` |  |
+| `!i` <code>\{</code> | `move-to-previous-paragraph` |  |
 | `!i` <code>0</code><br/>`!i` <code>home</code> | `move-to-beginning-of-line` |  |
 | `!i` <code>&#124;</code> | `move-to-column` |  |
 | `!i` <code>$</code><br/>`!i` <code>end</code> | `move-to-last-character-of-line` |  |
-| `!i` <code>g_</code> | `move-to-last-nonblank-character-of-line-and-down` |  |
+| `!i` <code>g\_</code> | `move-to-last-nonblank-character-of-line-and-down` |  |
 | `!i` <code>^</code> | `move-to-first-character-of-line` |  |
-| `!i` <code>-</code> | `move-to-first-character-of-line-up` |  |
-| `!i` <code>+</code><br/>`!i` <code>⏎</code> | `move-to-first-character-of-line-down` |  |
-| `!i` <code>_</code> | `move-to-first-character-of-line-and-down` |  |
+| `!i` <code>\-</code> | `move-to-first-character-of-line-up` |  |
+| `!i` <code>\+</code><br/>`!i` <code>⏎</code> | `move-to-first-character-of-line-down` |  |
+| `!i` <code>\_</code> | `move-to-first-character-of-line-and-down` |  |
 | `!i` <code>gg</code> | `move-to-first-line` |  |
 | `!i` <code>G</code> | `move-to-last-line` |  |
 | `#!i` <code>%</code> | `move-to-line-by-percent` |  |
@@ -167,8 +167,8 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-mark-line` |  |
 | `!i` <code>/</code> | `search` |  |
 | `!i` <code>?</code> | `search-backwards` |  |
-| `!i` <code>*</code> | `search-current-word` |  |
-| `!i` <code>#</code> | `search-current-word-backwards` |  |
+| `!i` <code>\*</code> | `search-current-word` |  |
+| `!i` <code>\#</code> | `search-current-word-backwards` |  |
 | `!i` <code>n</code> | `repeat-search` |  |
 | `!i` <code>N</code> | `repeat-search-reverse` |  |
 |  | `move-to-previous-fold-start` | Move to previous fold start |
@@ -205,18 +205,18 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>i"</code> | `inner-double-quote` |  |
 | `o,v` <code>a'</code> | `a-single-quote` |  |
 | `o,v` <code>i'</code> | `inner-single-quote` |  |
-| `o,v` <code>a`</code> | `a-back-tick` |  |
-| `o,v` <code>i`</code> | `inner-back-tick` |  |
-| `o,v` <code>a{</code><br/>`o,v` <code>a}</code><br/>`o,v` <code>aB</code> | `a-curly-bracket` |  |
-| `o,v` <code>i{</code><br/>`o,v` <code>i}</code><br/>`o,v` <code>iB</code> | `inner-curly-bracket` |  |
+| `o,v` <code>a\`</code> | `a-back-tick` |  |
+| `o,v` <code>i\`</code> | `inner-back-tick` |  |
+| `o,v` <code>a\{</code><br/>`o,v` <code>a\}</code><br/>`o,v` <code>aB</code> | `a-curly-bracket` |  |
+| `o,v` <code>i\{</code><br/>`o,v` <code>i\}</code><br/>`o,v` <code>iB</code> | `inner-curly-bracket` |  |
 |  | `a-curly-bracket-allow-forwarding` |  |
 |  | `inner-curly-bracket-allow-forwarding` |  |
-| `o,v` <code>a[</code><br/>`o,v` <code>a]</code> | `a-square-bracket` |  |
-| `o,v` <code>i[</code><br/>`o,v` <code>i]</code> | `inner-square-bracket` |  |
+| `o,v` <code>a\[</code><br/>`o,v` <code>a\]</code> | `a-square-bracket` |  |
+| `o,v` <code>i\[</code><br/>`o,v` <code>i\]</code> | `inner-square-bracket` |  |
 |  | `a-square-bracket-allow-forwarding` |  |
 |  | `inner-square-bracket-allow-forwarding` |  |
-| `o,v` <code>a(</code><br/>`o,v` <code>a)</code><br/>`o,v` <code>ab</code> | `a-parenthesis` |  |
-| `o,v` <code>i(</code><br/>`o,v` <code>i)</code><br/>`o,v` <code>ib</code> | `inner-parenthesis` |  |
+| `o,v` <code>a\(</code><br/>`o,v` <code>a\)</code><br/>`o,v` <code>ab</code> | `a-parenthesis` |  |
+| `o,v` <code>i\(</code><br/>`o,v` <code>i\)</code><br/>`o,v` <code>ib</code> | `inner-parenthesis` |  |
 |  | `a-parenthesis-allow-forwarding` |  |
 |  | `inner-parenthesis-allow-forwarding` |  |
 | `o,v` <code>a<</code><br/>`o,v` <code>a></code> | `a-angle-bracket` |  |
@@ -269,9 +269,9 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>⌃y</code> | `scroll-up` |  |
 | `!i` <code>z⏎</code> | `scroll-cursor-to-top` |  |
 | `!i` <code>zt</code> | `scroll-cursor-to-top-leave` |  |
-| `!i` <code>z-</code> | `scroll-cursor-to-bottom` |  |
+| `!i` <code>z\-</code> | `scroll-cursor-to-bottom` |  |
 | `!i` <code>zb</code> | `scroll-cursor-to-bottom-leave` |  |
-| `!i` <code>z.</code> | `scroll-cursor-to-middle` |  |
+| `!i` <code>z\.</code> | `scroll-cursor-to-middle` |  |
 | `!i` <code>zz</code> | `scroll-cursor-to-middle-leave` |  |
 | `!i` <code>zs</code> | `scroll-cursor-to-left` |  |
 | `!i` <code>ze</code> | `scroll-cursor-to-right` |  |
