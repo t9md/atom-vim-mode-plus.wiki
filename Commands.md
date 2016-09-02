@@ -244,7 +244,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>gn</code> | `search-match-forward` |  |
 | `!i` <code>gN</code> | `search-match-backward` |  |
 | `o,v` <code>gv</code> | `previous-selection` |  |
-| `%!i` <code>⌃cmd-g</code><br/>`o,v` <code>ir</code> | `range-marker` |  |
+| `%!i` <code>⌃⌘g</code><br/>`o,v` <code>ir</code> | `range-marker` |  |
 
 ## InsertMode
 
