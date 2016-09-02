@@ -12,53 +12,54 @@
 
 In this document, following abbreviations are used for shortness.
 
-| Abbrev | Selector                     | Description             |
-|:-------|:-----------------------------|:------------------------|
-| `!i`   | `:not(.insert-mode)`         | except insert-mode      |
-| `i`    | `.insert-mode`               |                         |
-| `o`    | `.operator-pending-mode`     |                         |
-| `n`    | `.normal-mode`               |                         |
-| `v`    | `.visual-mode`               |                         |
-| `vB`   | `.visual-mode.blockwise`     |                         |
-| `vL`   | `.visual-mode.linewise`      |                         |
-| `vC`   | `.visual-mode.characterwise` |                         |
-| `iR`   | `.insert-mode.replace`       |                         |
-| `#`    | `.with-count`                | when count is specified |
+| Abbrev | Selector                     | Description                 |
+|:-------|:-----------------------------|:----------------------------|
+| `!i`   | `:not(.insert-mode)`         | except insert-mode          |
+| `i`    | `.insert-mode`               |                             |
+| `o`    | `.operator-pending-mode`     |                             |
+| `n`    | `.normal-mode`               |                             |
+| `v`    | `.visual-mode`               |                             |
+| `vB`   | `.visual-mode.blockwise`     |                             |
+| `vL`   | `.visual-mode.linewise`      |                             |
+| `vC`   | `.visual-mode.characterwise` |                             |
+| `iR`   | `.insert-mode.replace`       |                             |
+| `#`    | `.with-count`                | when count is specified     |
+| `%`    | `.with-range-marker`         | when range-marker is exists |
 
 ## Operator
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 |  | `select-latest-change` | Select latest yanked or changed range |
-| `n` <kbd>gv</kbd> | `select-previous-selection` | Select last selected visual area in current buffer |
-| `!i` <kbd>d</kbd><br/>`v` <kbd>x</kbd> | `delete` |  |
-| `n` <kbd>x</kbd> | `delete-right` |  |
-| `n` <kbd>X</kbd> | `delete-left` |  |
-| `!i` <kbd>D</kbd><br/>`vB` <kbd>D</kbd> | `delete-to-last-character-of-line` |  |
-| `v` <kbd>D</kbd> | `delete-line` |  |
-| `!i` <kbd>g~</kbd><br/>`o,v` <kbd>~</kbd> | `toggle-case` |  |
-| `!i` <kbd>~</kbd> | `toggle-case-and-move-right` |  |
-| `!i` <kbd>gU</kbd><br/>`o,v` <kbd>U</kbd> | `upper-case` |  |
-| `!i` <kbd>gu</kbd><br/>`o,v` <kbd>u</kbd> | `lower-case` |  |
+| `n` <code>gv</code> | `select-previous-selection` | Select last selected visual area in current buffer |
+| `!i` <code>d</code><br/>`v` <code>x</code> | `delete` |  |
+| `n` <code>x</code> | `delete-right` |  |
+| `n` <code>X</code> | `delete-left` |  |
+| `!i` <code>D</code><br/>`vB` <code>D</code> | `delete-to-last-character-of-line` |  |
+| `v` <code>D</code> | `delete-line` |  |
+| `!i` <code>g~</code><br/>`o,v` <code>~</code> | `toggle-case` | `Hello World` -> `hELLO wORLD` |
+| `!i` <code>~</code> | `toggle-case-and-move-right` | `Hello World` -> `hELLO wORLD` |
+| `!i` <code>gU</code><br/>`o,v` <code>U</code> | `upper-case` | `Hello World` -> `HELLO WORLD` |
+| `!i` <code>gu</code><br/>`o,v` <code>u</code> | `lower-case` | `Hello World` -> `hello world` |
 |  | `split-by-character` |  |
-| `!i` <kbd>gc</kbd> | `camel-case` |  |
-|  | `snake-case` | CamelCase -> camel_case |
-| `!i` <kbd>gC</kbd> | `pascal-case` | text_before -> TextAfter |
-| `!i` <kbd>g-</kbd> | `dash-case` |  |
-|  | `title-case` | CamelCase -> Camel Case |
-|  | `encode-uri-component` | URI encode string |
-|  | `decode-uri-component` | Decode URL encoded string |
-| `!i` <kbd>g|</kbd> | `trim-string` | trim() string |
-| `!i` <kbd>gSPC</kbd> | `compact-spaces` | Compact multiple spaces to single space |
-|  | `transform-string-by-select-list` | Transform string by specified oprator selected from select-list |
-|  | `transform-word-by-select-list` | Transform string by specified oprator selected from select-list |
+| `!i` <code>gc</code> | `camel-case` | `hello-world` -> `helloWorld` |
+|  | `snake-case` | `HelloWorld` -> `hello_world` |
+| `!i` <code>gC</code> | `pascal-case` | `hello_world` -> `HelloWorld` |
+| `!i` <code>g-</code> | `dash-case` | HelloWorld -> hello-world |
+|  | `title-case` | `HelloWorld` -> `Hello World` |
+|  | `encode-uri-component` | `Hello World` -> `Hello%20World` |
+|  | `decode-uri-component` | `Hello%20World` -> `Hello World` |
+| `!i` <code>g&#124;</code> | `trim-string` | ` hello ` -> `hello` |
+| `!i` <code>gSPC</code> | `compact-spaces` | `  a    b    c` -> `a b c` |
+|  | `transform-string-by-select-list` | Interactively choose string transformation operator from select-list |
+|  | `transform-word-by-select-list` | Interactively choose string transformation operator from select-list |
 |  | `transform-smart-word-by-select-list` | Transform InnerSmartWord by `transform-string-by-select-list` |
 |  | `replace-with-register` | Replace target with specified register value |
 |  | `swap-with-register` | Swap register value with target |
-| `!i` <kbd>></kbd> | `indent` |  |
-| `!i` <kbd><</kbd> | `outdent` |  |
-| `!i` <kbd>=</kbd> | `auto-indent` |  |
-| `!i` <kbd>g/</kbd> | `toggle-line-comments` |  |
+| `!i` <code>></code> | `indent` |  |
+| `!i` <code><</code> | `outdent` |  |
+| `!i` <code>=</code> | `auto-indent` |  |
+| `!i` <code>g/</code> | `toggle-line-comments` |  |
 |  | `surround` | Surround target by specified character like `(`, `[`, `"` |
 |  | `surround-word` | Surround **word** |
 |  | `surround-smart-word` | Surround **smart-word** |
@@ -69,107 +70,107 @@ In this document, following abbreviations are used for shortness.
 |  | `change-surround` | Change surround character, specify both from and to pair char |
 |  | `change-surround-any-pair` | Change surround character, from char is auto-detected |
 |  | `change-surround-any-pair-allow-forwarding` | Change surround character, from char is auto-detected from enclosed and forwarding area |
-| `!i` <kbd>y</kbd> | `yank` |  |
-| `!i` <kbd>Y</kbd> | `yank-line` |  |
+| `!i` <code>y</code> | `yank` |  |
+| `!i` <code>Y</code> | `yank-line` |  |
 |  | `yank-to-last-character-of-line` |  |
-| `!i` <kbd>J</kbd> | `join` |  |
-| `!i` <kbd>gJ</kbd> | `join-with-keeping-space` |  |
+| `!i` <code>J</code> | `join` |  |
+| `!i` <code>gJ</code> | `join-with-keeping-space` |  |
 |  | `join-by-input` | Transform multi-line to single-line by with specified separator character |
 |  | `join-by-input-with-keeping-space` | Join lines without padding space between each line |
 |  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
 |  | `reverse` | Reverse lines(e.g reverse selected three line) |
-| `n` <kbd>.</kbd> | `repeat` |  |
-| `!i` <kbd>⌃a</kbd> | `increase` |  |
-| `!i` <kbd>⌃x</kbd> | `decrease` |  |
-| `!i` <kbd>g⌃a</kbd> | `increment-number` |  |
-| `!i` <kbd>g⌃x</kbd> | `decrement-number` |  |
-| `!i` <kbd>P</kbd> | `put-before` |  |
-| `!i` <kbd>p</kbd> | `put-after` |  |
+| `n` <code>.</code> | `repeat` |  |
+| `!i` <code>⌃a</code> | `increase` |  |
+| `!i` <code>⌃x</code> | `decrease` |  |
+| `!i` <code>g⌃a</code> | `increment-number` |  |
+| `!i` <code>g⌃x</code> | `decrement-number` |  |
+| `!i` <code>P</code> | `put-before` |  |
+| `!i` <code>p</code> | `put-after` |  |
 |  | `put-before-and-select` | Paste before then select |
 |  | `put-after-and-select` | Paste after then select |
-| `!i` <kbd>r</kbd> | `replace` |  |
-| `!i` <kbd>g⌘-d</kbd> | `add-selection` |  |
-| `.with-range-marker!i` <kbd>⌘-d</kbd> | `select-all-in-range-marker` |  |
+| `!i` <code>r</code> | `replace` |  |
+| `!i` <code>g⌘d</code> | `add-selection` | Add selection on each matching word within target range |
+| `%!i` <code>⌘d</code> | `select-all-in-range-marker` | Add selection on each matching word within target range |
 |  | `set-cursors-to-start-of-target` |  |
 |  | `set-cursors-to-start-of-range-marker` |  |
 |  | `create-range-marker` |  |
-| `n` <kbd>i</kbd> | `activate-insert-mode` |  |
-| `n` <kbd>R</kbd> | `activate-replace-mode` |  |
-| `n` <kbd>a</kbd> | `insert-after` |  |
-| `n` <kbd>A</kbd> | `insert-after-end-of-line` |  |
-| `!i` <kbd>I</kbd> | `insert-at-beginning-of-line` |  |
-| `n` <kbd>gi</kbd> | `insert-at-last-insert` |  |
-| `n` <kbd>O</kbd> | `insert-above-with-newline` |  |
-| `n` <kbd>o</kbd> | `insert-below-with-newline` |  |
+| `n` <code>i</code> | `activate-insert-mode` |  |
+| `n` <code>R</code> | `activate-replace-mode` |  |
+| `n` <code>a</code> | `insert-after` |  |
+| `n` <code>A</code> | `insert-after-end-of-line` |  |
+| `!i` <code>I</code> | `insert-at-beginning-of-line` |  |
+| `n` <code>gi</code> | `insert-at-last-insert` |  |
+| `n` <code>O</code> | `insert-above-with-newline` |  |
+| `n` <code>o</code> | `insert-below-with-newline` |  |
 |  | `insert-at-start-of-target` |  |
-| `v` <kbd>I</kbd> | `insert-at-start-of-selection` |  |
+| `v` <code>I</code> | `insert-at-start-of-selection` |  |
 |  | `insert-at-end-of-target` |  |
-| `v` <kbd>A</kbd> | `insert-at-end-of-selection` |  |
+| `v` <code>A</code> | `insert-at-end-of-selection` |  |
 |  | `insert-at-head-of-target` |  |
 |  | `insert-at-tail-of-target` |  |
 |  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
 |  | `insert-at-next-fold-start` | Move to next fold start then enter insert-mode |
-| `!i` <kbd>c</kbd><br/>`v` <kbd>s</kbd> | `change` |  |
-| `n` <kbd>s</kbd> | `substitute` |  |
-| `!i` <kbd>S</kbd> | `substitute-line` |  |
-| `!i` <kbd>C</kbd> | `change-to-last-character-of-line` |  |
+| `!i` <code>c</code><br/>`v` <code>s</code> | `change` |  |
+| `n` <code>s</code> | `substitute` |  |
+| `!i` <code>S</code> | `substitute-line` |  |
+| `!i` <code>C</code> | `change-to-last-character-of-line` |  |
 
 ## Motion
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `!i` <kbd>h</kbd><br/>`!i` <kbd>←</kbd> | `move-left` |  |
-| `!i` <kbd>l</kbd><br/>`!i` <kbd>SPC</kbd><br/>`!i` <kbd>→</kbd> | `move-right` |  |
-| `!i` <kbd>k</kbd><br/>`!i` <kbd>↑</kbd> | `move-up` |  |
-| `!i` <kbd>j</kbd><br/>`!i` <kbd>↓</kbd> | `move-down` |  |
+| `!i` <code>h</code><br/>`!i` <code>←</code> | `move-left` |  |
+| `!i` <code>l</code><br/>`!i` <code>SPC</code><br/>`!i` <code>→</code> | `move-right` |  |
+| `!i` <code>k</code><br/>`!i` <code>↑</code> | `move-up` |  |
+| `!i` <code>j</code><br/>`!i` <code>↓</code> | `move-down` |  |
 |  | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
 |  | `move-down-to-edge` | Move cursor down to **edge** char at same-column |
-| `!i` <kbd>w</kbd> | `move-to-next-word` |  |
-| `!i` <kbd>b</kbd> | `move-to-previous-word` |  |
-| `!i` <kbd>e</kbd> | `move-to-end-of-word` |  |
-| `!i` <kbd>W</kbd> | `move-to-next-whole-word` |  |
-| `!i` <kbd>B</kbd> | `move-to-previous-whole-word` |  |
-| `!i` <kbd>E</kbd> | `move-to-end-of-whole-word` |  |
+| `!i` <code>w</code> | `move-to-next-word` |  |
+| `!i` <code>b</code> | `move-to-previous-word` |  |
+| `!i` <code>e</code> | `move-to-end-of-word` |  |
+| `!i` <code>W</code> | `move-to-next-whole-word` |  |
+| `!i` <code>B</code> | `move-to-previous-whole-word` |  |
+| `!i` <code>E</code> | `move-to-end-of-whole-word` |  |
 |  | `move-to-next-alphanumeric-word` | Move to next alphanumeric(`/w+/`) word |
 |  | `move-to-previous-alphanumeric-word` | Move to previous alphanumeric(`/w+/`) word |
 |  | `move-to-end-of-alphanumeric-word` | Move to end of alphanumeric(`/w+/`) word |
 |  | `move-to-next-smart-word` | Move to next smart word (`/[w-]+/`) word |
 |  | `move-to-previous-smart-word` | Move to previous smart word (`/[w-]+/`) word |
 |  | `move-to-end-of-smart-word` | Move to end of smart word (`/[w-]+/`) word |
-| `!i` <kbd>}</kbd> | `move-to-next-paragraph` |  |
-| `!i` <kbd>{</kbd> | `move-to-previous-paragraph` |  |
-| `!i` <kbd>0</kbd><br/>`!i` <kbd>home</kbd> | `move-to-beginning-of-line` |  |
-| `!i` <kbd>|</kbd> | `move-to-column` |  |
-| `!i` <kbd>$</kbd><br/>`!i` <kbd>end</kbd> | `move-to-last-character-of-line` |  |
-| `!i` <kbd>g\_</kbd> | `move-to-last-nonblank-character-of-line-and-down` |  |
-| `!i` <kbd>^</kbd> | `move-to-first-character-of-line` |  |
-| `!i` <kbd>-</kbd> | `move-to-first-character-of-line-up` |  |
-| `!i` <kbd>+</kbd><br/>`!i` <kbd>⏎</kbd> | `move-to-first-character-of-line-down` |  |
-| `!i` <kbd>\_</kbd> | `move-to-first-character-of-line-and-down` |  |
-| `!i` <kbd>gg</kbd> | `move-to-first-line` |  |
-| `!i` <kbd>G</kbd> | `move-to-last-line` |  |
-| `#!i` <kbd>%</kbd> | `move-to-line-by-percent` |  |
-| `!i` <kbd>H</kbd> | `move-to-top-of-screen` |  |
-| `!i` <kbd>M</kbd> | `move-to-middle-of-screen` |  |
-| `!i` <kbd>L</kbd> | `move-to-bottom-of-screen` |  |
-| `!i` <kbd>⌃f</kbd> | `scroll-full-screen-down` |  |
-| `!i` <kbd>⌃b</kbd> | `scroll-full-screen-up` |  |
-| `!i` <kbd>⌃d</kbd> | `scroll-half-screen-down` |  |
-| `!i` <kbd>⌃u</kbd> | `scroll-half-screen-up` |  |
-| `!i` <kbd>f</kbd> | `find` |  |
-| `!i` <kbd>F</kbd> | `find-backwards` |  |
-| `!i` <kbd>t</kbd> | `till` |  |
-| `!i` <kbd>T</kbd> | `till-backwards` |  |
-| `!i` <kbd>;</kbd> | `repeat-find` |  |
-| `!i` <kbd>,</kbd> | `repeat-find-reverse` |  |
+| `!i` <code>}</code> | `move-to-next-paragraph` |  |
+| `!i` <code>{</code> | `move-to-previous-paragraph` |  |
+| `!i` <code>0</code><br/>`!i` <code>home</code> | `move-to-beginning-of-line` |  |
+| `!i` <code>&#124;</code> | `move-to-column` |  |
+| `!i` <code>$</code><br/>`!i` <code>end</code> | `move-to-last-character-of-line` |  |
+| `!i` <code>g_</code> | `move-to-last-nonblank-character-of-line-and-down` |  |
+| `!i` <code>^</code> | `move-to-first-character-of-line` |  |
+| `!i` <code>-</code> | `move-to-first-character-of-line-up` |  |
+| `!i` <code>+</code><br/>`!i` <code>⏎</code> | `move-to-first-character-of-line-down` |  |
+| `!i` <code>_</code> | `move-to-first-character-of-line-and-down` |  |
+| `!i` <code>gg</code> | `move-to-first-line` |  |
+| `!i` <code>G</code> | `move-to-last-line` |  |
+| `#!i` <code>%</code> | `move-to-line-by-percent` |  |
+| `!i` <code>H</code> | `move-to-top-of-screen` |  |
+| `!i` <code>M</code> | `move-to-middle-of-screen` |  |
+| `!i` <code>L</code> | `move-to-bottom-of-screen` |  |
+| `!i` <code>⌃f</code> | `scroll-full-screen-down` |  |
+| `!i` <code>⌃b</code> | `scroll-full-screen-up` |  |
+| `!i` <code>⌃d</code> | `scroll-half-screen-down` |  |
+| `!i` <code>⌃u</code> | `scroll-half-screen-up` |  |
+| `!i` <code>f</code> | `find` |  |
+| `!i` <code>F</code> | `find-backwards` |  |
+| `!i` <code>t</code> | `till` |  |
+| `!i` <code>T</code> | `till-backwards` |  |
+| `!i` <code>;</code> | `repeat-find` |  |
+| `!i` <code>,</code> | `repeat-find-reverse` |  |
 |  | `move-to-mark` |  |
 |  | `move-to-mark-line` |  |
-| `!i` <kbd>/</kbd> | `search` |  |
-| `!i` <kbd>?</kbd> | `search-backwards` |  |
-| `!i` <kbd>*</kbd> | `search-current-word` |  |
-| `!i` <kbd>#</kbd> | `search-current-word-backwards` |  |
-| `!i` <kbd>n</kbd> | `repeat-search` |  |
-| `!i` <kbd>N</kbd> | `repeat-search-reverse` |  |
+| `!i` <code>/</code> | `search` |  |
+| `!i` <code>?</code> | `search-backwards` |  |
+| `!i` <code>*</code> | `search-current-word` |  |
+| `!i` <code>#</code> | `search-current-word-backwards` |  |
+| `!i` <code>n</code> | `repeat-search` |  |
+| `!i` <code>N</code> | `repeat-search-reverse` |  |
 |  | `move-to-previous-fold-start` | Move to previous fold start |
 |  | `move-to-next-fold-start` | Move to next fold start |
 |  | `move-to-previous-fold-start-with-same-indent` | Move to previous same-indented fold start |
@@ -182,96 +183,96 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-next-string` | Move to next string(searched by `string.begin` scope) |
 |  | `move-to-previous-number` | Move to previous number(searched by `constant.numeric` scope) |
 |  | `move-to-next-number` | Move to next number(searched by `constant.numeric` scope) |
-| `!i` <kbd>%</kbd> | `move-to-pair` |  |
+| `!i` <code>%</code> | `move-to-pair` |  |
 
 ## TextObject
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `o,v` <kbd>aw</kbd> | `a-word` |  |
-| `o,v` <kbd>iw</kbd> | `inner-word` |  |
-| `o,v` <kbd>aW</kbd> | `a-whole-word` |  |
-| `o,v` <kbd>iW</kbd> | `inner-whole-word` |  |
+| `o,v` <code>aw</code> | `a-word` |  |
+| `o,v` <code>iw</code> | `inner-word` |  |
+| `o,v` <code>aW</code> | `a-whole-word` |  |
+| `o,v` <code>iW</code> | `inner-whole-word` |  |
 |  | `a-smart-word` | A word that consists of alphanumeric chars(`/[A-Za-z0-9_]/`) and hyphen `-` |
 |  | `inner-smart-word` | Currently No diff from `a-smart-word` |
-| `o,v` <kbd>as</kbd> | `a-any-pair` |  |
-| `o,v` <kbd>is</kbd> | `inner-any-pair` |  |
+| `o,v` <code>as</code> | `a-any-pair` |  |
+| `o,v` <code>is</code> | `inner-any-pair` |  |
 |  | `a-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
 |  | `inner-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
-| `o,v` <kbd>aq</kbd> | `a-any-quote` |  |
-| `o,v` <kbd>iq</kbd> | `inner-any-quote` |  |
-| `o,v` <kbd>a"</kbd> | `a-double-quote` |  |
-| `o,v` <kbd>i"</kbd> | `inner-double-quote` |  |
-| `o,v` <kbd>a'</kbd> | `a-single-quote` |  |
-| `o,v` <kbd>i'</kbd> | `inner-single-quote` |  |
-| `o,v` <kbd>a\`</kbd> | `a-back-tick` |  |
-| `o,v` <kbd>i\`</kbd> | `inner-back-tick` |  |
-| `o,v` <kbd>a{</kbd><br/>`o,v` <kbd>a}</kbd><br/>`o,v` <kbd>aB</kbd> | `a-curly-bracket` |  |
-| `o,v` <kbd>i{</kbd><br/>`o,v` <kbd>i}</kbd><br/>`o,v` <kbd>iB</kbd> | `inner-curly-bracket` |  |
+| `o,v` <code>aq</code> | `a-any-quote` |  |
+| `o,v` <code>iq</code> | `inner-any-quote` |  |
+| `o,v` <code>a"</code> | `a-double-quote` |  |
+| `o,v` <code>i"</code> | `inner-double-quote` |  |
+| `o,v` <code>a'</code> | `a-single-quote` |  |
+| `o,v` <code>i'</code> | `inner-single-quote` |  |
+| `o,v` <code>a`</code> | `a-back-tick` |  |
+| `o,v` <code>i`</code> | `inner-back-tick` |  |
+| `o,v` <code>a{</code><br/>`o,v` <code>a}</code><br/>`o,v` <code>aB</code> | `a-curly-bracket` |  |
+| `o,v` <code>i{</code><br/>`o,v` <code>i}</code><br/>`o,v` <code>iB</code> | `inner-curly-bracket` |  |
 |  | `a-curly-bracket-allow-forwarding` |  |
 |  | `inner-curly-bracket-allow-forwarding` |  |
-| `o,v` <kbd>a[</kbd><br/>`o,v` <kbd>a]</kbd> | `a-square-bracket` |  |
-| `o,v` <kbd>i[</kbd><br/>`o,v` <kbd>i]</kbd> | `inner-square-bracket` |  |
+| `o,v` <code>a[</code><br/>`o,v` <code>a]</code> | `a-square-bracket` |  |
+| `o,v` <code>i[</code><br/>`o,v` <code>i]</code> | `inner-square-bracket` |  |
 |  | `a-square-bracket-allow-forwarding` |  |
 |  | `inner-square-bracket-allow-forwarding` |  |
-| `o,v` <kbd>a(</kbd><br/>`o,v` <kbd>a)</kbd><br/>`o,v` <kbd>ab</kbd> | `a-parenthesis` |  |
-| `o,v` <kbd>i(</kbd><br/>`o,v` <kbd>i)</kbd><br/>`o,v` <kbd>ib</kbd> | `inner-parenthesis` |  |
+| `o,v` <code>a(</code><br/>`o,v` <code>a)</code><br/>`o,v` <code>ab</code> | `a-parenthesis` |  |
+| `o,v` <code>i(</code><br/>`o,v` <code>i)</code><br/>`o,v` <code>ib</code> | `inner-parenthesis` |  |
 |  | `a-parenthesis-allow-forwarding` |  |
 |  | `inner-parenthesis-allow-forwarding` |  |
-| `o,v` <kbd>a<</kbd><br/>`o,v` <kbd>a></kbd> | `a-angle-bracket` |  |
-| `o,v` <kbd>i<</kbd><br/>`o,v` <kbd>i></kbd> | `inner-angle-bracket` |  |
+| `o,v` <code>a<</code><br/>`o,v` <code>a></code> | `a-angle-bracket` |  |
+| `o,v` <code>i<</code><br/>`o,v` <code>i></code> | `inner-angle-bracket` |  |
 |  | `a-angle-bracket-allow-forwarding` |  |
 |  | `inner-angle-bracket-allow-forwarding` |  |
-| `o,v` <kbd>at</kbd> | `a-tag` |  |
-| `o,v` <kbd>it</kbd> | `inner-tag` |  |
-| `o,v` <kbd>ap</kbd> | `a-paragraph` |  |
-| `o,v` <kbd>ip</kbd> | `inner-paragraph` |  |
-| `o,v` <kbd>ai</kbd> | `a-indentation` |  |
-| `o,v` <kbd>ii</kbd> | `inner-indentation` |  |
-| `o,v` <kbd>a/</kbd> | `a-comment` |  |
-| `o,v` <kbd>i/</kbd> | `inner-comment` |  |
-| `o,v` <kbd>az</kbd> | `a-fold` |  |
-| `o,v` <kbd>iz</kbd> | `inner-fold` |  |
-| `o,v` <kbd>af</kbd> | `a-function` |  |
-| `o,v` <kbd>if</kbd> | `inner-function` |  |
-| `o,v` <kbd>al</kbd> | `a-current-line` |  |
-| `o,v` <kbd>il</kbd> | `inner-current-line` |  |
-| `o,v` <kbd>ae</kbd> | `a-entire` |  |
-| `o,v` <kbd>ie</kbd> | `inner-entire` |  |
-| `o,v` <kbd>ac</kbd> | `a-latest-change` |  |
-| `o,v` <kbd>ic</kbd> | `inner-latest-change` |  |
-| `!i` <kbd>gn</kbd> | `search-match-forward` |  |
-| `!i` <kbd>gN</kbd> | `search-match-backward` |  |
-| `o,v` <kbd>gv</kbd> | `previous-selection` |  |
-| `.with-range-marker!i` <kbd>⌃cmd-g</kbd><br/>`o,v` <kbd>ir</kbd> | `range-marker` |  |
+| `o,v` <code>at</code> | `a-tag` |  |
+| `o,v` <code>it</code> | `inner-tag` |  |
+| `o,v` <code>ap</code> | `a-paragraph` |  |
+| `o,v` <code>ip</code> | `inner-paragraph` |  |
+| `o,v` <code>ai</code> | `a-indentation` |  |
+| `o,v` <code>ii</code> | `inner-indentation` |  |
+| `o,v` <code>a/</code> | `a-comment` |  |
+| `o,v` <code>i/</code> | `inner-comment` |  |
+| `o,v` <code>az</code> | `a-fold` |  |
+| `o,v` <code>iz</code> | `inner-fold` |  |
+| `o,v` <code>af</code> | `a-function` |  |
+| `o,v` <code>if</code> | `inner-function` |  |
+| `o,v` <code>al</code> | `a-current-line` |  |
+| `o,v` <code>il</code> | `inner-current-line` |  |
+| `o,v` <code>ae</code> | `a-entire` |  |
+| `o,v` <code>ie</code> | `inner-entire` |  |
+| `o,v` <code>ac</code> | `a-latest-change` |  |
+| `o,v` <code>ic</code> | `inner-latest-change` |  |
+| `!i` <code>gn</code> | `search-match-forward` |  |
+| `!i` <code>gN</code> | `search-match-backward` |  |
+| `o,v` <code>gv</code> | `previous-selection` |  |
+| `%!i` <code>⌃cmd-g</code><br/>`o,v` <code>ir</code> | `range-marker` |  |
 
 ## InsertMode
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `i` <kbd>⌃r</kbd> | `insert-register` |  |
+| `i` <code>⌃r</code> | `insert-register` |  |
 |  | `insert-last-inserted` | Insert text inserted in latest insert-mode.<br/>Equivalent to *i_CTRL-A* of pure Vim |
-| `i` <kbd>⌃y</kbd> | `copy-from-line-above` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-Y* of pure Vim |
+| `i` <code>⌃y</code> | `copy-from-line-above` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-Y* of pure Vim |
 |  | `copy-from-line-below` | Insert character of same-column of above line.<br/>Equivalent to *i_CTRL-E* of pure Vim |
 
 ## MiscCommand
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
-| `v` <kbd>o</kbd><br/>`vB` <kbd>O</kbd> | `reverse-selections` |  |
-| `vB` <kbd>o</kbd> | `blockwise-other-end` |  |
-| `n` <kbd>u</kbd> | `undo` |  |
-| `n` <kbd>⌃r</kbd> | `redo` |  |
-| `!i` <kbd>za</kbd> | `toggle-fold` |  |
-| `iR` <kbd>⌃h</kbd><br/>`iR` <kbd>BS</kbd> | `replace-mode-backspace` |  |
-| `!i` <kbd>⌃e</kbd> | `scroll-down` |  |
-| `!i` <kbd>⌃y</kbd> | `scroll-up` |  |
-| `!i` <kbd>z⏎</kbd> | `scroll-cursor-to-top` |  |
-| `!i` <kbd>zt</kbd> | `scroll-cursor-to-top-leave` |  |
-| `!i` <kbd>z-</kbd> | `scroll-cursor-to-bottom` |  |
-| `!i` <kbd>zb</kbd> | `scroll-cursor-to-bottom-leave` |  |
-| `!i` <kbd>z.</kbd> | `scroll-cursor-to-middle` |  |
-| `!i` <kbd>zz</kbd> | `scroll-cursor-to-middle-leave` |  |
-| `!i` <kbd>zs</kbd> | `scroll-cursor-to-left` |  |
-| `!i` <kbd>ze</kbd> | `scroll-cursor-to-right` |  |
-| `i` <kbd>⌃o</kbd> | `activate-normal-mode-once` |  |
+| `v` <code>o</code><br/>`vB` <code>O</code> | `reverse-selections` |  |
+| `vB` <code>o</code> | `blockwise-other-end` |  |
+| `n` <code>u</code> | `undo` |  |
+| `n` <code>⌃r</code> | `redo` |  |
+| `!i` <code>za</code> | `toggle-fold` |  |
+| `iR` <code>⌃h</code><br/>`iR` <code>BS</code> | `replace-mode-backspace` |  |
+| `!i` <code>⌃e</code> | `scroll-down` |  |
+| `!i` <code>⌃y</code> | `scroll-up` |  |
+| `!i` <code>z⏎</code> | `scroll-cursor-to-top` |  |
+| `!i` <code>zt</code> | `scroll-cursor-to-top-leave` |  |
+| `!i` <code>z-</code> | `scroll-cursor-to-bottom` |  |
+| `!i` <code>zb</code> | `scroll-cursor-to-bottom-leave` |  |
+| `!i` <code>z.</code> | `scroll-cursor-to-middle` |  |
+| `!i` <code>zz</code> | `scroll-cursor-to-middle-leave` |  |
+| `!i` <code>zs</code> | `scroll-cursor-to-left` |  |
+| `!i` <code>ze</code> | `scroll-cursor-to-right` |  |
+| `i` <code>⌃o</code> | `activate-normal-mode-once` |  |
