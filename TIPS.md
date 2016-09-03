@@ -1,4 +1,5 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
+  - [In insert-mode, hitting `escape` to close autocomplete popup result in `normal-mode`, but want to remain in `insert-mode`.](#in-insert-mode-hitting-escape-to-close-autocomplete-popup-result-in-normal-mode-but-want-to-remain-in-insert-mode)
   - [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
   - [Highlight cursor-line differently depending on current mode.](#highlight-cursor-line-differently-depending-on-current-mode)
   - [Define command for multiple keystroke.](#define-command-for-multiple-keystroke)
@@ -9,6 +10,24 @@
 
 <!-- TOC END -->
 
+## In insert-mode, hitting `escape` to close autocomplete popup result in `normal-mode`, but want to remain in `insert-mode`.
+
+[#339](https://github.com/t9md/atom-vim-mode-plus/issues/339)
+
+By default `escape` always escape `insert-mode` regardless of autocomplete's popup.  
+To change default behavior of `escape`, set following keymap in your `keymap.cson`.
+
+```coffeescript
+'atom-text-editor.vim-mode-plus.insert-mode.autocomplete-active':
+  'escape': 'autocomplete-plus:cancel'
+```
+
+Or you can use different keymap to explicitly close autocomplete-plus's popup like bellow.
+
+```coffeescript
+'atom-text-editor.vim-mode-plus.insert-mode.autocomplete-active':
+  'ctrl-g': 'autocomplete-plus:cancel'
+```
 
 ## Hide indent-guide on last buffer row.
 
