@@ -9,10 +9,16 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 - [Occurrence operator-modifier](#occurrence-operator-modifier)
   - [What `o` does?](#what-o-does)
   - [Normal operation vs occurrence-modified operation.](#normal-operation-vs-occurrence-modified-operation)
+      - [`g U i p` uppercase all text in paragprah, `g U o i p` uppercase all occurrence of cursor-word in paragraph.](#g-u-i-p-uppercase-all-text-in-paragprah-g-u-o-i-p-uppercase-all-occurrence-of-cursor-word-in-paragraph)
+      - [`c i p` change whole paragraph, `c o i p` change occurrence of cursor word in paragraph.](#c-i-p-change-whole-paragraph-c-o-i-p-change-occurrence-of-cursor-word-in-paragraph)
+      - [What is happening under the hood.](#what-is-happening-under-the-hood)
 - [Select/change occurence have special suppport in visual-mode and in incremental-search-input](#selectchange-occurence-have-special-suppport-in-visual-mode-and-in-incremental-search-input)
     - [Select occurrence](#select-occurrence)
     - [Change occurrence](#change-occurrence)
     - [Supplimental explanation](#supplimental-explanation)
+        - [What's `visual-mode.is-narrowed`?](#whats-visual-modeis-narrowed)
+      - [In `visual-mode.charcterwise` mode, selection is auto-extended to end of cursor word](#in-visual-modecharcterwise-mode-selection-is-auto-extended-to-end-of-cursor-word)
+      - [Special behavior for incsearch-input](#special-behavior-for-incsearch-input)
 
 <!-- TOC END -->
 
@@ -37,15 +43,15 @@ When you type `o` in `operator-pending-mode`, you can modify existing operator t
 
 ## Normal operation vs occurrence-modified operation.
 
-##### `g U i p` uppercase all text in paragprah, `g U o i p` uppercase all occurrence of cursor-word in paragraph.
+#### `g U i p` uppercase all text in paragprah, `g U o i p` uppercase all occurrence of cursor-word in paragraph.
 
 ![gUip-vs-gUoip](https://github.com/t9md/t9md/blob/6f53558743f39cf4b8d181b056222281f05b3161/img/vim-mode-plus/v0.55.0/gUip-vs-gUoip.gif?raw=true)
 
-- `c i p` change whole paragraph, `c o i p` change occurrence of cursor word in paragraph.
+#### `c i p` change whole paragraph, `c o i p` change occurrence of cursor word in paragraph.
 
 ![cip-vs-coip](https://github.com/t9md/t9md/blob/6f53558743f39cf4b8d181b056222281f05b3161/img/vim-mode-plus/v0.55.0/cip-vs-coip.gif?raw=true)
 
-##### What is happening under the hood.
+#### What is happening under the hood.
 
 Vim's text editing operation is consists of operator and it's target(motion or text-object).  
 Operator is command to instruct **do something** such as delete, change, upppecase, surround etc.  
