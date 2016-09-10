@@ -6,7 +6,6 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 
 
 <!-- TOC START min:1 max:3 link:true update:true -->
-- [What's new in v0.55.0.](#whats-new-in-v0550)
 - [Occurrence operator-modifier](#occurrence-operator-modifier)
   - [What `o` does?](#what-o-does)
   - [Normal operation vs occurrence-modified operation.](#normal-operation-vs-occurrence-modified-operation)
