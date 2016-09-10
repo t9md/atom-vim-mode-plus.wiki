@@ -9,16 +9,10 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 - [Occurrence operator-modifier](#occurrence-operator-modifier)
   - [What `o` does?](#what-o-does)
   - [Normal operation vs occurrence-modified operation.](#normal-operation-vs-occurrence-modified-operation)
-      - [`g U i p` uppercase all text in paragprah, `g U o i p` uppercase all occurrence of cursor-word in paragraph.](#g-u-i-p-uppercase-all-text-in-paragprah-g-u-o-i-p-uppercase-all-occurrence-of-cursor-word-in-paragraph)
-      - [`c i p` change whole paragraph, `c o i p` change occurrence of cursor word in paragraph.](#c-i-p-change-whole-paragraph-c-o-i-p-change-occurrence-of-cursor-word-in-paragraph)
-      - [What is happening under the hood.](#what-is-happening-under-the-hood)
 - [Select/change occurence have special suppport in visual-mode and in incremental-search-input](#selectchange-occurence-have-special-suppport-in-visual-mode-and-in-incremental-search-input)
     - [Select occurrence](#select-occurrence)
     - [Change occurrence](#change-occurrence)
     - [Supplimental explanation](#supplimental-explanation)
-        - [What's `visual-mode.is-narrowed`?](#whats-visual-modeis-narrowed)
-      - [In `visual-mode.charcterwise` mode, selection is auto-extended to end of cursor word](#in-visual-modecharcterwise-mode-selection-is-auto-extended-to-end-of-cursor-word)
-      - [Special behavior for incsearch-input](#special-behavior-for-incsearch-input)
 
 <!-- TOC END -->
 
