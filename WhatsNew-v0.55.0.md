@@ -1,5 +1,3 @@
-# What's new in v0.55.0.
-
 v0.55.0 is big feature enhancement.  
 So I will quickly explain part of it to encourage user to use these new feature.  
 
