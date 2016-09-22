@@ -2,7 +2,7 @@
 - [Overview](#overview)
 - [Examples](#examples)
   - [[Simple] moveUp/moveDown motion](#simple-moveupmovedown-motion)
-  - [[Basic] InsertSpaces operator](#basic-insertspaces-operator)
+  - [[Basic] InsertSpaces operator which insert specified count of spaces.](#basic-insertspaces-operator-which-insert-specified-count-of-spaces)
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
   - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
@@ -68,7 +68,7 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
 
 ```
 
-## [Basic] InsertSpaces operator which insert specified count of spaces.
+## [Basic] InsertSpaces operator which insert specified count of spaces
 
 ```coffeescript
 class InsertSpaces extends Base.getClass('Operator')
