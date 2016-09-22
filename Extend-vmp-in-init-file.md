@@ -2,7 +2,7 @@
 - [Overview](#overview)
 - [Examples](#examples)
   - [[Simple] moveUp/moveDown motion](#simple-moveupmovedown-motion)
-  - [[Basic] InsertSpaces operator which insert specified count of spaces.](#basic-insertspaces-operator-which-insert-specified-count-of-spaces)
+  - [[Basic] InsertSpaces operator which insert specified count of spaces](#basic-insertspaces-operator-which-insert-specified-count-of-spaces)
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
   - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
@@ -75,10 +75,8 @@ class InsertSpaces extends Base.getClass('Operator')
   @commandPrefix: 'vim-mode-plus-user'
   @registerCommand()
   requireTarget: false
-  execute: (selection) ->
-    spaces = " ".repeat(@getCount())
-    for selection in @editor.getSelections()
-      selection.insertText(spaces)
+  execute: ->
+    @editor.insertText(" ".repeat(@getCount()))
 
 # keymap.cson
 #  'atom-text-editor.vim-mode-plus.normal-mode':
