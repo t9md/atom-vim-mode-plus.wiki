@@ -1,7 +1,8 @@
-<!-- TOC START min:1 max:3 -->
+<!-- TOC START min:1 max:3 link:true update:true -->
 - [Overview](#overview)
 - [Examples](#examples)
   - [[Simple] moveUp/moveDown motion](#simple-moveupmovedown-motion)
+  - [[Basic] InsertSpaces operator](#basic-insertspaces-operator)
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
   - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
@@ -65,6 +66,27 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
   MoveUp.registerCommand() # `vim-mode-plus-user:move-up`
   MoveDown.registerCommand() # `vim-mode-plus-user:move-up`
 
+```
+
+## [Basic] InsertSpaces operator which insert specified count of spaces.
+
+```coffeescript
+class InsertSpaces extends Base.getClass('Operator')
+  @commandPrefix: 'vim-mode-plus-user'
+  @registerCommand()
+  requireTarget: false
+  execute: (selection) ->
+    spaces = " ".repeat(@getCount())
+    for selection in @editor.getSelections()
+      selection.insertText(spaces)
+
+# keymap.cson
+#  'atom-text-editor.vim-mode-plus.normal-mode':
+#    'g space': 'vim-mode-plus-user:insert-spaces'
+#
+# Description
+#   keystroke '3 g space' insert three spaces at cursor position
+#   multi-selection support, can repeat by `.`
 ```
 
 ## [Advanced] move-up(down)-to-same-indent
