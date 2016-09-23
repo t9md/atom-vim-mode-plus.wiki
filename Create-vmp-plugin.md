@@ -1,4 +1,5 @@
-<!-- TOC START min:1 max:3 -->
+<!-- TOC START min:1 max:3 link:true update:true -->
+- [Overview](#overview)
 - [Note for plugin author](#note-for-plugin-author)
   - [What function of vmp core you can safely depend on in your plugin?](#what-function-of-vmp-core-you-can-safely-depend-on-in-your-plugin)
   - [What's is `@extend()`? Do I need to call in my plugin class?](#whats-is-extend-do-i-need-to-call-in-my-plugin-class)
@@ -11,6 +12,7 @@
 See also
 - [[Extend vmp in init file]]
 - [[List of vmp plugins]]
+- [atom-vim-mode-plus-plugin-sample](https://github.com/t9md/atom-vim-mode-plus-plugin-sample)
 
 If you think your custom operation is useful for many developer.  
 Let's release your enhancement as vmp plugin package.  
