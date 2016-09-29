@@ -68,8 +68,8 @@ So whole Vim editing is continuously telling vim to "what to do(by Operator) to 
 
 # Operator modifier
 
-To use operator-modifier, you insert keystroke between operator and target.  
-Following text illustrate where or when you have to type `operator-modifier`.
+- To use operator-modifier, you insert keystroke between operator and target.
+- Following text illustrate where or when you have to type `operator-modifier`.
 
 ```
 # delete from-here-to-next-row-linewise
