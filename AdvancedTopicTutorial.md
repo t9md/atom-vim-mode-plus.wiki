@@ -81,7 +81,7 @@ c i p
  ^ here
 ```
 
-In vmp, currently three operator-modifier is available.(`ctrl-v` modifier is not yet supported.)
+In vmp, currently three operator-modifier are available.(`ctrl-v` modifier is not yet supported.)
 
 - `v`: Force target range to `characterwise` range.
 - `V`: Force target range to `linewise` range.
@@ -135,7 +135,7 @@ From v0.58.0.
 - Used as implicit target of operator. As like selection in `visual-mode` is used as implict target.
 - Config: `autoSelectPersistentSelectionOnOperate`(default=`true`) control to disable implicit targeting.
 - Keymap: In `visual`, `enter` to `create-persistent-selection`.
-- If you map `c s` to `change-surround`, I recommend you to change it, also change other keymaps starting with `c`.
+- If you map `c s` to `change-surround`, I recommend you to change it, also change other keymaps starting with `c`. Otherwise, you have to wait timeout after typing `c` where you can immediately mutate persistent-selection.
 - Following two operation do the same thing, but former target is normal selection, later target is `persistent-selection`.
   - `V j j c`: change two three line.
   - `V j j enter c`: change three line.
@@ -158,6 +158,7 @@ From v0.58.0.
 - Following two operation do the same thing, but former is `operator-modifier`, later is `preset-occurrence`(`g o`).
   - `c o $`: change cursor-word till end-of-line.
   - `g o c $`: change cursor-word till end-of-line.
+- I recommend user also try to enable `stayOnTransformString`, `stayOnDelete` feature, it fit well with `occurrence` editing.
 
 ## persistent-occurrence? vs persistent-selection?
 
@@ -252,6 +253,8 @@ This text have 3 instance of 'text' in the whole text
 3. `d j` delete all `t` char from two lines.
 
 ### Preset occurrence by pattern match using `/`.
+
+- This feature, preset-occurrence-by-search-pattern is available only when you enabled `incrementalSearch` from setting view.
 
 1. Start incremental-search with `/`
 2. Seach `t\w+` which is pattern for word starting with `t` character.
