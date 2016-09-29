@@ -3,9 +3,10 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Tutorial](#tutorial)
 - [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
-- [Operator demands target to which operator operates on](#operator-demands-target-to-which-operator-operates-on)
-- [What a target is?](#what-a-target-is)
-  - [Operator modifier](#operator-modifier)
+  - [Operator demands target to which operator operates on](#operator-demands-target-to-which-operator-operates-on)
+  - [What a target is?](#what-a-target-is)
+- [Operator modifier](#operator-modifier)
+  - [example](#example)
 - [Advanced concept](#advanced-concept)
     - [Basic usage of preset-occurrence](#basic-usage-of-preset-occurrence)
     - [Delete debug print console.log line in bulk.](#delete-debug-print-consolelog-line-in-bulk)
