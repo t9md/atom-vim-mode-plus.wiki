@@ -94,17 +94,17 @@ In vmp, currently three operator-modifiers are available.(`ctrl-v` modifier is n
 ## example
 
 ```
-# delete from-here-to-next-row in characterwise.(delete characterwise range, not whole two lines).
+# delete from-here-to-next-row in characterwise.(characterwise range, not whole two lines).
 d v j
   ^ characterwise modifier is used.
 
-# delete from here-to-next-word in linewise.(delete whole current line).
+# delete from here-to-next-word in linewise.(whole current line).
 d V  w
   ^ linewise V modifier is used, target range become linewise.
 
 # change all occurrence of keyword under-cursor appears in parapgraph.
 c o i p
-  ^ o modifier pick cursor-word as occurrence, then re-select occurrence appearing in paragraph.
+  ^ o modifier pick cursor-word as occurrence, re-select it appearing in paragraph.
 ```
 
 For `o` modifier, [[OccurrenceModifier]]
