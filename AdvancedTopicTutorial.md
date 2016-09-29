@@ -17,7 +17,7 @@
 - [preset-occurrence](#preset-occurrence)
   - [persistent-occurrence? vs persistent-selection?](#persistent-occurrence-vs-persistent-selection)
 - [When occurrence is exists, target is **re-selected** before applying operator to target.](#when-occurrence-is-exists-target-is-re-selected-before-applying-operator-to-target)
-  - [Operator just apply operation on target](#operator-just-apply-operation-on-target)
+  - [Operator just operate on target](#operator-just-operate-on-target)
 - [Useful operator and target(Motion, TextObject) used with ocurrence.](#useful-operator-and-targetmotion-textobject-used-with-ocurrence)
   - [Operator](#operator)
 - [Motion](#motion)
@@ -153,7 +153,7 @@ From v0.58.0.
 
 From v0.58.0.
 
-- Allow user to set occurrence BEFORE operator manually.
+- Allow user to set occurrence BEFORE operator.
 - Keymap: In `normal`, `visual`, `g o` to `toggle-preset-occurrence`.
   - It add/remove `preset-occurrence` at cursor position.
   - When removing, it remove one by one, not all.
@@ -171,13 +171,16 @@ From v0.58.0.
 
 # When occurrence is exists, target is **re-selected** before applying operator to target.
 
-- So target become occurrence not original target range like paragpraph. The target become occurrence ranges appeares in paragraph.
-- Instead of `delete`, `change` whole paragraph, it `delete`, `change` occurrence keywords only.
-- As long as start or end occurrence intersecting with target-range, vmp treat it as "target".
+- occurrences is now new target, not original target range like paragpraph itself.
+- Instead of mutate(by `delete`, `change`) whole paragraph, it mutate occurrences only.
+- As long as start or end pointion of occurrence is intersecting with target-range, vmp treat it as "target".
+- This inclusive tolerance allow user to apply selected set of occurrence using `visual-mode` or `persistent-selection` very roughly.
 
-## Operator just apply operation on target
+## Operator just operate on target
 
-- Operator just works on target(don't care if it was occurrence-reselected-target or normal-target)
+- Operator just works on target
+- Don't care if it was occurrence-reselected-target or was-normal-target
+- Just mutate target-range. That's it.
 
 # Useful operator and target(Motion, TextObject) used with ocurrence.
 
