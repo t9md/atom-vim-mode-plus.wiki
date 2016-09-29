@@ -7,7 +7,7 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Occurrence operator-modifier](#occurrence-operator-modifier)
-- [[Experimental] Keystorke sugar introduced from v0.57.0](#experimental-keystorke-sugar-introduced-from-v0570)
+- [[Experimental] Keystorke sugar introduced from v0.57.0, v0.58.0](#experimental-keystorke-sugar-introduced-from-v0570-v0580)
   - [What `o` does?](#what-o-does)
   - [Normal operation vs occurrence-modified operation.](#normal-operation-vs-occurrence-modified-operation)
 - [Select/change occurrence have special support in visual-mode and in incremental-search-input](#selectchange-occurrence-have-special-support-in-visual-mode-and-in-incremental-search-input)
@@ -21,7 +21,8 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 
 When you type `o` in `operator-pending-mode`, you can modify existing operator to behave differently.
 
-# [Experimental] Keystorke sugar introduced from v0.57.0
+# [Experimental] Keystorke sugar introduced from v0.57.0, v0.58.0
+
 
 Following keymap are available.  
 So you can use `c o p` and `d o f` rather than `c o i p` and `d o a f`.  
@@ -33,6 +34,9 @@ So you can use `c o p` and `d o f` rather than `c o i p` and `d o a f`.
 | `o l` | `o i l`    | `c o l` change all occurs in `inner-current-line` |
 | `o z` | `o a z`    | `g U o z` uppercases all occurs in `a-fold`       |
 | `o r` | `o a r`    | `d o r` delete all occurs in `a-range-marker`     |
+| `o v` | `o i v`    | `d o v` delete all occurs in `a-visible-area`     |
+
+`o v` is added from v0.58.0
 
 ## What `o` does?
 

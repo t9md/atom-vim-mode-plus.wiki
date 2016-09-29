@@ -1,0 +1,284 @@
+# Tutorial
+
+<!-- TOC START min:1 max:3 link:true update:true -->
+- [Tutorial](#tutorial)
+- [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
+- [Operator demands target to which operator operates on](#operator-demands-target-to-which-operator-operates-on)
+- [What a target is?](#what-a-target-is)
+  - [Operator modifier](#operator-modifier)
+- [Advanced concept](#advanced-concept)
+    - [Basic usage of preset-occurrence](#basic-usage-of-preset-occurrence)
+    - [Delete debug print console.log line in bulk.](#delete-debug-print-consolelog-line-in-bulk)
+    - [Bulk delete text with arbitrary boundary using `visual-mode`.](#bulk-delete-text-with-arbitrary-boundary-using-visual-mode)
+    - [Using persitent-select to pre-specify operator's target](#using-persitent-select-to-pre-specify-operators-target)
+- [persistent-selection](#persistent-selection)
+  - [Common use case](#common-use-case)
+- [preset-occurrence](#preset-occurrence)
+  - [persistent-occurrence? vs persistent-selection?](#persistent-occurrence-vs-persistent-selection)
+- [When occurrence is exists, target is **re-selected** before applying operator to target.](#when-occurrence-is-exists-target-is-re-selected-before-applying-operator-to-target)
+  - [Operator just apply operation on target](#operator-just-apply-operation-on-target)
+- [Useful operator and target(Motion, TextObject) used with ocurrence.](#useful-operator-and-targetmotion-textobject-used-with-ocurrence)
+- [Excersise.](#excersise)
+  - [basic](#basic)
+    - [Practical](#practical)
+
+<!-- TOC END -->
+
+To understand advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty.  
+You must know at least very basic conept which consits the-ediging-in-the-vim-world.  
+So please be patient to read this short conceptual explanation.  
+
+# Core concept of Vim: Two important role in editing.
+
+In Vim editing, the you have to understand two very important roles which compose whole your editing.
+That two key roles are..
+
+- Operator: Specify what to **do**. The verb. The verbe requiring object.
+- Target: Specify **where, which** to do. target of operator. The object for verb.
+
+So whole Vim editing is continuously telling vim to "what to do(by operator) to which target(by motion, text-object)".  
+- Opertor is Operator
+- Target is Motion and TextObject.
+
+# Operator demands target to which operator operates on
+
+- Most operator require target
+- If operator cannot get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
+- Some operator is pre-targeted so it don't have to get target from user(won't enter `operator-pending`. e.g `D` is pre-targeted with `$` motion. so `D` is short hand of `d $`.
+- Pre-targeted operator is good for it's can achieve edit with less keystrokes, but bad for flexibility, since it's not allow user to specify arbitrarily target range.
+
+# What a target is?
+
+- Target is `Motion` or `TextObject`.
+- `TextObject` defines `start` and `end` of target.
+- `Motion` is essentially used to move cursor, so is only define final-target-position(destination to move).
+- When `Motion` is used as **target**, current-cursor-position(`here`) is used as `start`, you can think motion-as-target like text-object which range is from here-to-destination.
+- `visual` mode is special, When you type operator in `visual-mode`, it immediately mutate `current-selection`, In other words all operator used in `visual-mode` is pre-targeted(preset-target) to `current-selection`.
+
+## Operator modifier
+
+To use operator-modifier, you insert keystroke between operator and target.
+Following text illustrate where or when you have to type `operator-modifier`.
+
+```
+# delete from-here-to-next-row-linewise
+d  j
+ ^ here
+
+# delete from here-to-next-word
+d  w
+ ^ here
+
+# change inner-paragraph
+c i p
+ ^ here
+```
+
+In vmp, currently three operator-modifier is available.(`ctrl-v` modifier is not yet supported.)
+
+- `v`: Force target range to `characterwise` range.
+- `V`: Force target range to `linewise` range.
+- `o`: Reselect occurrences of keyword within target range before applying operator.
+
+#### example
+
+```
+# delete from-here-to-next-row-characterwise.(delete characterwise range not whole two lines).
+d v j
+  ^ characterwise modifier is used.
+
+# delete from here-to-next-word-linewise.(delete whole current line).
+d V  w
+  ^ linewise V modifier is used, target range become linewise.
+
+# change all occurrence of keyword under-cursor appears in inner-paragraph
+c o i p
+  ^ o modifier pick cursor-word as occurrence, then re-select which appears in target.
+```
+
+For `o` modifier, [[OccurrenceModifier]]
+
+# Advanced concept
+
+Before starting explanation.
+Here is some fancy GIFs to motivate you to learn these new way of editing.
+
+### Basic usage of preset-occurrence
+
+![](https://github.com/t9md/t9md/blob/27824f46acbf363df4cf0767a48c163eeab7eff3/img/vim-mode-plus/occur-and-persist-selection/preset-occurrence-1.gif?raw=true)
+
+### Delete debug print console.log line in bulk.
+
+![](https://github.com/t9md/t9md/blob/27824f46acbf363df4cf0767a48c163eeab7eff3/img/vim-mode-plus/occur-and-persist-selection/preset-occurrence-2.gif?raw=true)
+
+### Bulk delete text with arbitrary boundary using `visual-mode`.
+
+![](https://github.com/t9md/t9md/blob/27824f46acbf363df4cf0767a48c163eeab7eff3/img/vim-mode-plus/occur-and-persist-selection/preset-occurrence-3.gif)
+
+### Using persitent-select to pre-specify operator's target
+
+![](https://github.com/t9md/t9md/blob/b37f83939a8867a366926598fd931e1586b51a3d/img/vim-mode-plus/occur-and-persist-selection/persistent-selection-1.gif?raw=true)
+
+
+# persistent-selection
+
+From v0.58.0.
+
+- Allow user to set target BEFORE operator.
+- Used as implicit target of operator. As like selection in `visual-mode` is used as implict target.
+- Config: `autoSelectPersistentSelectionOnOperate`(default=`true`) control to disable implicit targeting.
+- Keymap: In `visual`, `enter` to `create-persistent-selection`.
+- If you map `c s` to `change-surround`, I recommend you to change it, also change other keymaps starting with `c`.
+- Following two operation do the same thing, but former target is normal selection, later target is `persistent-selection`.
+  - `V j j c`: change two three line.
+  - `V j j enter c`: change three line.
+
+## Common use case
+
+- Work on multiple target without using mouse: set multiple target by `persistent-selection` then mutate.
+- Narrow target range to include particular set of `occurrence`.
+
+# preset-occurrence
+
+From v0.58.0.
+
+- Allow user to set occurrence BEFORE operator manually.
+- Keymap: In `normal`, `visual`, `g o` to `toggle-preset-occurrence`.
+  - It add/remove `preset-occurrence` at cursor position.
+  - When removing, it remove one by one, not all.
+- Keymap: In incsearch input, `cmd-o` to `add-occurrence-pattern-from-search`
+  - It add `preset-occurrence` by search-pattern.
+- Following two operation do the same thing, but former is `operator-modifier`, later is `preset-occurrence`(`g o`).
+  - `c o $`: change cursor-word till end-of-line.
+  - `g o c $`: change cursor-word till end-of-line.
+
+## persistent-occurrence? vs persistent-selection?
+
+- preset-occurrence: Used to specify **occurrence** preliminarily. Instead of using `o` in the middle of operator, user can preset `occurrence`.
+- persistent-selection: Used to specify **target** preliminarrily. As like in `visual-mode`, when you specify opearator, operator immediately apply mutation on `persistent-selection` range.
+
+# When occurrence is exists, target is **re-selected** before applying operator to target.
+
+- So target become occurrence not original target range like paragpraph. The target become occurrence ranges appeares in paragraph.
+- Instead of `delete`, `change` whole paragraph, it `delete`, `change` occurrence keywords only.
+- As long as start or end occurrence intersecting with target-range, vmp treat it as "target".
+
+## Operator just apply operation on target
+
+- Operator just works on target(don't care if it was occurrence-reselected-target or normal-target)
+
+# Useful operator and target(Motion, TextObject) used with ocurrence.
+
+Although all operator, motion, text-object is used with `occurrence` and `preset-occurrence`.  
+Following table list frequently used operator and target used with `occurrence`.  
+The more you familiar with these target, the more you can use `occurrence` naturally, fluently.  
+So train your finger until you can type without thinking, untill you type from your muscle memory!!  
+
+| Kind       | Key   | Command                                          | Description                                                          |
+|:-----------|:------|:-------------------------------------------------|:---------------------------------------------------------------------|
+| Operator   | `C`   | `change-to-last-character-of-line` | Change occurr from here to EOL                                       |
+| Operator   | `D`   | `delete-line`                      | Delete occurr from here to EOL                                       |
+| Motion     | `$`   | `move-to-last-character-of-line`   | Same as `D`, But used with `o` modifier                              |
+| Motion     | `^`   | `move-to-first-character-of-line`  | Opposite of `$`, here to HOL(Head of line)                           |
+| Motion     | `G`   | `move-to-last-line`                | Here to bottom of buffer                                             |
+| Motion     | `r`   | `replace`                          | Used with `preset-occurrence` and `visual` or `persistent-selection` |
+| Motion     | `g g` | `move-to-first-line`               | From here to top of buffer.                                          |
+| Motion     | `H`   | `move-to-top-of-screen`            | From here to visible top. Top row of screen.                         |
+| Motion     | `L`   | `move-to-bottom-of-screen`         | From here to visible bottom. Bottom row of screen.                   |
+| Motion     | `M`   | `move-to-middle-of-screen`         | From here to visible middle. Middle row of screen.                   |
+| Motion     | `??   | `move-up-to-edge`                  | From here to upper edge, I map it to `[`                             |
+| Motion     | `??   | `move-down-to-edge`                | From here to down edge, I map it to `]`                              |
+| Motion     | `/`   | `search`                           | From here to next search match.                                      |
+| Motion     | `?`   | `search-backwards`                 | From here to previous search match.                                  |
+| Motion     | `*`   | `search-current-word`              | From here to next cursor-word match.                                 |
+| Motion     | `#`   | `search-current-word-backwards`    | From here to previous cursor-word match.                             |
+| Motion     | `}`   | `move-to-next-paragraph`           | From here to next blank row.                                         |
+| Motion     | `{`   | `move-to-previous-paragraph`       | From here to previous blank row.                                     |
+| TextObject | `i v` | `inner-visible-area`               | Visible screen are. Whole rows you can see in current screen view.   |
+| TextObject | `a v` | `a-visible-area`                   | Same as `i v`. No behavior diff.                                     |
+| TextObject | `i e` | `inner-entire`                     | Entire buffer.                                                       |
+| TextObject | `a e` | `a-entire`                         | Same as `a e`. No behavior diff.                                     |
+| TextObject | `i p` | `inner-paragraph`                  | Consecutive non-blank rows.                                          |
+| TextObject | `i i` | `inner-indentation`                | Consecuvive non-blank and equal or deeper indent level rows.         |
+| TextObject | `a i` | `a-indentation`                    | Consecutive equal or deeper indent level rows includes blank-row.    |
+| TextObject | `i f` | `inner-function`                   | Inner fucntion area, not include first row(where parameter comes)    |
+| TextObject | `a f` | `a-function`                       | Include whole function, better than `i f` to mutate `occurrence`     |
+| TextObject | `i l` | `inner-current-line`               | Current line text excluding leading and trailing spaces.             |
+| TextObject | `i z` | `inner-fold`                       | Inner fold, nearest enclosed fold are, not include first row.        |
+| TextObject | `a z` | `a-fold`                           | Same as `i z` but include first row.                                 |
+
+# Excersise.
+
+## basic
+
+I'll explain basic usage of `preset-occurrence` by useing follwing simple text.
+
+```
+This text have 3 instance of 'text' in the whole text
+This text have 3 instance of 'text' in the whole text
+```
+
+#### Use with motion.
+1. Place cursor on first "text" occurrence.
+2. `g o` to mark it as `preset-occurrence`.
+3. Try with different operator with different target. by `undo` ing by `u` on each try.
+  - `C`: `change`, three 'text' occurrences on 1st line.
+  - `d d`: `delete`, three 'text' occurrences on 1st.
+  - `D`: also `delete`, three 'text' occurrences on 1st.
+  - `c j`: `change`, six 'text' occurrences on 1st line and 2nd line.
+  - `d j`: `delete`, six 'text' occurrences on 1st line and 2nd line.
+  - `I j` then type `great-`: `insert` at start of six 'text' occurrences. six 'text' become 'great-text'.
+  - `A j` then type `-editor`: `insert` at end of six 'text' occurrences. six 'text' become 'text-editor'.
+
+1. Move to `'text'` in the middle of 1st line.
+2. `g o` to mark it as `preset-occurrence`.
+3. Try with different operator with different target. by `undo` ing by `u` on each try.
+  - `C`: `change`, two 'text' occurrences appeares from here to EOL on 1st line.
+  - `c ^`: `change`, two 'text' occurrences appeares from here to HOL(head of line) on 1st line.
+  - `v j d`: `delete`, four 'text' occurrences with exception of first and last 'text' occurrence.
+
+#### Preset occurrence from arbitrarily start and end of text using visual selection.
+1. Select `t` char in `visual-mode`.
+2. `g o` to set that `t` char as occurrence
+3. `d j` delete all `t` char from two lines.
+
+#### Preset occurrence by pattern match using `/`.
+
+1. Start incremental-search with `/`
+2. Seach `t\w+` which is pattern for word starting with `t` character.
+3. `cmd-o`, set `preset-occurrence` to pattern-matched text.
+4. `d j` delete every `t` starting word from two line.
+
+### Practical
+
+##### When you do refactoring, renaming function parameter name
+
+1. Place cursor on to that parameter name.
+2. Mark that parameter name with `g o`
+3. Do whatever from following
+  - `c f` or `c a f` to change same parameter name appeares in current-function in-bluk.
+  - `I f` or `I a f` to insert start-of-each occurrence, which is useful when you want to prefix it.
+  - `A f` or `A a f` to insert start-of-each occurrence, which is useful when you want to suffix it.
+
+#### Change the method of receiver in-bulk when move some set of logic into one method.
+
+When you want to cosolidate some messy code which always calling similar set of method in sequence, that mean you move some code into object's method.  
+Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.getMarker(xxx)` in sequence to `Mutation` class's method to consolidate logic.
+
+1. Copy & paste under the new method definintion of `Mutation` class
+2. Then select `mutation.`
+3. `g o` to create `preset-occurrence`. for text `mutatin.`.
+4. `c f` or `c a f` to change whole `mutation.` occurreces in function
+5. `this.` then `escape`.
+6. Now all `mutation.` is now replaced to `this.getPoint(xxx)`, `this.getMarker(xxx)` to work in `this` new context.
+
+#### Remove whole line.
+
+You want to remove line which include `console.log`.
+
+1. Search(`/`)
+2. Input pattern: `^.*console\.log*\n`.
+3. `cmd-o` set `preset-occurrence` to line include `console.log`
+4. `d G` delete every-console-log-line-from-here-to-end-of-buffer.
+
+The point is **2nd** step, use regex pattern to match **whole line**.(use `^` and `\n`)
