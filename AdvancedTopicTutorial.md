@@ -19,8 +19,14 @@
   - [Operator just apply operation on target](#operator-just-apply-operation-on-target)
 - [Useful operator and target(Motion, TextObject) used with ocurrence.](#useful-operator-and-targetmotion-textobject-used-with-ocurrence)
 - [Excersise.](#excersise)
-  - [basic](#basic)
-    - [Practical](#practical)
+  - [Basic](#basic)
+    - [Use with motion.](#use-with-motion)
+    - [Preset occurrence from arbitrarily start and end of text using visual selection](#preset-occurrence-from-arbitrarily-start-and-end-of-text-using-visual-selection)
+    - [Preset occurrence by pattern match using `/`.](#preset-occurrence-by-pattern-match-using-)
+  - [Practical](#practical)
+    - [When you do refactoring, renaming function parameter name](#when-you-do-refactoring-renaming-function-parameter-name)
+    - [Change the method of receiver in-bulk when move some set of logic into one method.](#change-the-method-of-receiver-in-bulk-when-move-some-set-of-logic-into-one-method)
+    - [Remove whole line.](#remove-whole-line)
 
 <!-- TOC END -->
 
@@ -40,14 +46,14 @@ So whole Vim editing is continuously telling vim to "what to do(by operator) to 
 - Opertor is Operator
 - Target is Motion and TextObject.
 
-# Operator demands target to which operator operates on
+## Operator demands target to which operator operates on
 
 - Most operator require target
 - If operator cannot get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
 - Some operator is pre-targeted so it don't have to get target from user(won't enter `operator-pending`. e.g `D` is pre-targeted with `$` motion. so `D` is short hand of `d $`.
 - Pre-targeted operator is good for it's can achieve edit with less keystrokes, but bad for flexibility, since it's not allow user to specify arbitrarily target range.
 
-# What a target is?
+## What a target is?
 
 - Target is `Motion` or `TextObject`.
 - `TextObject` defines `start` and `end` of target.
@@ -55,7 +61,7 @@ So whole Vim editing is continuously telling vim to "what to do(by operator) to 
 - When `Motion` is used as **target**, current-cursor-position(`here`) is used as `start`, you can think motion-as-target like text-object which range is from here-to-destination.
 - `visual` mode is special, When you type operator in `visual-mode`, it immediately mutate `current-selection`, In other words all operator used in `visual-mode` is pre-targeted(preset-target) to `current-selection`.
 
-## Operator modifier
+# Operator modifier
 
 To use operator-modifier, you insert keystroke between operator and target.
 Following text illustrate where or when you have to type `operator-modifier`.
@@ -80,7 +86,7 @@ In vmp, currently three operator-modifier is available.(`ctrl-v` modifier is not
 - `V`: Force target range to `linewise` range.
 - `o`: Reselect occurrences of keyword within target range before applying operator.
 
-#### example
+## example
 
 ```
 # delete from-here-to-next-row-characterwise.(delete characterwise range not whole two lines).
@@ -209,7 +215,7 @@ So train your finger until you can type without thinking, untill you type from y
 
 # Excersise.
 
-## basic
+## Basic
 
 I'll explain basic usage of `preset-occurrence` by useing follwing simple text.
 
@@ -218,7 +224,8 @@ This text have 3 instance of 'text' in the whole text
 This text have 3 instance of 'text' in the whole text
 ```
 
-#### Use with motion.
+### Use with motion.
+
 1. Place cursor on first "text" occurrence.
 2. `g o` to mark it as `preset-occurrence`.
 3. Try with different operator with different target. by `undo` ing by `u` on each try.
@@ -237,21 +244,22 @@ This text have 3 instance of 'text' in the whole text
   - `c ^`: `change`, two 'text' occurrences appeares from here to HOL(head of line) on 1st line.
   - `v j d`: `delete`, four 'text' occurrences with exception of first and last 'text' occurrence.
 
-#### Preset occurrence from arbitrarily start and end of text using visual selection.
+### Preset occurrence from arbitrarily start and end of text using visual selection
+
 1. Select `t` char in `visual-mode`.
 2. `g o` to set that `t` char as occurrence
 3. `d j` delete all `t` char from two lines.
 
-#### Preset occurrence by pattern match using `/`.
+### Preset occurrence by pattern match using `/`.
 
 1. Start incremental-search with `/`
 2. Seach `t\w+` which is pattern for word starting with `t` character.
 3. `cmd-o`, set `preset-occurrence` to pattern-matched text.
 4. `d j` delete every `t` starting word from two line.
 
-### Practical
+## Practical
 
-##### When you do refactoring, renaming function parameter name
+### When you do refactoring, renaming function parameter name
 
 1. Place cursor on to that parameter name.
 2. Mark that parameter name with `g o`
@@ -260,7 +268,7 @@ This text have 3 instance of 'text' in the whole text
   - `I f` or `I a f` to insert start-of-each occurrence, which is useful when you want to prefix it.
   - `A f` or `A a f` to insert start-of-each occurrence, which is useful when you want to suffix it.
 
-#### Change the method of receiver in-bulk when move some set of logic into one method.
+### Change the method of receiver in-bulk when move some set of logic into one method.
 
 When you want to cosolidate some messy code which always calling similar set of method in sequence, that mean you move some code into object's method.  
 Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.getMarker(xxx)` in sequence to `Mutation` class's method to consolidate logic.
@@ -272,7 +280,7 @@ Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.ge
 5. `this.` then `escape`.
 6. Now all `mutation.` is now replaced to `this.getPoint(xxx)`, `this.getMarker(xxx)` to work in `this` new context.
 
-#### Remove whole line.
+### Remove whole line.
 
 You want to remove line which include `console.log`.
 
