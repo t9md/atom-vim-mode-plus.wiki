@@ -194,8 +194,8 @@ So train your finger until you can type without thinking, untill you type from y
 | Motion     | `H`   | `move-to-top-of-screen`            | From here to visible top. Top row of screen.                         |
 | Motion     | `L`   | `move-to-bottom-of-screen`         | From here to visible bottom. Bottom row of screen.                   |
 | Motion     | `M`   | `move-to-middle-of-screen`         | From here to visible middle. Middle row of screen.                   |
-| Motion     | N/A   | `move-up-to-edge`                  | From here to upper edge, I map it to `[`                             |
-| Motion     | N/A   | `move-down-to-edge`                | From here to down edge, I map it to `]`                              |
+| Motion     | `N/A` | `move-up-to-edge`                  | From here to upper edge, I map it to `[`                             |
+| Motion     | `N/A` | `move-down-to-edge`                | From here to down edge, I map it to `]`                              |
 | Motion     | `/`   | `search`                           | From here to next search match.                                      |
 | Motion     | `?`   | `search-backwards`                 | From here to previous search match.                                  |
 | Motion     | `*`   | `search-current-word`              | From here to next cursor-word match.                                 |
