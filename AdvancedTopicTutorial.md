@@ -182,38 +182,50 @@ Following table list frequently used operator and target used with `occurrence`.
 The more you familiar with these target, the more you can use `occurrence` naturally, fluently.  
 So train your finger until you can type without thinking, untill you type from your muscle memory!!  
 
-| Kind       | Key   | Command                                          | Description                                                          |
-|:-----------|:------|:-------------------------------------------------|:---------------------------------------------------------------------|
-| Operator   | `C`   | `change-to-last-character-of-line` | Change occurr from here to EOL                                       |
-| Operator   | `D`   | `delete-line`                      | Delete occurr from here to EOL                                       |
-| Motion     | `$`   | `move-to-last-character-of-line`   | Same as `D`, But used with `o` modifier                              |
-| Motion     | `^`   | `move-to-first-character-of-line`  | Opposite of `$`, here to HOL(Head of line)                           |
-| Motion     | `G`   | `move-to-last-line`                | Here to bottom of buffer                                             |
-| Motion     | `r`   | `replace`                          | Used with `preset-occurrence` and `visual` or `persistent-selection` |
-| Motion     | `g g` | `move-to-first-line`               | From here to top of buffer.                                          |
-| Motion     | `H`   | `move-to-top-of-screen`            | From here to visible top. Top row of screen.                         |
-| Motion     | `L`   | `move-to-bottom-of-screen`         | From here to visible bottom. Bottom row of screen.                   |
-| Motion     | `M`   | `move-to-middle-of-screen`         | From here to visible middle. Middle row of screen.                   |
-| Motion     | `N/A` | `move-up-to-edge`                  | From here to upper edge, I map it to `[`                             |
-| Motion     | `N/A` | `move-down-to-edge`                | From here to down edge, I map it to `]`                              |
-| Motion     | `/`   | `search`                           | From here to next search match.                                      |
-| Motion     | `?`   | `search-backwards`                 | From here to previous search match.                                  |
-| Motion     | `*`   | `search-current-word`              | From here to next cursor-word match.                                 |
-| Motion     | `#`   | `search-current-word-backwards`    | From here to previous cursor-word match.                             |
-| Motion     | `}`   | `move-to-next-paragraph`           | From here to next blank row.                                         |
-| Motion     | `{`   | `move-to-previous-paragraph`       | From here to previous blank row.                                     |
-| TextObject | `i v` | `inner-visible-area`               | Visible screen are. Whole rows you can see in current screen view.   |
-| TextObject | `a v` | `a-visible-area`                   | Same as `i v`. No behavior diff.                                     |
-| TextObject | `i e` | `inner-entire`                     | Entire buffer.                                                       |
-| TextObject | `a e` | `a-entire`                         | Same as `a e`. No behavior diff.                                     |
-| TextObject | `i p` | `inner-paragraph`                  | Consecutive non-blank rows.                                          |
-| TextObject | `i i` | `inner-indentation`                | Consecuvive non-blank and equal or deeper indent level rows.         |
-| TextObject | `a i` | `a-indentation`                    | Consecutive equal or deeper indent level rows includes blank-row.    |
-| TextObject | `i f` | `inner-function`                   | Inner fucntion area, not include first row(where parameter comes)    |
-| TextObject | `a f` | `a-function`                       | Include whole function, better than `i f` to mutate `occurrence`     |
-| TextObject | `i l` | `inner-current-line`               | Current line text excluding leading and trailing spaces.             |
-| TextObject | `i z` | `inner-fold`                       | Inner fold, nearest enclosed fold are, not include first row.        |
-| TextObject | `a z` | `a-fold`                           | Same as `i z` but include first row.                                 |
+## Operator
+
+| Key   | Command                                          | Description                                                          |
+|:------|:-------------------------------------------------|:---------------------------------------------------------------------|
+| `C`   | `change-to-last-character-of-line` | Change occurr from here to EOL                                       |
+| `D`   | `delete-line`                      | Delete occurr from here to EOL                                       |
+
+# Motion
+
+| Key   | Command                                          | Description                                                          |
+|:------|:-------------------------------------------------|:---------------------------------------------------------------------|
+| `$`   | `move-to-last-character-of-line`   | Same as `D`, But used with `o` modifier                              |
+| `^`   | `move-to-first-character-of-line`  | Opposite of `$`, here to HOL(Head of line)                           |
+| `G`   | `move-to-last-line`                | Here to bottom of buffer                                             |
+| `r`   | `replace`                          | Used with `preset-occurrence` and `visual` or `persistent-selection` |
+| `g g` | `move-to-first-line`               | From here to top of buffer.                                          |
+| `H`   | `move-to-top-of-screen`            | From here to visible top. Top row of screen.                         |
+| `L`   | `move-to-bottom-of-screen`         | From here to visible bottom. Bottom row of screen.                   |
+| `M`   | `move-to-middle-of-screen`         | From here to visible middle. Middle row of screen.                   |
+| `N/A` | `move-up-to-edge`                  | From here to upper edge, I map it to `[`                             |
+| `N/A` | `move-down-to-edge`                | From here to down edge, I map it to `]`                              |
+| `/`   | `search`                           | From here to next search match.                                      |
+| `?`   | `search-backwards`                 | From here to previous search match.                                  |
+| `*`   | `search-current-word`              | From here to next cursor-word match.                                 |
+| `#`   | `search-current-word-backwards`    | From here to previous cursor-word match.                             |
+| `}`   | `move-to-next-paragraph`           | From here to next blank row.                                         |
+| `{`   | `move-to-previous-paragraph`       | From here to previous blank row.                                     |
+
+# TextObject
+
+| Key   | Command                                          | Description                                                          |
+|:------|:-------------------------------------------------|:---------------------------------------------------------------------|
+| `i v` | `inner-visible-area`               | Visible screen are. Whole rows you can see in current screen view.   |
+| `a v` | `a-visible-area`                   | Same as `i v`. No behavior diff.                                     |
+| `i e` | `inner-entire`                     | Entire buffer.                                                       |
+| `a e` | `a-entire`                         | Same as `a e`. No behavior diff.                                     |
+| `i p` | `inner-paragraph`                  | Consecutive non-blank rows.                                          |
+| `i i` | `inner-indentation`                | Consecuvive non-blank and equal or deeper indent level rows.         |
+| `a i` | `a-indentation`                    | Consecutive equal or deeper indent level rows includes blank-row.    |
+| `i f` | `inner-function`                   | Inner fucntion area, not include first row(where parameter comes)    |
+| `a f` | `a-function`                       | Include whole function, better than `i f` to mutate `occurrence`     |
+| `i l` | `inner-current-line`               | Current line text excluding leading and trailing spaces.             |
+| `i z` | `inner-fold`                       | Inner fold, nearest enclosed fold are, not include first row.        |
+| `a z` | `a-fold`                           | Same as `i z` but include first row.                                 |
 
 # Excersise.
 
