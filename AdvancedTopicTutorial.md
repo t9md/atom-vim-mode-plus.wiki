@@ -35,39 +35,40 @@
 <!-- TOC END -->
 
 To understand advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty.  
-You must know at least very basic conept which consits the-ediging-in-the-vim-world.  
+You must understand at least very basic conept which consits the-ediging-in-the-vim-world.  
 So please be patient to read this short conceptual explanation.  
 
 # Core concept of Vim: Two important role in editing.
 
-In Vim editing, the you have to understand two very important roles which compose whole your editing.
-That two key roles are..
+In Vim editing, there is two very important key roles which compose whole your editing.
+That two key roles are Operator and Target.
 
 - Operator: Specify what to **do**. The verb. The verbe requiring object.
 - Target: Specify **where, which** to do. target of operator. The object for verb.
 
-So whole Vim editing is continuously telling vim to "what to do(by operator) to which target(by motion, text-object)".  
+So whole Vim editing is continuously telling vim to "what to do(by Operator) to which target(by Motion or TextObject)".  
+
 - Opertor is Operator
-- Target is Motion and TextObject.
+- Target is Motion or TextObject.
 
 ## Operator demands target to which operator operates on
 
 - Most operator require target
 - If operator cannot get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
 - Some operator is pre-targeted so it don't have to get target from user(won't enter `operator-pending`. e.g `D` is pre-targeted with `$` motion. so `D` is short hand of `d $`.
-- Pre-targeted operator is good for it's can achieve edit with less keystrokes, but bad for flexibility, since it's not allow user to specify arbitrarily target range.
+- Pre-targeted operator is good for can reach result with less keystrokes, but bad for flexibility, since it doesn't not allow user to specify arbitrary target they want to mutate.
 
 ## What a target is?
 
-- Target is `Motion` or `TextObject`.
-- `TextObject` defines `start` and `end` of target.
-- `Motion` is essentially used to move cursor, so is only define final-target-position(destination to move).
+- Target is range of text determined by `Motion` or `TextObject`.
+- `TextObject` defines target **range**(`start` and `end` position).
+- `Motion` is essentially used to move cursor, so it only define final-target-position(destination to move).
 - When `Motion` is used as **target**, current-cursor-position(`here`) is used as `start`, you can think motion-as-target like text-object which range is from here-to-destination.
-- `visual` mode is special, When you type operator in `visual-mode`, it immediately mutate `current-selection`, In other words all operator used in `visual-mode` is pre-targeted(preset-target) to `current-selection`.
+- `visual-mode` is special, When you type operator in `visual-mode`, it immediately mutate `current-selection`, In other words all operator used in `visual-mode` is pre-targeted(preset-target) to `current-selection`.
 
 # Operator modifier
 
-To use operator-modifier, you insert keystroke between operator and target.
+To use operator-modifier, you insert keystroke between operator and target.  
 Following text illustrate where or when you have to type `operator-modifier`.
 
 ```
