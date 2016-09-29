@@ -68,24 +68,24 @@ So whole Vim editing is continuously telling vim to "what to do(by Operator) to 
 
 # Operator modifier
 
-- To use operator-modifier, you insert keystroke between operator and target.
-- Following text illustrate where or when you have to type `operator-modifier`.
+To use operator-modifier, you insert keystroke between operator and target.
+Following text illustrate where or when you have to type `operator-modifier`.
 
 ```
-# delete from-here-to-next-row-linewise
+# delete from-here-to-next-row in linewise
 d  j
  ^ here
 
-# delete from here-to-next-word
+# delete from here-to-next-word in characterwise
 d  w
  ^ here
 
-# change inner-paragraph
+# change inner-paragraph mutate whole paragraph
 c i p
  ^ here
 ```
 
-In vmp, currently three operator-modifier are available.(`ctrl-v` modifier is not yet supported.)
+In vmp, currently three operator-modifiers are available.(`ctrl-v` modifier is not yet supported.)
 
 - `v`: Force target range to `characterwise` range.
 - `V`: Force target range to `linewise` range.
@@ -94,17 +94,17 @@ In vmp, currently three operator-modifier are available.(`ctrl-v` modifier is no
 ## example
 
 ```
-# delete from-here-to-next-row-characterwise.(delete characterwise range not whole two lines).
+# delete from-here-to-next-row in characterwise.(delete characterwise range, not whole two lines).
 d v j
   ^ characterwise modifier is used.
 
-# delete from here-to-next-word-linewise.(delete whole current line).
+# delete from here-to-next-word in linewise.(delete whole current line).
 d V  w
   ^ linewise V modifier is used, target range become linewise.
 
-# change all occurrence of keyword under-cursor appears in inner-paragraph
+# change all occurrence of keyword under-cursor appears in parapgraph.
 c o i p
-  ^ o modifier pick cursor-word as occurrence, then re-select which appears in target.
+  ^ o modifier pick cursor-word as occurrence, then re-select occurrence appearing in paragraph.
 ```
 
 For `o` modifier, [[OccurrenceModifier]]
