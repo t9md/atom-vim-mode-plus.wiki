@@ -2,11 +2,11 @@
 
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Tutorial](#tutorial)
-- [High speed tour from very binner to expert with only 7 steps.](#high-speed-tour-from-very-binner-to-expert-with-only-7-steps)
+- [High speed tour from very binner to expert in 7 steps](#high-speed-tour-from-very-binner-to-expert-in-7-steps)
   - [0. Text to use in this tour](#0-text-to-use-in-this-tour)
   - [1. You know visual-mode](#1-you-know-visual-mode)
   - [2. Use TextObject](#2-use-textobject)
-  - [3. Use Operator](#3-use-operator)
+  - [3. Use better Operator](#3-use-better-operator)
   - [4. Combine opertor with text-object](#4-combine-opertor-with-text-object)
   - [5. Modify operator's behevior by `o` to make it operate on occurrence](#5-modify-operators-behevior-by-o-to-make-it-operate-on-occurrence)
   - [6. Use preset-occurrence](#6-use-preset-occurrence)
@@ -44,13 +44,13 @@
 
 <!-- TOC END -->
 
-# High speed tour from very binner to expert with only 7 steps.
+# High speed tour from very binner to expert in 7 steps
 
 To attract your attention, I'll first try to lift-up your Vim level with only 7 steps!
 
 1. You know visual-mode
 2. Use TextObject
-3. Use Operator
+3. Use better Operator
 4. Combine opertor with text-object
 5. Modify operator's behevior by `o` to make it operate on occurrence
 6. Use preset-occurrence
@@ -93,7 +93,7 @@ You can select whole paragraph by `i p`(`inner-paragraph`).
 
 DONE. much better.
 
-## 3. Use Operator
+## 3. Use better Operator
 
 You can do it better by using `Operator`  
 Instead of `delete` text then start `insert-mode` by `i`, you can do it both by `change` operator.  
@@ -112,9 +112,9 @@ What't the benefit?
 You don't have to type `v` or `V` to start `visual-mode`, saved one keystroke.  
 You edit more **declaratively** than **imperatively**.  
 Instead of saying "select then mutate this selection", you can say "mutate this target".  
-If you get familiar with this flow(`operator` first then `target`), your use of `visual-mode` get less.  
+The more you get familiar with this flow(`operator` first then `target`), the less you use `visual-mode`.  
 One bonus, by telling `operator` first, your operation become **repeatable** by `.`.  
-This mean you can apply same editing unit to other paragraph in this case.  
+By repeating you can apply same editing transaction to different place(different paragraph in this example).  
 
 1. `c i p` to `chang`, `inner-paragraph`. Operator first, then target(TextObject).
 2. type `abc` then `escape`.
@@ -177,7 +177,13 @@ In this case, `persistent-selection` helps you!
 
 DONE. Well DONE.  
 You're now super Vimmer!!  
-Train your finger muscle untill you can type without thinking, untill you can transform text with minimum keystroke!!.  
+
+- The Operator is verb of operation.  
+- The TextObject is object of operation.
+- Operation is sentence in text editing in Vim.
+
+Do practice with different verb(Operator) and object(Motion or TextObject)!!  
+Train your finger, muscle memory untill you can type without thinking, untill you can transform text with minimum keystroke!!.  
 
 To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
 
