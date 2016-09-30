@@ -153,7 +153,7 @@ Instead of typing `o` in the middle of operation, you can **pre-set** occurrence
 5. type `abc` then `escape`
 
 DONE. Since you **pre-set** occurrence keyword, your operator is applied to `text` and `line` keywrod.  
-The benefit is you can decide Operator after you set occurrence keywrod.  
+The benefit is you can choose operator after you decided occurrence keywrod.  
 
 ## 7. Use persistent-selection
 
