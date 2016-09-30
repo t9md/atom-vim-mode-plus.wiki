@@ -108,9 +108,11 @@ DONE. much much better.
 
 You can do it better by not using `visual-mode`  
 
-What't the benefit? You edit more **declaratively** than **imperatively**.  
+What't the benefit?  
+You don't have to type `v` or `V` to start `visual-mode`, saved one keystroke.  
+You edit more **declaratively** than **imperatively**.  
 Instead of saying "select then mutate this selection", you can say "mutate this target".  
-If you get familiar with this flow(`operator` first then `target`), your use of `visual-mode` become rare.  
+If you get familiar with this flow(`operator` first then `target`), your use of `visual-mode` get less.  
 One bonus, by telling `operator` first, your operation become **repeatable** by `.`.  
 This mean you can apply same editing unit to other paragraph in this case.  
 
@@ -123,7 +125,7 @@ And you can now apply same edit to next paragaph, move cursor to next paragraph 
 ## 5. Modify operator's behevior by `o` to make it operate on occurrence
 
 New requirement.  
-Instead of change whole paragraph to `abc`, you want to replace keyword `text` in 1st paragraph to `abc`.  
+Instead of changin whole paragraph to `abc`, you want to replace keyword `text` in 1st paragraph to `abc`.  
 Here `o` operator-modifier comes in play!  
 
 1. Move cursor to `text` in 1st paragraph.
