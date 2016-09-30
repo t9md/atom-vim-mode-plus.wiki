@@ -11,7 +11,7 @@
     - [Basic usage of preset-occurrence](#basic-usage-of-preset-occurrence)
     - [Delete debug print console.log line in bulk.](#delete-debug-print-consolelog-line-in-bulk)
     - [Bulk delete text with arbitrary boundary using `visual-mode`.](#bulk-delete-text-with-arbitrary-boundary-using-visual-mode)
-    - [Using persitent-select to pre-specify operator's target](#using-persitent-select-to-pre-specify-operators-target)
+    - [Using persistent-select to pre-specify operator's target](#using-persistent-select-to-pre-specify-operators-target)
 - [persistent-selection](#persistent-selection)
   - [Common use case](#common-use-case)
 - [preset-occurrence](#preset-occurrence)
@@ -127,7 +127,7 @@ Here is some fancy GIFs to motivate you to learn these new way of editing.
 
 ![](https://github.com/t9md/t9md/blob/27824f46acbf363df4cf0767a48c163eeab7eff3/img/vim-mode-plus/occur-and-persist-selection/preset-occurrence-3.gif)
 
-### Using persitent-select to pre-specify operator's target
+### Using persistent-select to pre-specify operator's target
 
 ![](https://github.com/t9md/t9md/blob/b37f83939a8867a366926598fd931e1586b51a3d/img/vim-mode-plus/occur-and-persist-selection/persistent-selection-1.gif?raw=true)
 
