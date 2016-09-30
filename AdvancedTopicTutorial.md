@@ -71,8 +71,8 @@ This is 2nd paragraph text.
 
 ## 1. You know visual-mode
 
-You want to change whole `paragraph-1` text to `abc`.  
-You select text of paragraph-1 using `visual-mode`.   
+You want to replace 1st whole paragraph to `abc`.  
+You select text of paragraph using `visual-mode`.   
 
 1. `v j j $` or `V j j`
 2. `d` to delete selected text
@@ -83,8 +83,8 @@ DONE. well done.
 
 ## 2. Use TextObject
 
-You can do it better by using `TextObject`
-You can select whole paragraph by `i p`(`inner-paragraph`).
+You can do it better by using `TextObject`  
+You can select whole paragraph by `i p`(`inner-paragraph`).  
 
 1. `v i p`
 2. `d` to delete selected text
@@ -95,8 +95,8 @@ DONE. much better.
 
 ## 3. Use Operator
 
-You can do it better by using `Operator`
-Instead of `delete` text then enter `insert-mode` by `i`, you can do it both by `change` operator.
+You can do it better by using `Operator`  
+Instead of `delete` text then enter `insert-mode` by `i`, you can do it both by `change` operator.  
 
 1. `v i p`
 2. `c` to `change` text. paragraph-1 was `deleted` and you are now in `insert-mode`.
@@ -122,9 +122,9 @@ And you can now apply same edit to next paragaph, move cursor to next paragraph 
 
 ## 5. Modify operator's behevior by `o` to make it operate on occurrence
 
-New requirement!  
-Instead of change whole paragraph to `abc`, you want to change keyword `text` in 1st paragraph to `abc`.  
-Here `o` operator-modifier comes in role!.
+New requirement.  
+Instead of change whole paragraph to `abc`, you want to replace keyword `text` in 1st paragraph to `abc`.  
+Here `o` operator-modifier comes in play!  
 
 1. Move cursor to `text` in 1st paragraph.
 2. `c o i p`, or `c o p`.
@@ -140,7 +140,7 @@ And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.`
 New requirement, you also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
 Now you have to edito **two** keyword.  
 You can do it by using `preset-occurrence`.  
-Instead of typing `o` in the middle of operation, you can **pre-set** occurrence keyword by `g o`.
+Instead of typing `o` in the middle of operation, you can **pre-set** occurrence keyword by `g o`.  
 
 1. Move cursor to `text` in 1st paragraph.
 2. `g o` to `preset-occurrence` for `text` keywrod.
@@ -148,12 +148,12 @@ Instead of typing `o` in the middle of operation, you can **pre-set** occurrence
 4. `c i p` or `c p`
 5. type `abc` then `escape`
 
-DONE. Since you **pre-set** occurrence keyword, your operator is applied to `text` and `line` keywrod.
+DONE. Since you **pre-set** occurrence keyword, your operator is applied to `text` and `line` keywrod.  
 The benefit is you can decide Operator after you set occurrence keywrod.  
 
 ## 7. Use persistent-selection
 
-New requirement.
+New requirement.  
 You want replace `line` and `text` in 1st paragraph and 2nd paragraph.  
 But you want exclude only 2nd line of 2nd pargraph, so you can not use `.` repeat power!!  
 In this case, `persistent-selection` helps you!  
