@@ -11,9 +11,8 @@
   - [5. Modify operator's behevior by `o` to make it operate on occurrence](#5-modify-operators-behevior-by-o-to-make-it-operate-on-occurrence)
   - [6. Use preset-occurrence](#6-use-preset-occurrence)
   - [7. Use persistent-selection](#7-use-persistent-selection)
-- [Long explanation from here.](#long-explanation-from-here)
 - [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
-  - [Operator demands target to which target operator operates on](#operator-demands-target-to-which-target-operator-operates-on)
+  - [Operator demands target to which area operator operates on](#operator-demands-target-to-which-area-operator-operates-on)
   - [What a target is?](#what-a-target-is)
 - [Operator modifier](#operator-modifier)
   - [example](#example)
@@ -21,7 +20,7 @@
     - [Basic usage of preset-occurrence](#basic-usage-of-preset-occurrence)
     - [Delete debug print console.log line in bulk.](#delete-debug-print-consolelog-line-in-bulk)
     - [Bulk delete text with arbitrary boundary using `visual-mode`.](#bulk-delete-text-with-arbitrary-boundary-using-visual-mode)
-    - [Using persistent-select to pre-specify operator's target](#using-persistent-select-to-pre-specify-operators-target)
+    - [Using persistent-selection to pre-specify operator's target](#using-persistent-selection-to-pre-specify-operators-target)
 - [persistent-selection](#persistent-selection)
   - [Common use case](#common-use-case)
 - [preset-occurrence](#preset-occurrence)
@@ -173,13 +172,13 @@ DONE. Well DONE.
 You're now super Vimmer!!  
 Train your finger muscle untill you can type without thinking, untill you can transform text with minimum keystroke!!.  
 
-# Long explanation from here.
+To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
+
+# Core concept of Vim: Two important role in editing.
 
 To understand advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty.  
 You must understand at least very basic conept which consits the-ediging-in-the-vim-world.  
 So please be patient to read this short conceptual explanation.  
-
-# Core concept of Vim: Two important role in editing.
 
 In Vim editing, there is two very important key roles which compose whole your editing.
 That two key roles are Operator and Target.
@@ -192,7 +191,7 @@ So whole Vim editing is continuously telling vim to "what to do(by Operator) to 
 - Opertor is Operator
 - Target is Motion or TextObject.
 
-## Operator demands target to which target operator operates on
+## Operator demands target to which area operator operates on
 
 - Most operator require target
 - If operator cannot get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
@@ -267,7 +266,7 @@ Here is some fancy GIFs to motivate you to learn these new way of editing.
 
 ![](https://github.com/t9md/t9md/blob/27824f46acbf363df4cf0767a48c163eeab7eff3/img/vim-mode-plus/occur-and-persist-selection/preset-occurrence-3.gif)
 
-### Using persistent-select to pre-specify operator's target
+### Using persistent-selection to pre-specify operator's target
 
 ![](https://github.com/t9md/t9md/blob/b37f83939a8867a366926598fd931e1586b51a3d/img/vim-mode-plus/occur-and-persist-selection/persistent-selection-1.gif?raw=true)
 
