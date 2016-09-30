@@ -1,6 +1,6 @@
 # Tutorial
 
-<!-- TOC START min:1 max:3 link:true update:true -->
+<!-- TOC START min:1 max:3 link:true update:false -->
 - [Tutorial](#tutorial)
 - [High speed tour from very binner to expert in 7 steps](#high-speed-tour-from-very-binner-to-expert-in-7-steps)
   - [0. Text to use in this tour](#0-text-to-use-in-this-tour)
@@ -77,7 +77,7 @@ You select text of paragraph using `visual-mode`.
 1. `v j j $` or `V j j`
 2. `d` to delete selected text
 3. `i` to start `insert-mode`.
-4. type `abc` then `escape`.
+4. Type `abc` then `escape`.
 
 DONE. well done.
 
@@ -89,7 +89,7 @@ You can select whole paragraph by `i p`(`inner-paragraph`).
 1. `v i p`
 2. `d` to delete selected text
 3. `i` to start `insert-mode`.
-4. type `abc` then `escape`.
+4. Type `abc` then `escape`.
 
 DONE. much better.
 
@@ -100,7 +100,7 @@ Instead of `delete` text then start `insert-mode` by `i`, you can do it both by 
 
 1. `v i p`
 2. `c` to `change` text. Whole paragraph was `deleted` and you are now in `insert-mode`.
-4. type `abc` then `escape`.
+4. Type `abc` then `escape`.
 
 DONE. much much better.
 
@@ -116,8 +116,8 @@ The more you get familiar with this flow(`operator` first then `target`), the le
 One bonus, by telling `operator` first, your operation become **repeatable** by `.`.  
 By repeating you can apply same editing transaction to different place(different paragraph in this example).  
 
-1. `c i p` to `chang`, `inner-paragraph`. Operator first, then target(TextObject).
-2. type `abc` then `escape`.
+1. `c i p` to `change` `inner-paragraph`. Operator first, then target(TextObject).
+2. Type `abc` then `escape`.
 
 DONE. Wow, the number of keystrokes reduced drastically!  
 And you can now apply same edit to next paragaph, move cursor to next paragraph then try `.` to repeat!  
@@ -125,12 +125,12 @@ And you can now apply same edit to next paragaph, move cursor to next paragraph 
 ## 5. Modify operator's behevior by `o` to make it operate on occurrence
 
 New requirement.  
-Instead of changin whole paragraph to `abc`, you want to replace keyword `text` in 1st paragraph to `abc`.  
+Instead of changing whole paragraph to `abc`, you want to replace `text` appears in 1st pargraph to `abc`
 Here `o` operator-modifier comes in play!  
 
 1. Move cursor to `text` in 1st paragraph.
 2. `c o i p`, or `c o p`.
-3. type `abc` then `escape`
+3. Type `abc` then `escape`
 
 DONE. What happened?  
 The `o` is operator-modifier, which modify operator's behavior.  
@@ -147,23 +147,23 @@ New requirement.
 You also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
 Now you have to replace **two** keyword.  
 You can do it by using `preset-occurrence`.  
-Instead of typing `o` in the middle of operation, you can **pre-set** occurrence keyword by `g o`.  
+Instead of typing `o` in the middle of operation, you can **pre-set** occurrence by `g o`.  
 
 1. Move cursor to `text` in 1st paragraph.
 2. `g o` to `preset-occurrence` for `text` keywrod.
 3. Move to 2nd line `line` keywrod then `g o`.
 4. `c i p` or `c p`
-5. type `abc` then `escape`
+5. Type `abc` then `escape`
 
 DONE. Since you **pre-set** occurrence keyword, your operator is applied to `text` and `line` keywrod.  
-The benefit is you can choose operator after you decided occurrence keywrod.  
+The benefit is that you can choose operator after you decided occurrence keywrod.  
 
 ## 7. Use persistent-selection
 
 New requirement.  
 You want replace `line` and `text` in 1st paragraph and 2nd paragraph.  
-But you want exclude only 2nd line of 2nd pargraph, so you can not use `.` repeat power!!  
-In this case, `persistent-selection` helps you!  
+But you want to exclude 2nd line of 2nd pargraph, so you can not use `.` repeat power!!  
+In this case, `persistent-selection` helps you.  
 
 1. Move cursor to `text` in 1st paragraph.
 2. `g o` to `preset-occurrence` for `text` keywrod.
@@ -172,8 +172,8 @@ In this case, `persistent-selection` helps you!
 4. `V enter` to make selection persist.
 5. Move to 3rd line of 2nd paragaph(Yes! you skipped 2nd line of paragraph-2).
 6. `V j` to select 3rd and 4th line of paragraph-2
-7. `c` to change `preset-occurrence` keywrod within slection(which includes `persistent-selection`).
-8. type `abc`.
+7. `c` to change `preset-occurrence` keywrod within selection(which includes `persistent-selection`).
+8. Type `abc`.
 
 DONE. Well DONE.  
 You're now super Vimmer!!  
@@ -182,7 +182,7 @@ You're now super Vimmer!!
 - The TextObject is object of operation.
 - Operation is sentence in text editing in Vim.
 
-Do practice with different verb(Operator) and object(Motion or TextObject)!!  
+Do practice with different verb(Operator) and different object(Motion or TextObject)!!  
 Train your finger, muscle memory untill you can type without thinking, untill you can transform text with minimum keystroke!!.  
 
 To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
@@ -190,26 +190,26 @@ To compliment your understanding, I strongly recommend you to read [operator, th
 # Core concept of Vim: Two important role in editing.
 
 To understand advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty.  
-You must understand at least very basic conept which consits the-ediging-in-the-vim-world.  
-So please be patient to read this short conceptual explanation.  
+You must understand very basic conept which consists the-editing-in-the-vim-world.  
+So please be patient to read following short conceptual explanation.  
 
-In Vim editing, there is two very important key roles which compose whole your editing.
+In Vim editing, there is two very important key roles which composes whole your editing.
 That two key roles are Operator and Target.
 
 - Operator: Specify what to **do**. The verb. The verbe requiring object.
 - Target: Specify **where, which** to do. target of operator. The object for verb.
 
-So whole Vim editing is continuously telling vim to "what to do(by Operator) to which target(by Motion or TextObject)".  
+So whole Vim editing is continuously telling vim to "Do what to which target".
 
-- Opertor is Operator
-- Target is Motion or TextObject.
+- Do what is expressed by Operator
+- Which target is expressed by Motion or TextObject
 
 ## Operator demands target to which area operator operates on
 
-- Most operator require target
-- If operator cannot get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
+- Operator require target
+- If operator could not get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
 - Some operator is pre-targeted so it don't have to get target from user(won't enter `operator-pending`. e.g `D` is pre-targeted with `$` motion. so `D` is short hand of `d $`.
-- Pre-targeted operator is good for can reach result with less keystrokes, but bad for flexibility, since it doesn't not allow user to specify arbitrary target they want to mutate.
+- Pre-targeted operator is good for less keystrokes but bad for flexibility, since it doesn't allow you to specify arbitrary target you want to mutate.
 
 ## What a target is?
 
@@ -317,7 +317,7 @@ From v0.58.0.
   - `g o c $`: change cursor-word till end-of-line.
 - I recommend user also try to enable `stayOnTransformString`, `stayOnDelete` feature, it fit well with `occurrence` editing.
 
-## persistent-occurrence? vs persistent-selection?
+## preset-occurrence? vs persistent-selection?
 
 - preset-occurrence: Used to specify **occurrence** preliminarily. Instead of using `o` in the middle of operator, user can preset `occurrence`.
 - persistent-selection: Used to specify **target** preliminarrily. As like in `visual-mode`, when you specify opearator, operator immediately apply mutation on `persistent-selection` range.
@@ -414,8 +414,8 @@ This text have 3 instance of 'text' in the whole text
 1. Move to `'text'` in the middle of 1st line.
 2. `g o` to mark it as `preset-occurrence`.
 3. Try with different operator with different target. by `undo` ing by `u` on each try.
-  - `C`: `change`, two 'text' occurrences appeares from here to EOL on 1st line.
-  - `c ^`: `change`, two 'text' occurrences appeares from here to HOL(head of line) on 1st line.
+  - `C`: `change`, two 'text' occurrences appears from here to EOL on 1st line.
+  - `c ^`: `change`, two 'text' occurrences appears from here to HOL(head of line) on 1st line.
   - `v j d`: `delete`, four 'text' occurrences with exception of first and last 'text' occurrence.
 
 ### Preset occurrence from arbitrarily start and end of text using visual selection
@@ -440,7 +440,7 @@ This text have 3 instance of 'text' in the whole text
 1. Place cursor on to that parameter name.
 2. Mark that parameter name with `g o`
 3. Do whatever from following
-  - `c f` or `c a f` to change same parameter name appeares in current-function in-bluk.
+  - `c f` or `c a f` to change same parameter name appears in current-function in-bluk.
   - `I f` or `I a f` to insert start-of-each occurrence, which is useful when you want to prefix it.
   - `A f` or `A a f` to insert start-of-each occurrence, which is useful when you want to suffix it.
 
