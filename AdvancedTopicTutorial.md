@@ -3,7 +3,7 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Tutorial](#tutorial)
 - [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
-  - [Operator demands target to which operator operates on](#operator-demands-target-to-which-operator-operates-on)
+  - [Operator demands target to which target operator operates on](#operator-demands-target-to-which-target-operator-operates-on)
   - [What a target is?](#what-a-target-is)
 - [Operator modifier](#operator-modifier)
   - [example](#example)
@@ -51,7 +51,7 @@ So whole Vim editing is continuously telling vim to "what to do(by Operator) to 
 - Opertor is Operator
 - Target is Motion or TextObject.
 
-## Operator demands target to which operator operates on
+## Operator demands target to which target operator operates on
 
 - Most operator require target
 - If operator cannot get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
@@ -208,8 +208,8 @@ So train your finger until you can type without thinking, untill you type from y
 | `H`   | `move-to-top-of-screen`           | From here to visible top. Top row of screen.                         |
 | `L`   | `move-to-bottom-of-screen`        | From here to visible bottom. Bottom row of screen.                   |
 | `M`   | `move-to-middle-of-screen`        | From here to visible middle. Middle row of screen.                   |
-| `N/A` | `move-up-to-edge`                 | From here to upper edge, I map it to `[`                             |
-| `N/A` | `move-down-to-edge`               | From here to down edge, I map it to `]`                              |
+| `[`   | `move-up-to-edge`                 | From here to upper edge                                              |
+| `]`   | `move-down-to-edge`               | From here to down edge                                               |
 | `/`   | `search`                          | From here to next search match.                                      |
 | `?`   | `search-backwards`                | From here to previous search match.                                  |
 | `*`   | `search-current-word`             | From here to next cursor-word match.                                 |
