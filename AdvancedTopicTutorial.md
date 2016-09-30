@@ -135,6 +135,9 @@ Here `o` operator-modifier comes in play!
 DONE. What happened?  
 The `o` is operator-modifier, which modify operator's behavior.  
 The effect of `o` is it **re-select** keyword under-cursor from target area(1st paragraph in this case) under the hood.  
+When you use operator with `occurrence`, it easier to undersand by thinking in following way.  
+"Apply operator to target range", instead of saying "Change this paragraph", you can say "Apply change operator to this paragraph".  
+When `occurrence` is involved, "Apply change operator to ocurrence in this paragraph"  
 
 And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
 
