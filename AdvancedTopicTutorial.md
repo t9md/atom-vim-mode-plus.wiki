@@ -2,7 +2,7 @@
 
 <!-- TOC START min:1 max:3 link:true update:false -->
 - [Tutorial](#tutorial)
-- [High speed tour from very binner to expert in 7 steps](#high-speed-tour-from-very-binner-to-expert-in-7-steps)
+- [High speed tour from beginner to expert in 7 steps](#high-speed-tour-from-beginner-to-expert-in-7-steps)
   - [0. Text to use in this tour](#0-text-to-use-in-this-tour)
   - [1. You know visual-mode](#1-you-know-visual-mode)
   - [2. Use TextObject](#2-use-textobject)
@@ -44,7 +44,7 @@
 
 <!-- TOC END -->
 
-# High speed tour from very binner to expert in 7 steps
+# High speed tour from beginner to expert in 7 steps
 
 To attract your attention, I'll first try to lift-up your Vim level with only 7 steps!
 
