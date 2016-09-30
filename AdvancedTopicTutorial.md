@@ -76,7 +76,7 @@ You select text of paragraph using `visual-mode`.
 
 1. `v j j $` or `V j j`
 2. `d` to delete selected text
-3. `i` to enter `insert-mode`.
+3. `i` to start `insert-mode`.
 4. type `abc` then `escape`.
 
 DONE. well done.
@@ -88,7 +88,7 @@ You can select whole paragraph by `i p`(`inner-paragraph`).
 
 1. `v i p`
 2. `d` to delete selected text
-3. `i` to enter `insert-mode`.
+3. `i` to start `insert-mode`.
 4. type `abc` then `escape`.
 
 DONE. much better.
@@ -96,10 +96,10 @@ DONE. much better.
 ## 3. Use Operator
 
 You can do it better by using `Operator`  
-Instead of `delete` text then enter `insert-mode` by `i`, you can do it both by `change` operator.  
+Instead of `delete` text then start `insert-mode` by `i`, you can do it both by `change` operator.  
 
 1. `v i p`
-2. `c` to `change` text. paragraph-1 was `deleted` and you are now in `insert-mode`.
+2. `c` to `change` text. Whole paragraph was `deleted` and you are now in `insert-mode`.
 4. type `abc` then `escape`.
 
 DONE. much much better.
