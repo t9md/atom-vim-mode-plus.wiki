@@ -132,14 +132,16 @@ Here `o` operator-modifier comes in play!
 2. `c o i p`, or `c o p`.
 3. type `abc` then `escape`
 
-DONE. What happened? `o` is operator-modifier, which modify operator's behavior.  
+DONE. What happened?  
+The `o` is operator-modifier, which modify operator's behavior.  
 The effect of `o` is it **re-select** keyword under-cursor from target area(1st paragraph in this case) under the hood.  
 
 And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
 
 ## 6. Use preset-occurrence
 
-New requirement, you also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
+New requirement.  
+You also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
 Now you have to edito **two** keyword.  
 You can do it by using `preset-occurrence`.  
 Instead of typing `o` in the middle of operation, you can **pre-set** occurrence keyword by `g o`.  
