@@ -31,6 +31,7 @@
     - [When you do refactoring, renaming function parameter name](#when-you-do-refactoring-renaming-function-parameter-name)
     - [Change the method of receiver in-bulk when move some set of logic into one method.](#change-the-method-of-receiver-in-bulk-when-move-some-set-of-logic-into-one-method)
     - [Remove whole line.](#remove-whole-line)
+  - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
 
 <!-- TOC END -->
 
@@ -313,3 +314,27 @@ You want to remove line which include `console.log`.
 4. `d G` delete every-console-log-line-from-here-to-end-of-buffer.
 
 The point is **2nd** step, use regex pattern to match **whole line**.(use `^` and `\n`)
+
+## Work with default `cmd-d`: Skipping become easy with persistent-selection
+
+`cmd-d` is mapped to `find-and-replace`:select-next.
+Which select next occurrences of cursor-word one by one.
+`cmd-k cmd-d` skips current occurrence then select next, which is good to skip **one** occurrence, but not good when you want skip more.
+
+Using `persistent-selection` this become very easy.
+
+```
+1st line text text
+2nd line also include text text text.
+3rd text text text
+```
+
+1. Place cursor to first `text` in 1st line
+2. `cmd-d` twice to select next `text` in 1st line, but you want to skip 2nd line's `text` occurrence.
+3. Instead of type `cmd-k cmd-d` three times, type `enter`, which **convert** real selection to `persistent-selection`
+4. Move to 3rd line by `2 j 0` then `cmd-d` three times to select three `text` in 3rd line.
+5. Then do what ever you want. `persistent-selection` is treated like a real selection. Operator operate on `persistent-selection` if it exists in buffer.
+  - `c` to change `text` except `text` in 2nd line.
+  - `d` to delete `text` except `text` in 2nd line.
+  - `g U` to upcase `text` except `text` in 2nd line.
+  - `s (` to to make `text` to `(text)` by surround(keymap is just an example when you map `s` to `surround`).
