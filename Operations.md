@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.54.0  
-*generated at 2016-09-01T16:15:33.315Z*
+vim-mode-plus version: 0.58.1  
+*generated at 2016-09-30T06:39:08.591Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -96,12 +96,17 @@ vim-mode-plus version: 0.54.0
         - [RepeatSearchReverse](#repeatsearchreverse--repeatsearch)
       - [Search](#search--searchbase)
         - [SearchBackwards](#searchbackwards--search)
+        - [SearchCurrentLine](#searchcurrentline--search)
+          - [SearchCurrentLineBackwards](#searchcurrentlinebackwards--searchcurrentline)
       - [SearchCurrentWord](#searchcurrentword--searchbase)
         - [SearchCurrentWordBackwards](#searchcurrentwordbackwards--searchcurrentword)
   - [Operator](#operator--base)
     - [ActivateInsertMode](#activateinsertmode--operator)
       - [ActivateReplaceMode](#activatereplacemode--activateinsertmode)
       - [Change](#change--activateinsertmode)
+        - [ChangeOccurrence](#changeoccurrence--change)
+          - [ChangeOccurrenceInAFunctionOrInnerParagraph](#changeoccurrenceinafunctionorinnerparagraph--changeoccurrence)
+          - [ChangeOccurrenceInAPersistentSelection](#changeoccurrenceinapersistentselection--changeoccurrence)
         - [ChangeToLastCharacterOfLine](#changetolastcharacterofline--change)
         - [Substitute](#substitute--change)
         - [SubstituteLine](#substituteline--change)
@@ -113,19 +118,19 @@ vim-mode-plus version: 0.54.0
       - [InsertAtLastInsert](#insertatlastinsert--activateinsertmode)
       - [InsertByTarget](#insertbytarget--activateinsertmode)
         - [InsertAtEndOfTarget](#insertatendoftarget--insertbytarget)
-          - [InsertAtEndOfSelection](#insertatendofselection--insertatendoftarget)
+          - [InsertAtStartOfSearchCurrentLine](#insertatstartofsearchcurrentline--insertatendoftarget)
+            - [InsertAtEndOfSearchCurrentLine](#insertatendofsearchcurrentline--insertatstartofsearchcurrentline)
         - [InsertAtHeadOfTarget](#insertatheadoftarget--insertbytarget)
           - [InsertAtNextFoldStart](#insertatnextfoldstart--insertatheadoftarget)
           - [InsertAtPreviousFoldStart](#insertatpreviousfoldstart--insertatheadoftarget)
         - [InsertAtStartOfTarget](#insertatstartoftarget--insertbytarget)
-          - [InsertAtStartOfSelection](#insertatstartofselection--insertatstartoftarget)
         - [InsertAtTailOfTarget](#insertattailoftarget--insertbytarget)
-    - [AddSelection](#addselection--operator)
-      - [SelectAllInRangeMarker](#selectallinrangemarker--addselection)
-    - [CreateRangeMarker](#createrangemarker--operator)
+    - [CreatePersistentSelection](#createpersistentselection--operator)
+      - [TogglePersistentSelection](#togglepersistentselection--createpersistentselection)
     - [Delete](#delete--operator)
       - [DeleteLeft](#deleteleft--delete)
       - [DeleteLine](#deleteline--delete)
+      - [DeleteOccurrenceInAFunctionOrInnerParagraph](#deleteoccurrenceinafunctionorinnerparagraph--delete)
       - [DeleteRight](#deleteright--delete)
       - [DeleteToLastCharacterOfLine](#deletetolastcharacterofline--delete)
     - [Increase](#increase--operator)
@@ -136,15 +141,18 @@ vim-mode-plus version: 0.54.0
       - [PutAfter](#putafter--putbefore)
         - [PutAfterAndSelect](#putafterandselect--putafter)
       - [PutBeforeAndSelect](#putbeforeandselect--putbefore)
-    - [Repeat](#repeat--operator)
-    - [Replace](#replace--operator)
     - [Select](#select--operator)
       - [SelectLatestChange](#selectlatestchange--select)
-    - [SelectPreviousSelection](#selectpreviousselection--operator)
-    - [SetCursorsToStartOfTarget](#setcursorstostartoftarget--operator)
-      - [SetCursorsToStartOfRangeMarker](#setcursorstostartofrangemarker--setcursorstostartoftarget)
+      - [SelectPersistentSelection](#selectpersistentselection--select)
+      - [SelectPreviousSelection](#selectpreviousselection--select)
+    - [SelectOccurrence](#selectoccurrence--operator)
+      - [SelectOccurrenceInAFunctionOrInnerParagraph](#selectoccurrenceinafunctionorinnerparagraph--selectoccurrence)
+    - [TogglePresetOccurrence](#togglepresetoccurrence--operator)
     - [TransformString](#transformstring--operator)
       - [CamelCase](#camelcase--transformstring)
+      - [ChangeOrder](#changeorder--transformstring)
+        - [Reverse](#reverse--changeorder)
+        - [Sort](#sort--changeorder)
       - [CompactSpaces](#compactspaces--transformstring)
       - [DashCase](#dashcase--transformstring)
       - [DecodeUriComponent](#decodeuricomponent--transformstring)
@@ -158,8 +166,9 @@ vim-mode-plus version: 0.54.0
           - [JoinByInputWithKeepingSpace](#joinbyinputwithkeepingspace--joinbyinput)
       - [LowerCase](#lowercase--transformstring)
       - [PascalCase](#pascalcase--transformstring)
+      - [Replace](#replace--transformstring)
+        - [ReplaceAndMoveRight](#replaceandmoveright--replace)
       - [ReplaceWithRegister](#replacewithregister--transformstring)
-      - [Reverse](#reverse--transformstring)
       - [SnakeCase](#snakecase--transformstring)
       - [SplitByCharacter](#splitbycharacter--transformstring)
       - [SplitString](#splitstring--transformstring)
@@ -188,6 +197,7 @@ vim-mode-plus version: 0.54.0
       - [YankLine](#yankline--yank)
       - [YankToLastCharacterOfLine](#yanktolastcharacterofline--yank)
   - [TextObject](#textobject--base)
+    - [ACurrentSelectionAndAPersistentSelection](#acurrentselectionandapersistentselection--textobject)
     - [Comment](#comment--textobject)
       - [AComment](#acomment--comment)
       - [InnerComment](#innercomment--comment)
@@ -196,6 +206,7 @@ vim-mode-plus version: 0.54.0
       - [InnerCurrentLine](#innercurrentline--currentline)
     - [Entire](#entire--textobject)
       - [AEntire](#aentire--entire)
+      - [All](#all--entire)
       - [InnerEntire](#innerentire--entire)
     - [Fold](#fold--textobject)
       - [AFold](#afold--fold)
@@ -255,10 +266,18 @@ vim-mode-plus version: 0.54.0
         - [AIndentation](#aindentation--indentation)
         - [InnerIndentation](#innerindentation--indentation)
       - [InnerParagraph](#innerparagraph--paragraph)
+    - [PersistentSelection](#persistentselection--textobject)
+      - [APersistentSelection](#apersistentselection--persistentselection)
+      - [InnerPersistentSelection](#innerpersistentselection--persistentselection)
     - [PreviousSelection](#previousselection--textobject)
-    - [RangeMarker](#rangemarker--textobject)
     - [SearchMatchForward](#searchmatchforward--textobject)
       - [SearchMatchBackward](#searchmatchbackward--searchmatchforward)
+    - [TextObjectFirstFound](#textobjectfirstfound--textobject)
+    - [UnionTextObject](#uniontextobject--textobject)
+      - [AFunctionOrInnerParagraph](#afunctionorinnerparagraph--uniontextobject)
+    - [VisibleArea](#visiblearea--textobject)
+      - [AVisibleArea](#avisiblearea--visiblearea)
+      - [InnerVisibleArea](#innervisiblearea--visiblearea)
     - [Word](#word--textobject)
       - [AWord](#aword--word)
       - [InnerWord](#innerword--word)
@@ -280,17 +299,26 @@ vim-mode-plus version: 0.54.0
 - ::onDidCancelSearch`()`
 - ::onDidUnfocusSearch`()`
 - ::onDidCommandSearch`()`
+- ::onDidSetTarget`()`
 - ::onWillSelectTarget`()`
 - ::onDidSelectTarget`()`
-- ::onDidSetTarget`()`
+- ::preemptWillSelectTarget`()`
+- ::preemptDidSelectTarget`()`
+- ::onDidRestoreCursorPositions`()`
+- ::onDidSetOperatorModifier`()`
+- ::onWillActivateMode`()`
+- ::onDidActivateMode`()`
+- ::onWillDeactivateMode`()`
+- ::preemptWillDeactivateMode`()`
+- ::onDidDeactivateMode`()`
 - ::onDidFinishOperation`()`
 - ::onDidCancelSelectList`()`
 - ::subscribe`()`
 - ::isMode`()`
-- ::hasCount`()`
 - ::getBlockwiseSelections`()`
 - ::updateSelectionProperties`()`
-- ::preserveCount`()`
+- ::addToClassList`()`
+- ::initialize`()`
 - ::isComplete`()`
 - ::target: ```null```
 - ::hasTarget`()`
@@ -310,13 +338,19 @@ vim-mode-plus version: 0.54.0
 - ::setOperator`(@operator)`
 - ::isAsOperatorTarget`()`
 - ::abort`()`
+- ::count: ```null```
 - ::defaultCount: ```1```
 - ::getDefaultCount`()`
 - ::getCount`()`
 - ::isDefaultCount`()`
+- ::register: ```null```
+- ::getRegisterName`()`
+- ::getRegisterValueAsText`(name, selection)`
+- ::isDefaultRegisterName`()`
 - ::countTimes`(fn)`
 - ::activateMode`(mode, submode)`
-- ::addHover`(text, _arg)`
+- ::activateModeIfNecessary`(mode, submode)`
+- ::addHover`(text, _arg, point)`
 - ::new`(name, properties)`
 - ::cancelOperation`()`
 - ::processOperation`()`
@@ -328,15 +362,21 @@ vim-mode-plus version: 0.54.0
 - ::getVimEofBufferPosition`()`
 - ::getVimLastBufferRow`()`
 - ::getVimLastScreenRow`()`
+- ::getWordBufferRangeAndKindAtBufferPosition`(point, options)`
 - ::instanceof`(klassName)`
 - ::isOperator`()`
 - ::isMotion`()`
 - ::isTextObject`()`
+- ::isTarget`()`
 - ::getName`()`
+- ::getCursorBufferPosition`()`
+- ::getCursorBufferPositions`()`
+- ::getCursorPositionForSelection`(selection)`
 - ::toString`()`
 - ::emitWillSelectTarget`()`
 - ::emitDidSelectTarget`()`
 - ::emitDidSetTarget`(operator)`
+- ::emitDidRestoreCursorPositions`()`
 
 ### InsertMode < Base
 - ::constructor`()`: `super`: **Overridden**
@@ -362,7 +402,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus.insert-mode`: <kbd>ctrl-r</kbd>
 - ::hover: ```{ icon: '"', emoji: '"' }```
 - ::requireInput: ```true```: **Overridden**
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::execute`()`
 
 ### MiscCommand < Base
@@ -411,52 +451,52 @@ vim-mode-plus version: 0.54.0
 ### ScrollCursorToBottom < ScrollCursor
 - command: `vim-mode-plus:scroll-cursor-to-bottom`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z -</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z -</kbd>
 - ::isScrollable`()`
 - ::getScrollTop`()`
 
 ### ScrollCursorToBottomLeave < ScrollCursorToBottom
 - command: `vim-mode-plus:scroll-cursor-to-bottom-leave`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z b</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z b</kbd>
 - ::moveToFirstCharacterOfLine: ```null```: **Overridden**
 
 ### ScrollCursorToMiddle < ScrollCursor
 - command: `vim-mode-plus:scroll-cursor-to-middle`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z .</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z .</kbd>
 - ::isScrollable`()`
 - ::getScrollTop`()`
 
 ### ScrollCursorToMiddleLeave < ScrollCursorToMiddle
 - command: `vim-mode-plus:scroll-cursor-to-middle-leave`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z z</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z z</kbd>
 - ::moveToFirstCharacterOfLine: ```null```: **Overridden**
 
 ### ScrollCursorToTop < ScrollCursor
 - command: `vim-mode-plus:scroll-cursor-to-top`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z enter</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z enter</kbd>
 - ::isScrollable`()`
 - ::getScrollTop`()`
 
 ### ScrollCursorToTopLeave < ScrollCursorToTop
 - command: `vim-mode-plus:scroll-cursor-to-top-leave`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z t</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z t</kbd>
 - ::moveToFirstCharacterOfLine: ```null```: **Overridden**
 
 ### ScrollCursorToLeft < Scroll
 - command: `vim-mode-plus:scroll-cursor-to-left`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z s</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z s</kbd>
 - ::execute`()`
 
 ### ScrollCursorToRight < ScrollCursorToLeft
 - command: `vim-mode-plus:scroll-cursor-to-right`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z e</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z e</kbd>
 - ::execute`()`: **Overridden**
 
 ### ScrollDown < Scroll
@@ -474,7 +514,7 @@ vim-mode-plus version: 0.54.0
 ### ToggleFold < MiscCommand
 - command: `vim-mode-plus:toggle-fold`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>z a</kbd>
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode):not(.operator-pending-mode)`: <kbd>z a</kbd>
 - ::execute`()`
 
 ### Undo < MiscCommand
@@ -509,9 +549,8 @@ vim-mode-plus version: 0.54.0
 
 ### CurrentSelection < Motion
 - ::selectionExtent: ```null```
-- ::pointBySelection: ```null```
 - ::inclusive: ```true```: **Overridden**
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::execute`()`: **Overridden**
 - ::moveCursor`(cursor)`
 - ::select`()`: `super`: **Overridden**
@@ -525,7 +564,7 @@ vim-mode-plus version: 0.54.0
 - ::hover: ```{ icon: ':find:', emoji: ':mag_right:' }```
 - ::offset: ```0```
 - ::requireInput: ```true```: **Overridden**
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::isBackwards`()`
 - ::getPoint`(fromPoint)`
 - ::getCount`()`: **Overridden**
@@ -544,7 +583,7 @@ vim-mode-plus version: 0.54.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>;</kbd>
 - ::repeated: ```true```: **Overridden**
-- ::initialize`()`: **Overridden**
+- ::initialize`()`: `super`: **Overridden**
 
 ### RepeatFindReverse < RepeatFind
 - command: `vim-mode-plus:repeat-find-reverse`
@@ -696,8 +735,8 @@ vim-mode-plus version: 0.54.0
 - command: `vim-mode-plus:move-to-mark`
 - ::requireInput: ```true```: **Overridden**
 - ::hover: ```{ icon: ':move-to-mark:`', emoji: ':round_pushpin:`' }```
-- ::initialize`()`
 - ::input: ```null```: **Overridden**
+- ::initialize`()`: `super`: **Overridden**
 - ::getPoint`(fromPoint)`
 - ::moveCursor`(cursor)`
 
@@ -780,7 +819,7 @@ vim-mode-plus version: 0.54.0
 - ::linewise: ```false```: **Overridden**
 - ::which: ```'start'```
 - ::direction: ```'prev'```
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::getFoldRows`(which)`
 - ::getScanRows`(cursor)`
 - ::detectRow`(cursor)`
@@ -856,6 +895,7 @@ vim-mode-plus version: 0.54.0
 - ::getCount`()`: **Overridden**
 - ::moveCursor`(cursor)`
 - ::getPoint`()`
+- ::getScrolloff`()`
 - ::getRow`()`
 
 ### MoveToBottomOfScreen < MoveToTopOfScreen
@@ -891,6 +931,8 @@ vim-mode-plus version: 0.54.0
 
 ### MoveUpToEdge < Motion
 - command: `vim-mode-plus:move-up-to-edge`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>[</kbd>
 - ::linewise: ```true```: **Overridden**
 - ::direction: ```'up'```
 - ::moveCursor`(cursor)`
@@ -903,6 +945,8 @@ vim-mode-plus version: 0.54.0
 
 ### MoveDownToEdge < MoveUpToEdge
 - command: `vim-mode-plus:move-down-to-edge`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>]</kbd>
 - ::direction: ```'down'```: **Overridden**
 
 ### ScrollFullScreenDown < Motion
@@ -910,8 +954,7 @@ vim-mode-plus version: 0.54.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>ctrl-f</kbd>
 - ::amountOfPage: ```1```
-- ::initialize`()`
-- ::scroll`()`
+- ::calculateScrollRow`()`
 - ::select`()`: `super`: **Overridden**
 - ::execute`()`: `super`: **Overridden**
 - ::moveCursor`(cursor)`
@@ -938,15 +981,26 @@ vim-mode-plus version: 0.54.0
 - ::backwards: ```false```
 - ::useRegexp: ```true```
 - ::configScope: ```null```
+- ::updateSearchHistory: ```true```
+- ::scanRanges: ```null```
+- ::landingPoint: ```null```
+- ::defaultLandingPoint: ```'start'```
+- ::caseSensitivity: ```null```
+- ::quiet: ```false```
+- ::isQuiet`()`
 - ::getCount`()`: **Overridden**
 - ::isBackwards`()`
+- ::getVisualEffectFor`(key)`
+- ::needToUpdateSearchHistory`()`
 - ::isCaseSensitive`(term)`
 - ::getCaseSensitivity`()`
 - ::finish`()`
 - ::flashScreen`()`
+- ::getLandingPoint`()`
 - ::getPoint`(cursor)`
 - ::moveCursor`(cursor)`
 - ::getFromPoint`(cursor)`
+- ::getScanRanges`()`
 - ::getMatchList`(cursor, input)`
 - ::visitMatch`(direction, options)`
 
@@ -954,7 +1008,7 @@ vim-mode-plus version: 0.54.0
 - command: `vim-mode-plus:repeat-search`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>n</kbd>
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 
 ### RepeatSearchReverse < RepeatSearch
 - command: `vim-mode-plus:repeat-search-reverse`
@@ -969,8 +1023,8 @@ vim-mode-plus version: 0.54.0
 - ::configScope: ```'Search'```: **Overridden**
 - ::requireInput: ```true```: **Overridden**
 - ::isIncrementalSearch`()`
-- ::initialize`()`
-- ::setIncrementalSearch`()`
+- ::initialize`()`: `super`: **Overridden**
+- ::activateIncrementalSearch`()`
 - ::visitCursors`()`
 - ::getPattern`(term)`
 
@@ -978,6 +1032,15 @@ vim-mode-plus version: 0.54.0
 - command: `vim-mode-plus:search-backwards`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>?</kbd>
+- ::backwards: ```true```: **Overridden**
+
+### SearchCurrentLine < Search
+- command: `vim-mode-plus:search-current-line`
+- ::quiet: ```true```: **Overridden**
+- ::getScanRanges`()`: **Overridden**
+
+### SearchCurrentLineBackwards < SearchCurrentLine
+- command: `vim-mode-plus:search-current-line-backwards`
 - ::backwards: ```true```: **Overridden**
 
 ### SearchCurrentWord < SearchBase
@@ -998,26 +1061,41 @@ vim-mode-plus version: 0.54.0
 
 ### Operator < Base
 - ::constructor`()`: `super`: **Overridden**
+- ::requireTarget: ```true```: **Overridden**
 - ::recordable: ```true```: **Overridden**
+- ::wise: ```null```
+- ::occurrence: ```false```
+- ::patternForOccurrence: ```null```
+- ::stayOnLinewise: ```false```
+- ::stayAtSamePosition: ```null```
+- ::clipToMutationEndOnStay: ```true```
+- ::useMarkerForStay: ```false```
+- ::restorePositions: ```true```
+- ::restorePositionsToMutationEnd: ```false```
 - ::flashTarget: ```true```
 - ::trackChange: ```false```
-- ::requireTarget: ```true```: **Overridden**
-- ::finalMode: ```'normal'```
-- ::finalSubmode: ```null```
+- ::acceptPresetOccurrence: ```true```
+- ::acceptPersistentSelection: ```true```
+- ::needStay`()`
+- ::getStayParam`()`
+- ::isOccurrence`()`
 - ::setMarkForChange`(range)`
 - ::needFlash`()`
-- ::needTrackChange`()`
-- ::needStay`()`
-- ::restorePoint`(selection)`
-- ::observeSelectAction`()`
+- ::flashIfNecessary`(ranges)`
+- ::flashChangeIfNecessary`()`
+- ::trackChangeIfNecessary`()`
+- ::getImplicitTarget`()`
+- ::canSelectPersistentSelection`()`
+- ::setOccurrence`(type)`
+- ::addOccurrencePattern`(pattern)`
 - ::setTarget`(@target)`
-- ::forceWise`(wise)`
-- ::selectTarget`()`
+- ::forceTargetWise`()`
 - ::setTextToRegisterForSelection`(selection)`
 - ::setTextToRegister`(text, selection)`
-- ::flash`(ranges)`
-- ::mutateSelections`(fn)`
 - ::execute`()`
+- ::reselectOccurrence`(fn)`
+- ::selectTarget`()`
+- ::restoreCursorPositionsIfNecessary`()`
 
 ### ActivateInsertMode < Operator
 - command: `vim-mode-plus:activate-insert-mode`
@@ -1026,10 +1104,10 @@ vim-mode-plus version: 0.54.0
 - ::requireTarget: ```false```: **Overridden**
 - ::flashTarget: ```false```: **Overridden**
 - ::checkpoint: ```null```
-- ::finalSubmode: ```null```: **Overridden**
+- ::finalSubmode: ```null```
 - ::supportInsertionCount: ```true```
 - ::observeWillDeactivateMode`()`
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::setCheckpoint`(purpose)`
 - ::getCheckpoint`(purpose)`
 - ::saveInsertedText`(@insertedText)`
@@ -1055,12 +1133,25 @@ vim-mode-plus version: 0.54.0
 - ::supportInsertionCount: ```false```: **Overridden**
 - ::execute`()`: `super`: **Overridden**
 
+### ChangeOccurrence < Change
+- command: `vim-mode-plus:change-occurrence`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.visual-mode.is-narrowed`: <kbd>ctrl-cmd-c</kbd>
+- ::occurrence: ```true```: **Overridden**
+
+### ChangeOccurrenceInAFunctionOrInnerParagraph < ChangeOccurrence
+- command: `vim-mode-plus:change-occurrence-in-a-function-or-inner-paragraph`
+- ::target: ```'AFunctionOrInnerParagraph'```: **Overridden**
+
+### ChangeOccurrenceInAPersistentSelection < ChangeOccurrence
+- command: `vim-mode-plus:change-occurrence-in-a-persistent-selection`
+- ::target: ```'APersistentSelection'```: **Overridden**
+
 ### ChangeToLastCharacterOfLine < Change
 - command: `vim-mode-plus:change-to-last-character-of-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>C</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
-- ::initialize`()`: `super`: **Overridden**
 - ::execute`()`: `super`: **Overridden**
 
 ### Substitute < Change
@@ -1120,12 +1211,19 @@ vim-mode-plus version: 0.54.0
 
 ### InsertAtEndOfTarget < InsertByTarget
 - command: `vim-mode-plus:insert-at-end-of-target`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.normal-mode.has-occurrence`: <kbd>A</kbd>
+    - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>A</kbd>
 - ::which: ```'end'```: **Overridden**
 
-### InsertAtEndOfSelection < InsertAtEndOfTarget
-- command: `vim-mode-plus:insert-at-end-of-selection`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>A</kbd>
+### InsertAtStartOfSearchCurrentLine < InsertAtEndOfTarget
+- command: `vim-mode-plus:insert-at-start-of-search-current-line`
+- ::defaultLandingPoint: ```'start'```
+- ::initialize`()`: `super`: **Overridden**
+
+### InsertAtEndOfSearchCurrentLine < InsertAtStartOfSearchCurrentLine
+- command: `vim-mode-plus:insert-at-end-of-search-current-line`
+- ::defaultLandingPoint: ```'end'```: **Overridden**
 
 ### InsertAtHeadOfTarget < InsertByTarget
 - command: `vim-mode-plus:insert-at-head-of-target`
@@ -1141,38 +1239,30 @@ vim-mode-plus version: 0.54.0
 
 ### InsertAtStartOfTarget < InsertByTarget
 - command: `vim-mode-plus:insert-at-start-of-target`
-- ::which: ```'start'```: **Overridden**
-
-### InsertAtStartOfSelection < InsertAtStartOfTarget
-- command: `vim-mode-plus:insert-at-start-of-selection`
   - keymaps
+    - `atom-text-editor.vim-mode-plus.normal-mode.has-occurrence`: <kbd>I</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>I</kbd>
+- ::which: ```'start'```: **Overridden**
 
 ### InsertAtTailOfTarget < InsertByTarget
 - command: `vim-mode-plus:insert-at-tail-of-target`
 - ::which: ```'tail'```: **Overridden**
 
-### AddSelection < Operator
-- command: `vim-mode-plus:add-selection`
+### CreatePersistentSelection < Operator
+- command: `vim-mode-plus:create-persistent-selection`
   - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g cmd-d</kbd>
-- ::selectedText: ```null```
-- ::initialize`()`
-- ::isNonWordCharacters`(char, scope)`
-- ::execute`()`: **Overridden**
-
-### SelectAllInRangeMarker < AddSelection
-- command: `vim-mode-plus:select-all-in-range-marker`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.with-range-marker:not(.insert-mode)`: <kbd>cmd-d</kbd>
-- ::requireTarget: ```false```: **Overridden**
-- ::target: ```'RangeMarker'```: **Overridden**
+    - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>enter</kbd>
 - ::flashTarget: ```false```: **Overridden**
-
-### CreateRangeMarker < Operator
-- command: `vim-mode-plus:create-range-marker`
-- ::keepCursorPosition: ```true```
+- ::stayAtSamePosition: ```true```: **Overridden**
+- ::acceptPresetOccurrence: ```false```: **Overridden**
+- ::acceptPersistentSelection: ```false```: **Overridden**
 - ::mutateSelection`(selection)`
+- ::execute`()`: `super`: **Overridden**
+
+### TogglePersistentSelection < CreatePersistentSelection
+- command: `vim-mode-plus:toggle-persistent-selection`
+- ::isComplete`()`: `super`: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 
 ### Delete < Operator
 - command: `vim-mode-plus:delete`
@@ -1182,7 +1272,10 @@ vim-mode-plus version: 0.54.0
 - ::hover: ```{ icon: ':delete:', emoji: ':scissors:' }```
 - ::trackChange: ```true```: **Overridden**
 - ::flashTarget: ```false```: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 - ::mutateSelection`(selection)`
+- ::requestAdjustCursorPositions`()`
+- ::adjustCursor`(cursor)`
 
 ### DeleteLeft < Delete
 - command: `vim-mode-plus:delete-left`
@@ -1194,7 +1287,12 @@ vim-mode-plus version: 0.54.0
 - command: `vim-mode-plus:delete-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.visual-mode`: <kbd>D</kbd>
-- ::mutateSelection`(selection)`: `super`: **Overridden**
+- ::execute`()`: `super`: **Overridden**
+
+### DeleteOccurrenceInAFunctionOrInnerParagraph < Delete
+- command: `vim-mode-plus:delete-occurrence-in-a-function-or-inner-paragraph`
+- ::occurrence: ```true```: **Overridden**
+- ::target: ```'AFunctionOrInnerParagraph'```: **Overridden**
 
 ### DeleteRight < Delete
 - command: `vim-mode-plus:delete-right`
@@ -1209,7 +1307,6 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>D</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>D</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
-- ::initialize`()`
 - ::execute`()`: `super`: **Overridden**
 
 ### Increase < Operator
@@ -1270,62 +1367,60 @@ vim-mode-plus version: 0.54.0
 - command: `vim-mode-plus:put-before-and-select`
 - ::selectPastedText: ```true```
 
-### Repeat < Operator
-- command: `vim-mode-plus:repeat`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>.</kbd>
-- ::requireTarget: ```false```: **Overridden**
-- ::recordable: ```false```: **Overridden**
-- ::execute`()`: **Overridden**
-
-### Replace < Operator
-- command: `vim-mode-plus:replace`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>r</kbd>
-- ::input: ```null```: **Overridden**
-- ::hover: ```{ icon: ':replace:', emoji: ':tractor:' }```
-- ::flashTarget: ```false```: **Overridden**
-- ::trackChange: ```true```: **Overridden**
-- ::requireInput: ```true```: **Overridden**
-- ::initialize`()`
-- ::getInput`()`: `super`: **Overridden**
-- ::execute`()`: **Overridden**
-
 ### Select < Operator
 - ::flashTarget: ```false```: **Overridden**
 - ::recordable: ```false```: **Overridden**
+- ::acceptPresetOccurrence: ```false```: **Overridden**
+- ::acceptPersistentSelection: ```false```: **Overridden**
+- ::canChangeMode`()`
 - ::execute`()`: **Overridden**
 
 ### SelectLatestChange < Select
 - command: `vim-mode-plus:select-latest-change`
 - ::target: ```'ALatestChange'```: **Overridden**
 
-### SelectPreviousSelection < Operator
+### SelectPersistentSelection < Select
+- command: `vim-mode-plus:select-persistent-selection`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.has-persistent-selection:not(.insert-mode)`: <kbd>ctrl-cmd-g</kbd>
+- ::target: ```'APersistentSelection'```: **Overridden**
+
+### SelectPreviousSelection < Select
 - command: `vim-mode-plus:select-previous-selection`
   - keymaps
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>g v</kbd>
-- ::requireTarget: ```false```: **Overridden**
-- ::recordable: ```false```: **Overridden**
+- ::target: ```'PreviousSelection'```: **Overridden**
 - ::execute`()`: **Overridden**
 
-### SetCursorsToStartOfTarget < Operator
-- command: `vim-mode-plus:set-cursors-to-start-of-target`
-- ::flashTarget: ```false```: **Overridden**
-- ::mutateSelection`(selection)`
+### SelectOccurrence < Operator
+- command: `vim-mode-plus:select-occurrence`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g cmd-d</kbd>
+    - `atom-text-editor.vim-mode-plus.visual-mode.is-narrowed`: <kbd>cmd-d</kbd>
+- ::occurrence: ```true```: **Overridden**
+- ::initialize`()`: `super`: **Overridden**
+- ::execute`()`: **Overridden**
 
-### SetCursorsToStartOfRangeMarker < SetCursorsToStartOfTarget
-- command: `vim-mode-plus:set-cursors-to-start-of-range-marker`
+### SelectOccurrenceInAFunctionOrInnerParagraph < SelectOccurrence
+- command: `vim-mode-plus:select-occurrence-in-a-function-or-inner-paragraph`
+- ::target: ```'AFunctionOrInnerParagraph'```: **Overridden**
+
+### TogglePresetOccurrence < Operator
+- command: `vim-mode-plus:toggle-preset-occurrence`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g o</kbd>
 - ::flashTarget: ```false```: **Overridden**
-- ::target: ```'RangeMarker'```: **Overridden**
+- ::requireTarget: ```false```: **Overridden**
+- ::stayAtSamePosition: ```true```: **Overridden**
+- ::acceptPresetOccurrence: ```false```: **Overridden**
+- ::execute`()`: **Overridden**
 
 ### TransformString < Operator
 - @registerToSelectList`()`
 - ::trackChange: ```true```: **Overridden**
-- ::stayOnLinewise: ```true```
-- ::setPoint: ```true```
+- ::stayOnLinewise: ```true```: **Overridden**
 - ::autoIndent: ```false```
-- ::getTransformers`()`
-- ::mutateSelection`(selection)`
+- ::mutateSelection`(selection, stopMutation)`
 
 ### CamelCase < TransformString
 - command: `vim-mode-plus:camel-case`
@@ -1336,13 +1431,26 @@ vim-mode-plus version: 0.54.0
 - ::hover: ```{ icon: ':camel-case:', emoji: ':camel:' }```
 - ::getNewText`(text)`
 
+### ChangeOrder < TransformString
+- @registerToSelectList`()`
+- ::mutateSelection`(selection)`: **Overridden**
+
+### Reverse < ChangeOrder
+- command: `vim-mode-plus:reverse`
+- @registerToSelectList`()`
+- ::getNewRows`(rows)`
+
+### Sort < ChangeOrder
+- command: `vim-mode-plus:sort`
+- @registerToSelectList`()`
+- ::getNewRows`(rows)`
+
 ### CompactSpaces < TransformString
 - command: `vim-mode-plus:compact-spaces`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g space</kbd>
 - @registerToSelectList`()`
 - ::displayName: ```'Compact space'```
-- ::mutateSelection`(selection)`: **Overridden**
 - ::getNewText`(text)`
 
 ### DashCase < TransformString
@@ -1375,7 +1483,9 @@ vim-mode-plus version: 0.54.0
 - @registerToSelectList`()`
 - ::hover: ```{ icon: ':indent:', emoji: ':point_right:' }```
 - ::stayOnLinewise: ```false```: **Overridden**
-- ::indentFunction: ```'indentSelectedRows'```
+- ::useMarkerForStay: ```true```: **Overridden**
+- ::clipToMutationEndOnStay: ```false```: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 - ::mutateSelection`(selection)`: **Overridden**
 
 ### AutoIndent < Indent
@@ -1384,7 +1494,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>=</kbd>
 - @registerToSelectList`()`
 - ::hover: ```{ icon: ':auto-indent:', emoji: ':open_hands:' }```: **Overridden**
-- ::indentFunction: ```'autoIndentSelectedRows'```: **Overridden**
+- ::mutateSelection`(selection)`: **Overridden**
 
 ### Outdent < Indent
 - command: `vim-mode-plus:outdent`
@@ -1392,7 +1502,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd><</kbd>
 - @registerToSelectList`()`
 - ::hover: ```{ icon: ':outdent:', emoji: ':point_left:' }```: **Overridden**
-- ::indentFunction: ```'outdentSelectedRows'```: **Overridden**
+- ::mutateSelection`(selection)`: **Overridden**
 
 ### Join < TransformString
 - command: `vim-mode-plus:join`
@@ -1401,7 +1511,7 @@ vim-mode-plus version: 0.54.0
 - @registerToSelectList`()`
 - ::target: ```'MoveToRelativeLine'```: **Overridden**
 - ::flashTarget: ```false```: **Overridden**
-- ::needStay`()`: **Overridden**
+- ::restorePositions: ```false```: **Overridden**
 - ::mutateSelection`(selection)`: **Overridden**
 
 ### JoinWithKeepingSpace < TransformString
@@ -1412,7 +1522,7 @@ vim-mode-plus version: 0.54.0
 - ::input: ```''```: **Overridden**
 - ::requireTarget: ```false```: **Overridden**
 - ::trim: ```false```
-- ::initialize`()`
+- ::initialize`()`: **Overridden**
 - ::mutateSelection`(selection)`: **Overridden**
 - ::join`(rows)`
 
@@ -1438,8 +1548,8 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g u</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>u</kbd>
 - @registerToSelectList`()`
-- ::displayName: ```'Lower'```
 - ::hover: ```{ icon: ':lower-case:', emoji: ':point_down:' }```
+- ::displayName: ```'Lower'```
 - ::getNewText`(text)`
 
 ### PascalCase < TransformString
@@ -1451,16 +1561,31 @@ vim-mode-plus version: 0.54.0
 - ::hover: ```{ icon: ':pascal-case:', emoji: ':triangular_ruler:' }```
 - ::getNewText`(text)`
 
+### Replace < TransformString
+- command: `vim-mode-plus:replace`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>r</kbd>
+- @registerToSelectList`()`
+- ::input: ```null```: **Overridden**
+- ::hover: ```{ icon: ':replace:', emoji: ':tractor:' }```
+- ::requireInput: ```true```: **Overridden**
+- ::initialize`()`: `super`: **Overridden**
+- ::getInput`()`: **Overridden**
+- ::mutateSelection`(selection)`: **Overridden**
+
+### ReplaceAndMoveRight < Replace
+- command: `vim-mode-plus:replace-and-move-right`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>r</kbd>
+- @registerToSelectList`()`
+- ::target: ```'MoveRight'```: **Overridden**
+- ::mutateSelection`(selection)`: `super`: **Overridden**
+
 ### ReplaceWithRegister < TransformString
 - command: `vim-mode-plus:replace-with-register`
 - @registerToSelectList`()`
 - ::hover: ```{ icon: ':replace-with-register:', emoji: ':pencil:' }```
 - ::getNewText`(text)`
-
-### Reverse < TransformString
-- command: `vim-mode-plus:reverse`
-- @registerToSelectList`()`
-- ::mutateSelection`(selection)`: **Overridden**
 
 ### SnakeCase < TransformString
 - command: `vim-mode-plus:snake-case`
@@ -1480,21 +1605,20 @@ vim-mode-plus version: 0.54.0
 - ::hover: ```{ icon: ':split-string:', emoji: ':hocho:' }```
 - ::requireInput: ```true```: **Overridden**
 - ::input: ```null```: **Overridden**
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::getNewText`(text)`
 
 ### Surround < TransformString
 - command: `vim-mode-plus:surround`
 - @registerToSelectList`()`
 - ::displayName: ```'Surround ()'```
+- ::hover: ```{ icon: ':surround:', emoji: ':two_women_holding_hands:' }```
 - ::pairs: ```[ [ '[', ']' ], [ '(', ')' ], [ '{', '}' ], [ '<', '>' ] ]```
-- ::spaceSurroundedRegExp: ```/^\s([\s|\S]+)\s$/```
 - ::input: ```null```: **Overridden**
 - ::charsMax: ```1```
-- ::hover: ```{ icon: ':surround:', emoji: ':two_women_holding_hands:' }```
 - ::requireInput: ```true```: **Overridden**
 - ::autoIndent: ```false```: **Overridden**
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::onConfirm`(@input)`
 - ::getPair`(char)`
 - ::surround`(text, char, options)`
@@ -1543,8 +1667,8 @@ vim-mode-plus version: 0.54.0
 ### MapSurround < Surround
 - command: `vim-mode-plus:map-surround`
 - @registerToSelectList`()`
-- ::mapRegExp: ```/\w+/g```
-- ::mutateSelection`(selection)`: **Overridden**
+- ::occurrence: ```true```: **Overridden**
+- ::patternForOccurrence: ```/\w+/g```: **Overridden**
 
 ### SurroundSmartWord < Surround
 - command: `vim-mode-plus:surround-smart-word`
@@ -1584,7 +1708,8 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>~</kbd>
 - @registerToSelectList`()`
 - ::hover: ```null```: **Overridden**
-- ::setPoint: ```false```: **Overridden**
+- ::flashTarget: ```false```: **Overridden**
+- ::restorePositions: ```false```: **Overridden**
 - ::target: ```'MoveRight'```: **Overridden**
 
 ### ToggleLineComments < TransformString
@@ -1593,6 +1718,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g /</kbd>
 - @registerToSelectList`()`
 - ::hover: ```{ icon: ':toggle-line-comments:', emoji: ':mute:' }```
+- ::useMarkerForStay: ```true```: **Overridden**
 - ::mutateSelection`(selection)`: **Overridden**
 
 ### TransformStringByExternalCommand < TransformString
@@ -1613,7 +1739,7 @@ vim-mode-plus version: 0.54.0
 - @registerToSelectList`()`
 - ::requireInput: ```true```: **Overridden**
 - ::getItems`()`
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::execute`()`: **Overridden**
 
 ### TransformSmartWordBySelectList < TransformStringBySelectList
@@ -1640,8 +1766,8 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g U</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>U</kbd>
 - @registerToSelectList`()`
-- ::displayName: ```'Upper'```
 - ::hover: ```{ icon: ':upper-case:', emoji: ':point_up:' }```
+- ::displayName: ```'Upper'```
 - ::getNewText`(text)`
 
 ### Yank < Operator
@@ -1650,7 +1776,8 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>y</kbd>
 - ::hover: ```{ icon: ':yank:', emoji: ':clipboard:' }```
 - ::trackChange: ```true```: **Overridden**
-- ::stayOnLinewise: ```true```
+- ::stayOnLinewise: ```true```: **Overridden**
+- ::clipToMutationEndOnStay: ```false```: **Overridden**
 - ::mutateSelection`(selection)`
 
 ### YankLine < Yank
@@ -1658,7 +1785,7 @@ vim-mode-plus version: 0.54.0
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>Y</kbd>
 - ::target: ```'MoveToRelativeLine'```: **Overridden**
-- ::mutateSelection`(selection)`: `super`: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 
 ### YankToLastCharacterOfLine < Yank
 - command: `vim-mode-plus:yank-to-last-character-of-line`
@@ -1672,10 +1799,15 @@ vim-mode-plus version: 0.54.0
 - ::isAllowSubmodeChange`()`
 - ::isLinewise`()`
 - ::select`()`
+- ::selectTextObject`(selection, stopSelection)`
+- ::getRange`()`
+
+### ACurrentSelectionAndAPersistentSelection < TextObject
+- command: `vim-mode-plus:a-current-selection-and-a-persistent-selection`
+- ::select`()`: **Overridden**
 
 ### Comment < TextObject
-- ::selectTextObject`(selection)`
-- ::getRowRangeForCommentAtBufferRow`(row)`
+- ::getRange`(selection)`: **Overridden**
 
 ### AComment < Comment
 - command: `vim-mode-plus:a-comment`
@@ -1688,7 +1820,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i /</kbd>
 
 ### CurrentLine < TextObject
-- ::selectTextObject`(selection)`
+- ::getRange`(selection)`: **Overridden**
 
 ### ACurrentLine < CurrentLine
 - command: `vim-mode-plus:a-current-line`
@@ -1698,15 +1830,18 @@ vim-mode-plus version: 0.54.0
 ### InnerCurrentLine < CurrentLine
 - command: `vim-mode-plus:inner-current-line`
   - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>l</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i l</kbd>
 
 ### Entire < TextObject
-- ::selectTextObject`(selection)`
+- ::getRange`(selection, stopSelection)`: **Overridden**
 
 ### AEntire < Entire
 - command: `vim-mode-plus:a-entire`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a e</kbd>
+
+### All < Entire
 
 ### InnerEntire < Entire
 - command: `vim-mode-plus:inner-entire`
@@ -1716,22 +1851,24 @@ vim-mode-plus version: 0.54.0
 ### Fold < TextObject
 - ::adjustRowRange`(_arg)`
 - ::getFoldRowRangesContainsForRow`(row)`
-- ::selectTextObject`(selection)`
+- ::getRange`(selection)`: **Overridden**
 
 ### AFold < Fold
 - command: `vim-mode-plus:a-fold`
   - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>z</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a z</kbd>
 
 ### Function < Fold
 - ::omittingClosingCharLanguages: ```[ 'go' ]```
-- ::initialize`()`
+- ::initialize`()`: `super`: **Overridden**
 - ::getFoldRowRangesContainsForRow`(row)`: **Overridden**
 - ::adjustRowRange`(rowRange)`: **Overridden**
 
 ### AFunction < Function
 - command: `vim-mode-plus:a-function`
   - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>f</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a f</kbd>
 
 ### InnerFunction < Function
@@ -1745,8 +1882,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i z</kbd>
 
 ### LatestChange < TextObject
-- ::getRange`()`
-- ::selectTextObject`(selection)`
+- ::getRange`()`: **Overridden**
 
 ### ALatestChange < LatestChange
 - command: `vim-mode-plus:a-latest-change`
@@ -1772,8 +1908,7 @@ vim-mode-plus version: 0.54.0
 - ::findClose`(from, pattern)`
 - ::getPairInfo`(from)`
 - ::getPointToSearchFrom`(selection, searchFrom)`
-- ::getRange`(selection, options)`
-- ::selectTextObject`(selection)`
+- ::getRange`(selection, options)`: **Overridden**
 
 ### AngleBracket < Pair
 - ::pair: ```[ '<', '>' ]```: **Overridden**
@@ -1800,6 +1935,7 @@ vim-mode-plus version: 0.54.0
 
 ### AnyPair < Pair
 - ::allowForwarding: ```false```
+- ::allowNextLine: ```null```: **Overridden**
 - ::skipEmptyPair: ```false```
 - ::member: ```[ 'DoubleQuote',
   'SingleQuote',
@@ -1811,8 +1947,7 @@ vim-mode-plus version: 0.54.0
   'Parenthesis' ]```
 - ::getRangeBy`(klass, selection)`
 - ::getRanges`(selection)`
-- ::getNearestRange`(selection)`
-- ::selectTextObject`(selection)`: **Overridden**
+- ::getRange`(selection)`: **Overridden**
 
 ### AAnyPair < AnyPair
 - command: `vim-mode-plus:a-any-pair`
@@ -1821,10 +1956,9 @@ vim-mode-plus version: 0.54.0
 
 ### AnyPairAllowForwarding < AnyPair
 - ::allowForwarding: ```true```: **Overridden**
-- ::allowNextLine: ```false```: **Overridden**
 - ::skipEmptyPair: ```false```: **Overridden**
 - ::searchFrom: ```'start'```
-- ::getNearestRange`(selection)`: **Overridden**
+- ::getRange`(selection)`: **Overridden**
 
 ### AAnyPairAllowForwarding < AnyPairAllowForwarding
 - command: `vim-mode-plus:a-any-pair-allow-forwarding`
@@ -1835,7 +1969,7 @@ vim-mode-plus version: 0.54.0
 ### AnyQuote < AnyPair
 - ::allowForwarding: ```true```: **Overridden**
 - ::member: ```[ 'DoubleQuote', 'SingleQuote', 'BackTick' ]```: **Overridden**
-- ::getNearestRange`(selection)`: **Overridden**
+- ::getRange`(selection)`: **Overridden**
 
 ### AAnyQuote < AnyQuote
 - command: `vim-mode-plus:a-any-quote`
@@ -1995,9 +2129,10 @@ vim-mode-plus version: 0.54.0
 ### Paragraph < TextObject
 - ::getStartRow`(startRow, fn)`
 - ::getEndRow`(startRow, fn)`
-- ::getRange`(startRow)`
+- ::getRange`(selection)`: **Overridden**
+- ::getRangeFromRow`(startRow)`
 - ::selectParagraph`(selection, _arg)`
-- ::selectTextObject`(selection)`
+- ::selectTextObject`(selection)`: **Overridden**
 
 ### AParagraph < Paragraph
 - command: `vim-mode-plus:a-paragraph`
@@ -2005,7 +2140,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a p</kbd>
 
 ### Indentation < Paragraph
-- ::getRange`(startRow)`: **Overridden**
+- ::getRange`(selection)`: **Overridden**
 
 ### AIndentation < Indentation
 - command: `vim-mode-plus:a-indentation`
@@ -2020,29 +2155,35 @@ vim-mode-plus version: 0.54.0
 ### InnerParagraph < Paragraph
 - command: `vim-mode-plus:inner-paragraph`
   - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>p</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i p</kbd>
+
+### PersistentSelection < TextObject
+- ::select`()`: **Overridden**
+
+### APersistentSelection < PersistentSelection
+- command: `vim-mode-plus:a-persistent-selection`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>r</kbd>
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a r</kbd>
+
+### InnerPersistentSelection < PersistentSelection
+- command: `vim-mode-plus:inner-persistent-selection`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i r</kbd>
 
 ### PreviousSelection < TextObject
 - command: `vim-mode-plus:previous-selection`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>g v</kbd>
-- ::backward: ```true```
-- ::select`()`: **Overridden**
-
-### RangeMarker < TextObject
-- command: `vim-mode-plus:range-marker`
-  - keymaps
-    - `atom-text-editor.vim-mode-plus.with-range-marker:not(.insert-mode)`: <kbd>ctrl-cmd-g</kbd>
-    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i r</kbd>
-- ::backward: ```true```
 - ::select`()`: **Overridden**
 
 ### SearchMatchForward < TextObject
 - command: `vim-mode-plus:search-match-forward`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g n</kbd>
-- ::getRange`(selection)`
-- ::selectTextObject`(selection)`
+- ::getRange`(selection)`: **Overridden**
+- ::selectTextObject`(selection)`: **Overridden**
 
 ### SearchMatchBackward < SearchMatchForward
 - command: `vim-mode-plus:search-match-backward`
@@ -2051,10 +2192,39 @@ vim-mode-plus version: 0.54.0
 - ::backward: ```true```
 - ::getRange`(selection)`: **Overridden**
 
+### TextObjectFirstFound < TextObject
+- ::member: ```[]```
+- ::memberOptoins: ```{ allowNextLine: false }```
+- ::getRangeBy`(klass, selection)`
+- ::getRanges`(selection)`
+- ::getRange`(selection)`: **Overridden**
+
+### UnionTextObject < TextObject
+- ::member: ```[]```
+- ::getRange`(selection)`: **Overridden**
+
+### AFunctionOrInnerParagraph < UnionTextObject
+- command: `vim-mode-plus:a-function-or-inner-paragraph`
+- ::member: ```[ 'AFunction', 'InnerParagraph' ]```: **Overridden**
+
+### VisibleArea < TextObject
+- ::getRange`(selection)`: **Overridden**
+
+### AVisibleArea < VisibleArea
+- command: `vim-mode-plus:a-visible-area`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a v</kbd>
+
+### InnerVisibleArea < VisibleArea
+- command: `vim-mode-plus:inner-visible-area`
+  - keymaps
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>v</kbd>
+    - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i v</kbd>
+
 ### Word < TextObject
-- ::getPattern`(selection)`
-- ::selectTextObject`(selection)`
-- ::getRange`(selection)`
+- ::select`()`: `super`: **Overridden**
+- ::getRange`(selection)`: **Overridden**
+- ::expandRangeToWhiteSpaces`(range)`
 
 ### AWord < Word
 - command: `vim-mode-plus:a-word`
@@ -2067,7 +2237,7 @@ vim-mode-plus version: 0.54.0
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i w</kbd>
 
 ### SmartWord < Word
-- ::wordRegExp: ```/[\w-]+/```
+- ::wordRegex: ```/[\w-]+/```
 
 ### ASmartWord < SmartWord
 - command: `vim-mode-plus:a-smart-word`
@@ -2076,7 +2246,7 @@ vim-mode-plus version: 0.54.0
 - command: `vim-mode-plus:inner-smart-word`
 
 ### WholeWord < Word
-- ::wordRegExp: ```/\S+/```
+- ::wordRegex: ```/\S+/```
 
 ### AWholeWord < WholeWord
 - command: `vim-mode-plus:a-whole-word`
