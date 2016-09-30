@@ -142,7 +142,7 @@ And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.`
 
 New requirement.  
 You also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
-Now you have to edito **two** keyword.  
+Now you have to replace **two** keyword.  
 You can do it by using `preset-occurrence`.  
 Instead of typing `o` in the middle of operation, you can **pre-set** occurrence keyword by `g o`.  
 
