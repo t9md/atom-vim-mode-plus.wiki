@@ -12,35 +12,78 @@
 
 In this document, following abbreviations are used for shortness.
 
-| Abbrev | Selector                     | Description                 |
-|:-------|:-----------------------------|:----------------------------|
-| `!i`   | `:not(.insert-mode)`         | except insert-mode          |
-| `i`    | `.insert-mode`               |                             |
-| `o`    | `.operator-pending-mode`     |                             |
-| `n`    | `.normal-mode`               |                             |
-| `v`    | `.visual-mode`               |                             |
-| `vB`   | `.visual-mode.blockwise`     |                             |
-| `vL`   | `.visual-mode.linewise`      |                             |
-| `vC`   | `.visual-mode.characterwise` |                             |
-| `iR`   | `.insert-mode.replace`       |                             |
-| `#`    | `.with-count`                | when count is specified     |
-| `%`    | `.with-range-marker`         | when range-marker is exists |
+| Abbrev | Selector                     | Description                         |
+|:-------|:-----------------------------|:------------------------------------|
+| `!i`   | `:not(.insert-mode)`         | except insert-mode                  |
+| `i`    | `.insert-mode`               |                                     |
+| `o`    | `.operator-pending-mode`     |                                     |
+| `n`    | `.normal-mode`               |                                     |
+| `v`    | `.visual-mode`               |                                     |
+| `vB`   | `.visual-mode.blockwise`     |                                     |
+| `vL`   | `.visual-mode.linewise`      |                                     |
+| `vC`   | `.visual-mode.characterwise` |                                     |
+| `iR`   | `.insert-mode.replace`       |                                     |
+| `#`    | `.with-count`                | when count is specified             |
+| `%`    | `.has-persistent-selection` | when persistent-selection is exists |
 
 ## Operator
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
 |  | `select-latest-change` | Select latest yanked or changed range |
-| `n` <code>gv</code> | `select-previous-selection` | Select last selected visual area in current buffer |
+| `n` <code>gv</code> | `select-previous-selection` |  |
+| `%!i` <code>⌃⌘g</code> | `select-persistent-selection` | Select persistent-selection and clear all persistent-selection, it's like convert to real-selection |
+| `!i` <code>g⌘d</code><br/>`v.is-narrowed` <code>⌘d</code> | `select-occurrence` | Add selection onto each matching word within target range |
+|  | `select-occurrence-in-a-function-or-inner-paragraph` | Add selection onto each matching word within target range |
+| `v` <code>⏎</code> | `create-persistent-selection` |  |
+|  | `toggle-persistent-selection` |  |
+| `!i` <code>go</code> | `toggle-preset-occurrence` |  |
 | `!i` <code>d</code><br/>`v` <code>x</code> | `delete` |  |
 | `n` <code>x</code> | `delete-right` |  |
 | `n` <code>X</code> | `delete-left` |  |
 | `!i` <code>D</code><br/>`vB` <code>D</code> | `delete-to-last-character-of-line` |  |
 | `v` <code>D</code> | `delete-line` |  |
+|  | `delete-occurrence-in-a-function-or-inner-paragraph` |  |
+| `!i` <code>y</code> | `yank` |  |
+| `!i` <code>Y</code> | `yank-line` |  |
+|  | `yank-to-last-character-of-line` |  |
+| `!i` <code>⌃a</code> | `increase` |  |
+| `!i` <code>⌃x</code> | `decrease` |  |
+| `!i` <code>g⌃a</code> | `increment-number` |  |
+| `!i` <code>g⌃x</code> | `decrement-number` |  |
+| `!i` <code>P</code> | `put-before` |  |
+| `!i` <code>p</code> | `put-after` |  |
+|  | `put-before-and-select` | Paste before then select |
+|  | `put-after-and-select` | Paste after then select |
+| `n` <code>i</code> | `activate-insert-mode` |  |
+| `n` <code>R</code> | `activate-replace-mode` |  |
+| `n` <code>a</code> | `insert-after` |  |
+| `n` <code>A</code> | `insert-after-end-of-line` |  |
+| `!i` <code>I</code> | `insert-at-beginning-of-line` |  |
+| `n` <code>gi</code> | `insert-at-last-insert` |  |
+| `n` <code>O</code> | `insert-above-with-newline` |  |
+| `n` <code>o</code> | `insert-below-with-newline` |  |
+| `n.has-occurrence` <code>I</code><br/>`v` <code>I</code> | `insert-at-start-of-target` |  |
+| `n.has-occurrence` <code>A</code><br/>`v` <code>A</code> | `insert-at-end-of-target` |  |
+|  | `insert-at-head-of-target` |  |
+|  | `insert-at-tail-of-target` |  |
+|  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
+|  | `insert-at-next-fold-start` | Move to next fold start then enter insert-mode |
+|  | `insert-at-start-of-search-current-line` |  |
+|  | `insert-at-end-of-search-current-line` |  |
+| `!i` <code>c</code><br/>`v` <code>s</code> | `change` |  |
+| `v.is-narrowed` <code>⌃⌘c</code> | `change-occurrence` | Change all matching word within target range |
+|  | `change-occurrence-in-a-function-or-inner-paragraph` | Change all matching word within target range |
+|  | `change-occurrence-in-a-persistent-selection` | Change all matching word within target range |
+| `n` <code>s</code> | `substitute` |  |
+| `!i` <code>S</code> | `substitute-line` |  |
+| `!i` <code>C</code> | `change-to-last-character-of-line` |  |
 | `!i` <code>g~</code><br/>`o,v` <code>~</code> | `toggle-case` | `Hello World` -> `hELLO wORLD` |
 | `!i` <code>~</code> | `toggle-case-and-move-right` | `Hello World` -> `hELLO wORLD` |
 | `!i` <code>gU</code><br/>`o,v` <code>U</code> | `upper-case` | `Hello World` -> `HELLO WORLD` |
 | `!i` <code>gu</code><br/>`o,v` <code>u</code> | `lower-case` | `Hello World` -> `hello world` |
+| `!i` <code>r</code> | `replace` |  |
+| `n` <code>r</code> | `replace-and-move-right` |  |
 |  | `split-by-character` |  |
 | `!i` <code>gc</code> | `camel-case` | `hello-world` -> `helloWorld` |
 |  | `snake-case` | `HelloWorld` -> `hello_world` |
@@ -70,50 +113,13 @@ In this document, following abbreviations are used for shortness.
 |  | `change-surround` | Change surround character, specify both from and to pair char |
 |  | `change-surround-any-pair` | Change surround character, from char is auto-detected |
 |  | `change-surround-any-pair-allow-forwarding` | Change surround character, from char is auto-detected from enclosed and forwarding area |
-| `!i` <code>y</code> | `yank` |  |
-| `!i` <code>Y</code> | `yank-line` |  |
-|  | `yank-to-last-character-of-line` |  |
 | `!i` <code>J</code> | `join` |  |
 | `!i` <code>gJ</code> | `join-with-keeping-space` |  |
 |  | `join-by-input` | Transform multi-line to single-line by with specified separator character |
 |  | `join-by-input-with-keeping-space` | Join lines without padding space between each line |
 |  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
 |  | `reverse` | Reverse lines(e.g reverse selected three line) |
-| `n` <code>\.</code> | `repeat` |  |
-| `!i` <code>⌃a</code> | `increase` |  |
-| `!i` <code>⌃x</code> | `decrease` |  |
-| `!i` <code>g⌃a</code> | `increment-number` |  |
-| `!i` <code>g⌃x</code> | `decrement-number` |  |
-| `!i` <code>P</code> | `put-before` |  |
-| `!i` <code>p</code> | `put-after` |  |
-|  | `put-before-and-select` | Paste before then select |
-|  | `put-after-and-select` | Paste after then select |
-| `!i` <code>r</code> | `replace` |  |
-| `!i` <code>g⌘d</code> | `add-selection` | Add selection on each matching word within target range |
-| `%!i` <code>⌘d</code> | `select-all-in-range-marker` | Add selection on each matching word within target range |
-|  | `set-cursors-to-start-of-target` |  |
-|  | `set-cursors-to-start-of-range-marker` |  |
-|  | `create-range-marker` |  |
-| `n` <code>i</code> | `activate-insert-mode` |  |
-| `n` <code>R</code> | `activate-replace-mode` |  |
-| `n` <code>a</code> | `insert-after` |  |
-| `n` <code>A</code> | `insert-after-end-of-line` |  |
-| `!i` <code>I</code> | `insert-at-beginning-of-line` |  |
-| `n` <code>gi</code> | `insert-at-last-insert` |  |
-| `n` <code>O</code> | `insert-above-with-newline` |  |
-| `n` <code>o</code> | `insert-below-with-newline` |  |
-|  | `insert-at-start-of-target` |  |
-| `v` <code>I</code> | `insert-at-start-of-selection` |  |
-|  | `insert-at-end-of-target` |  |
-| `v` <code>A</code> | `insert-at-end-of-selection` |  |
-|  | `insert-at-head-of-target` |  |
-|  | `insert-at-tail-of-target` |  |
-|  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
-|  | `insert-at-next-fold-start` | Move to next fold start then enter insert-mode |
-| `!i` <code>c</code><br/>`v` <code>s</code> | `change` |  |
-| `n` <code>s</code> | `substitute` |  |
-| `!i` <code>S</code> | `substitute-line` |  |
-| `!i` <code>C</code> | `change-to-last-character-of-line` |  |
+|  | `sort` | Sort lines alphabetically |
 
 ## Motion
 
@@ -123,8 +129,8 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>l</code><br/>`!i` <code>SPC</code><br/>`!i` <code>→</code> | `move-right` |  |
 | `!i` <code>k</code><br/>`!i` <code>↑</code> | `move-up` |  |
 | `!i` <code>j</code><br/>`!i` <code>↓</code> | `move-down` |  |
-|  | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
-|  | `move-down-to-edge` | Move cursor down to **edge** char at same-column |
+| `!i` <code>\[</code> | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
+| `!i` <code>\]</code> | `move-down-to-edge` | Move cursor down to **edge** char at same-column |
 | `!i` <code>w</code> | `move-to-next-word` |  |
 | `!i` <code>b</code> | `move-to-previous-word` |  |
 | `!i` <code>e</code> | `move-to-end-of-word` |  |
@@ -167,6 +173,8 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-mark-line` |  |
 | `!i` <code>/</code> | `search` |  |
 | `!i` <code>?</code> | `search-backwards` |  |
+|  | `search-current-line` |  |
+|  | `search-current-line-backwards` |  |
 | `!i` <code>\*</code> | `search-current-word` |  |
 | `!i` <code>\#</code> | `search-current-word-backwards` |  |
 | `!i` <code>n</code> | `repeat-search` |  |
@@ -226,17 +234,17 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>at</code> | `a-tag` |  |
 | `o,v` <code>it</code> | `inner-tag` |  |
 | `o,v` <code>ap</code> | `a-paragraph` |  |
-| `o,v` <code>ip</code> | `inner-paragraph` |  |
+| `o.has-occurrence` <code>p</code><br/>`o,v` <code>ip</code> | `inner-paragraph` |  |
 | `o,v` <code>ai</code> | `a-indentation` |  |
 | `o,v` <code>ii</code> | `inner-indentation` |  |
 | `o,v` <code>a/</code> | `a-comment` |  |
 | `o,v` <code>i/</code> | `inner-comment` |  |
-| `o,v` <code>az</code> | `a-fold` |  |
+| `o.has-occurrence` <code>z</code><br/>`o,v` <code>az</code> | `a-fold` |  |
 | `o,v` <code>iz</code> | `inner-fold` |  |
-| `o,v` <code>af</code> | `a-function` |  |
+| `o.has-occurrence` <code>f</code><br/>`o,v` <code>af</code> | `a-function` |  |
 | `o,v` <code>if</code> | `inner-function` |  |
 | `o,v` <code>al</code> | `a-current-line` |  |
-| `o,v` <code>il</code> | `inner-current-line` |  |
+| `o.has-occurrence` <code>l</code><br/>`o,v` <code>il</code> | `inner-current-line` |  |
 | `o,v` <code>ae</code> | `a-entire` |  |
 | `o,v` <code>ie</code> | `inner-entire` |  |
 | `o,v` <code>ac</code> | `a-latest-change` |  |
@@ -244,7 +252,12 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>gn</code> | `search-match-forward` |  |
 | `!i` <code>gN</code> | `search-match-backward` |  |
 | `o,v` <code>gv</code> | `previous-selection` |  |
-| `%!i` <code>⌃⌘g</code><br/>`o,v` <code>ir</code> | `range-marker` |  |
+| `o.has-occurrence` <code>r</code><br/>`o,v` <code>ar</code> | `a-persistent-selection` |  |
+| `o,v` <code>ir</code> | `inner-persistent-selection` |  |
+| `o,v` <code>av</code> | `a-visible-area` |  |
+| `o.has-occurrence` <code>v</code><br/>`o,v` <code>iv</code> | `inner-visible-area` |  |
+|  | `a-function-or-inner-paragraph` |  |
+|  | `a-current-selection-and-a-persistent-selection` |  |
 
 ## InsertMode
 
@@ -263,16 +276,16 @@ In this document, following abbreviations are used for shortness.
 | `vB` <code>o</code> | `blockwise-other-end` |  |
 | `n` <code>u</code> | `undo` |  |
 | `n` <code>⌃r</code> | `redo` |  |
-| `!i` <code>za</code> | `toggle-fold` |  |
+| `!i):not(o` <code>za</code> | `toggle-fold` |  |
 | `iR` <code>⌃h</code><br/>`iR` <code>BS</code> | `replace-mode-backspace` |  |
 | `!i` <code>⌃e</code> | `scroll-down` |  |
 | `!i` <code>⌃y</code> | `scroll-up` |  |
-| `!i` <code>z⏎</code> | `scroll-cursor-to-top` |  |
-| `!i` <code>zt</code> | `scroll-cursor-to-top-leave` |  |
-| `!i` <code>z\-</code> | `scroll-cursor-to-bottom` |  |
-| `!i` <code>zb</code> | `scroll-cursor-to-bottom-leave` |  |
-| `!i` <code>z\.</code> | `scroll-cursor-to-middle` |  |
-| `!i` <code>zz</code> | `scroll-cursor-to-middle-leave` |  |
-| `!i` <code>zs</code> | `scroll-cursor-to-left` |  |
-| `!i` <code>ze</code> | `scroll-cursor-to-right` |  |
+| `!i):not(o` <code>z⏎</code> | `scroll-cursor-to-top` |  |
+| `!i):not(o` <code>zt</code> | `scroll-cursor-to-top-leave` |  |
+| `!i):not(o` <code>z\-</code> | `scroll-cursor-to-bottom` |  |
+| `!i):not(o` <code>zb</code> | `scroll-cursor-to-bottom-leave` |  |
+| `!i):not(o` <code>z\.</code> | `scroll-cursor-to-middle` |  |
+| `!i):not(o` <code>zz</code> | `scroll-cursor-to-middle-leave` |  |
+| `!i):not(o` <code>zs</code> | `scroll-cursor-to-left` |  |
+| `!i):not(o` <code>ze</code> | `scroll-cursor-to-right` |  |
 | `i` <code>⌃o</code> | `activate-normal-mode-once` |  |
