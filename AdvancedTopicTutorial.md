@@ -31,7 +31,7 @@
     - [When you do refactoring, renaming function parameter name](#when-you-do-refactoring-renaming-function-parameter-name)
     - [Change the method of receiver in-bulk when move some set of logic into one method.](#change-the-method-of-receiver-in-bulk-when-move-some-set-of-logic-into-one-method)
     - [Remove whole line.](#remove-whole-line)
-  - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
+    - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
 
 <!-- TOC END -->
 
@@ -315,7 +315,7 @@ You want to remove line which include `console.log`.
 
 The point is **2nd** step, use regex pattern to match **whole line**.(use `^` and `\n`)
 
-## Work with default `cmd-d`: Skipping become easy with persistent-selection
+### Work with default `cmd-d`: Skipping become easy with persistent-selection
 
 `cmd-d` is mapped to `find-and-replace`:select-next.
 Which select next occurrences of cursor-word one by one.
