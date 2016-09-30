@@ -2,6 +2,16 @@
 
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Tutorial](#tutorial)
+- [High speed tour from very binner to expert with only 7 steps.](#high-speed-tour-from-very-binner-to-expert-with-only-7-steps)
+  - [0. Text to use in this tour](#0-text-to-use-in-this-tour)
+  - [1. You know visual-mode](#1-you-know-visual-mode)
+  - [2. Use TextObject](#2-use-textobject)
+  - [3. Use Operator](#3-use-operator)
+  - [4. Combine opertor with text-object](#4-combine-opertor-with-text-object)
+  - [5. Modify operator's behevior by `o` to make it operate on occurrence](#5-modify-operators-behevior-by-o-to-make-it-operate-on-occurrence)
+  - [6. Use preset-occurrence](#6-use-preset-occurrence)
+  - [7. Use persistent-selection](#7-use-persistent-selection)
+- [Long explanation from here.](#long-explanation-from-here)
 - [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
   - [Operator demands target to which target operator operates on](#operator-demands-target-to-which-target-operator-operates-on)
   - [What a target is?](#what-a-target-is)
@@ -34,6 +44,136 @@
     - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
 
 <!-- TOC END -->
+
+# High speed tour from very binner to expert with only 7 steps.
+
+To attract your attention, I'll first try to lift-up your Vim level with only 7 steps!
+
+1. You know visual-mode
+2. Use TextObject
+3. Use Operator
+4. Combine opertor with text-object
+5. Modify operator's behevior by `o` to make it operate on occurrence
+6. Use preset-occurrence
+7. Use persistent-selection
+
+## 0. Text to use in this tour
+
+```
+This is 1st paragraph text.
+2nd line also include text text text.
+3rd line include text text text
+
+This is 2nd paragraph text.
+2nd line also include text text text.
+3rd line include text text text
+4th text
+```
+
+## 1. You know visual-mode
+
+You want to change whole `paragraph-1` text to `abc`.  
+You select text of paragraph-1 using `visual-mode`.   
+
+1. `v j j $` or `V j j`
+2. `d` to delete selected text
+3. `i` to enter `insert-mode`.
+4. type `abc` then `escape`.
+
+DONE. well done.
+
+## 2. Use TextObject
+
+You can do it better by using `TextObject`
+You can select whole paragraph by `i p`(`inner-paragraph`).
+
+1. `v i p`
+2. `d` to delete selected text
+3. `i` to enter `insert-mode`.
+4. type `abc` then `escape`.
+
+DONE. much better.
+
+## 3. Use Operator
+
+You can do it better by using `Operator`
+Instead of `delete` text then enter `insert-mode` by `i`, you can do it both by `change` operator.
+
+1. `v i p`
+2. `c` to `change` text. paragraph-1 was `deleted` and you are now in `insert-mode`.
+4. type `abc` then `escape`.
+
+DONE. much much better.
+
+## 4. Combine opertor with text-object
+
+You can do it better by not using `visual-mode`  
+
+What't the benefit? You edit more **declaratively** than **imperatively**.  
+Instead of saying "select then mutate this selection", you can say "mutate this target".  
+If you get familiar with this flow(`operator` first then `target`), your use of `visual-mode` become rare.  
+One bonus, by telling `operator` first, your operation become **repeatable** by `.`.  
+This mean you can apply same editing unit to other paragraph in this case.  
+
+1. `c i p` to `chang`, `inner-paragraph`. Operator first, then target(TextObject).
+2. type `abc` then `escape`.
+
+DONE. Wow, the number of keystrokes reduced drastically!  
+And you can now apply same edit to next paragaph, move cursor to next paragraph then try `.` to repeat!  
+
+## 5. Modify operator's behevior by `o` to make it operate on occurrence
+
+New requirement!  
+Instead of change whole paragraph to `abc`, you want to change keyword `text` in 1st paragraph to `abc`.  
+Here `o` operator-modifier comes in role!.
+
+1. Move cursor to `text` in 1st paragraph.
+2. `c o i p`, or `c o p`.
+3. type `abc` then `escape`
+
+DONE. What happened? `o` is operator-modifier, which modify operator's behavior.  
+The effect of `o` is it **re-select** keyword under-cursor from target area(1st paragraph in this case) under the hood.  
+
+And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
+
+## 6. Use preset-occurrence
+
+New requirement, you also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
+Now you have to edito **two** keyword.  
+You can do it by using `preset-occurrence`.  
+Instead of typing `o` in the middle of operation, you can **pre-set** occurrence keyword by `g o`.
+
+1. Move cursor to `text` in 1st paragraph.
+2. `g o` to `preset-occurrence` for `text` keywrod.
+3. Move to 2nd line `line` keywrod then `g o`.
+4. `c i p` or `c p`
+5. type `abc` then `escape`
+
+DONE. Since you **pre-set** occurrence keyword, your operator is applied to `text` and `line` keywrod.
+The benefit is you can decide Operator after you set occurrence keywrod.  
+
+## 7. Use persistent-selection
+
+New requirement.
+You want replace `line` and `text` in 1st paragraph and 2nd paragraph.  
+But you want exclude only 2nd line of 2nd pargraph, so you can not use `.` repeat power!!  
+In this case, `persistent-selection` helps you!  
+
+1. Move cursor to `text` in 1st paragraph.
+2. `g o` to `preset-occurrence` for `text` keywrod.
+3. `v i p` to select 1st pargraph then `enter`. Real selection become `persistent-selection`
+3. Move to first line of 2nd pargraph.
+4. `V enter` to make selection persist.
+5. Move to 3rd line of 2nd paragaph(Yes! you skipped 2nd line of paragraph-2).
+6. `V j` to select 3rd and 4th line of paragraph-2
+7. `c` to change `preset-occurrence` keywrod within slection(which includes `persistent-selection`).
+8. type `abc`.
+
+DONE. Well DONE.  
+You're now super Vimmer!!  
+Train your finger muscle untill you can type without thinking, untill you can transform text with minimum keystroke!!.  
+
+# Long explanation from here.
 
 To understand advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty.  
 You must understand at least very basic conept which consits the-ediging-in-the-vim-world.  
