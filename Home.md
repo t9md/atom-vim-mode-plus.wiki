@@ -13,7 +13,7 @@
 # What command, feature is avaiable in vmp?
 
 - [[Commands]]
-- [[Auto generated intospection report|Opeations]]
+- [[Auto generated intospection report|Operations]]
 
 # keymaps
 
