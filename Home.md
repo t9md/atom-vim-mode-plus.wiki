@@ -1,9 +1,11 @@
 # Want you to read
 
 - [[AdvancedTopicTutorial]]
-- [[TIPS]]
-- [[IssueReport]]
 - [[YouDontKnowVimModePlus]]
+
+- [[TIPS]]
+
+- [[IssueReport]]
 
 # Enhance vim-mode-plus
 
