@@ -1,3 +1,6 @@
+**will remove this page once [[YouDontKnowVimModePlus]] was finished.**
+
+
 # Commands which have no default keymap
 
 Many of vim-mode-plus's commands have no default keymap.  
