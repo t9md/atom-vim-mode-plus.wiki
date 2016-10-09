@@ -3,6 +3,7 @@
 - [[AdvancedTopicTutorial]]
 - [[TIPS]]
 - [[IssueReport]]
+- [[YouDontKnowVimModePlus]]
 
 # Enhance vim-mode-plus
 
