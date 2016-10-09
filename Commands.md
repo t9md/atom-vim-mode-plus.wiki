@@ -65,6 +65,8 @@ In this document, following abbreviations are used for shortness.
 | `n` <code>o</code> | `insert-below-with-newline` |  |
 | `n.has-occurrence` <code>I</code><br/>`v` <code>I</code> | `insert-at-start-of-target` |  |
 | `n.has-occurrence` <code>A</code><br/>`v` <code>A</code> | `insert-at-end-of-target` |  |
+|  | `insert-at-start-of-inner-smart-word` |  |
+|  | `insert-at-end-of-inner-smart-word` |  |
 |  | `insert-at-head-of-target` |  |
 |  | `insert-at-tail-of-target` |  |
 |  | `insert-at-previous-fold-start` | Move to previous fold start then enter insert-mode |
@@ -129,6 +131,8 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>l</code><br/>`!i` <code>SPC</code><br/>`!i` <code>→</code> | `move-right` |  |
 | `!i` <code>k</code><br/>`!i` <code>↑</code> | `move-up` |  |
 | `!i` <code>j</code><br/>`!i` <code>↓</code> | `move-down` |  |
+| `!i` <code>gk</code> | `move-up-screen` |  |
+| `!i` <code>gj</code> | `move-down-screen` |  |
 | `!i` <code>\[</code> | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
 | `!i` <code>\]</code> | `move-down-to-edge` | Move cursor down to **edge** char at same-column |
 | `!i` <code>w</code> | `move-to-next-word` |  |
@@ -167,8 +171,6 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>F</code> | `find-backwards` |  |
 | `!i` <code>t</code> | `till` |  |
 | `!i` <code>T</code> | `till-backwards` |  |
-| `!i` <code>;</code> | `repeat-find` |  |
-| `!i` <code>,</code> | `repeat-find-reverse` |  |
 |  | `move-to-mark` |  |
 |  | `move-to-mark-line` |  |
 | `!i` <code>/</code> | `search` |  |
@@ -256,6 +258,8 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>ir</code> | `inner-persistent-selection` |  |
 | `o,v` <code>av</code> | `a-visible-area` |  |
 | `o.has-occurrence` <code>v</code><br/>`o,v` <code>iv</code> | `inner-visible-area` |  |
+|  | `a-edge` |  |
+|  | `inner-edge` |  |
 |  | `a-function-or-inner-paragraph` |  |
 |  | `a-current-selection-and-a-persistent-selection` |  |
 

@@ -485,7 +485,7 @@ Using `persistent-selection` this become very easy.
 2. `cmd-d` twice to select next `text` in 1st line, but you want to skip 2nd line's `text` occurrence.
 3. Instead of type `cmd-k cmd-d` three times, type `enter`, which **convert** real selection to `persistent-selection`
 4. Move to 3rd line by `2 j 0` then `cmd-d` three times to select three `text` in 3rd line.
-5. Then do what ever you want. `persistent-selection` is treated like a real selection. Operator operate on `persistent-selection` if it exists in buffer.
+5. Then do whatever you want. `persistent-selection` is treated like a real selection. Operator operate on `persistent-selection` if it exists in buffer.
   - `c` to change `text` except `text` in 2nd line.
   - `d` to delete `text` except `text` in 2nd line.
   - `g U` to upcase `text` except `text` in 2nd line.
