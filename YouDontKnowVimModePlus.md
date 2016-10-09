@@ -60,6 +60,7 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
   - Some don't have default keymap, and remembering all keymap is impossible?
   - `transform-string-by-select-list`: is for you, it allows transformation operator from select-list.
     - No default keymap, I map it from `ctrl-s`. So flow is like below.
+    
       1. Place cursor to `camel-case`.
       2. `ctrl-s` show menu, choose string transformation operator like Camelize.
       3. `i w`: to target `inner-word`
