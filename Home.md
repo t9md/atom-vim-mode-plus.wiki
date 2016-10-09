@@ -25,7 +25,7 @@
 The `keymap.cson` is file you need to modify.  
 Open your `keymap.cson` from `Atom > Open Your Keymap`.    
 If you save your `keymap.cson`, new keymap is immediately become effective.  
-Full instructions available in the [Atom docs](https://atom.io/docs/latest/using-atom-basic-customization#customizing-key-bindings)
+Full instructions available in the [Atom Flight Manual](http://flight-manual.atom.io/behind-atom/sections/keymaps-in-depth/)
 
 ## My keymaps
 
