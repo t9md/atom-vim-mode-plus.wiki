@@ -53,27 +53,28 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
 
 # Operator
 
+## Operator TransformString
+
+- TransformString: is [parent of many string transformation operator](https://github.com/t9md/atom-vim-mode-plus/wiki/Operations#transformstring--operator)
+- Some don't have default keymap, and remembering all keymap is impossible?
+- TransformWordBySelectList: is for you. it allows transformation operator from select-list(No default keymap, I map it from `ctrl-s`.)
+  1. Place cursor to `camel-case`.
+  2. `ctrl-s`(in-my-case) show menu, choose string transformation operator like Camelize.
+  3. `i w`: to target `inner-word`
+  4. `inner-word` is transformed to `CamelCase`
+
 - Surround: is bundled. No defult keymap.
   - ChangeSurround
   - DeleteSurround
-- TransformString: is [parent of many string transformation operator](https://github.com/t9md/atom-vim-mode-plus/wiki/Operations#transformstring--operator)
-  - Some don't have default keymap, and remembering all keymap is impossible?
-  - `transform-string-by-select-list`: is for you, it allows transformation operator from select-list.
-    - No default keymap, I map it from `ctrl-s`. So flow is like below.
-    
-      1. Place cursor to `camel-case`.
-      2. `ctrl-s` show menu, choose string transformation operator like Camelize.
-      3. `i w`: to target `inner-word`
-      4. `inner-word` is transformed to `CamelCase`
 
-  - ReplaceWithRegister: No default keymap. but I use very-very frequntly.
-    - With combination of preset-occurrence and persistent-selection. You can intuitively replace keyword with text in register.
-  - Sort: No default keymap. I map it `g s`
-  - Reverse: No default keymap. I map it `g r`
-  - ToggleLineComments:
-    - `g /` is default keymap.
-    - `g / i p` to comment out paragraph.
-    - You can remove comment by `g / i /` regardless of cursor position. The `i /` is comment text-object, which select commentd row only.
+- ReplaceWithRegister: No default keymap. but I use very-very frequntly.
+  - With combination of preset-occurrence and persistent-selection. You can intuitively replace keyword with text in register.
+- Sort: No default keymap. I map it `g s`
+- Reverse: No default keymap. I map it `g r`
+- ToggleLineComments:
+  - `g /` is default keymap.
+  - `g / i p` to comment out paragraph.
+  - You can remove comment by `g / i /` regardless of cursor position. The `i /` is comment text-object, which select commentd row only.
 
 # TextObject
 
