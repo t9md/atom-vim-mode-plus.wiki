@@ -6,14 +6,14 @@
 
 # Enhance vim-mode-plus
 
-- [[Extend vmp in init file]]
-- [[Create vmp plugin]]
+- [[Extend-vmp-in-init-file]]
+- [[Create-vmp-plugin]]
 - [[List-of-vmp-plugins]]
 
 # What command, feature is avaiable in vmp?
 
 - [[Commands]]
-- [[Auto generated intospection report|Opeations.md]]
+- [[Auto generated intospection report|Opeations]]
 
 # keymaps
 
