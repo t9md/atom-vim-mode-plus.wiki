@@ -9,7 +9,6 @@
 
 <!-- TOC END -->
 
-
 # Overview
 
 You can extends vim-mode-plus by adding your original Motion/Operator/TextObject.  

@@ -9,11 +9,6 @@
 
 # Overview
 
-See also
-- [[Extend vmp in init file]]
-- [[List of vmp plugins]]
-- [atom-vim-mode-plus-plugin-sample](https://github.com/t9md/atom-vim-mode-plus-plugin-sample)
-
 If you think your custom operation is useful for many developer.  
 Let's release your enhancement as vmp plugin package.  
 It's not so difficult, [vim-mode-plus-move-to-symbols](https://github.com/t9md/atom-vim-mode-plus-move-to-symbols) is the 1st package released as example of plugin.  

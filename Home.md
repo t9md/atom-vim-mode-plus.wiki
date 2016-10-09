@@ -6,9 +6,10 @@
 
 # Enhance vim-mode-plus
 
-- [[Extend-vmp-in-init-file]]
-- [[Create-vmp-plugin]]
-- [[List-of-vmp-plugins]]
+- [[ExtendVimModePlusInInitFile]]
+- [[CreateVimModePlusPlugin]]
+- [[ListOfVimModePlusPlugins]]
+- [atom-vim-mode-plus-plugin-sample](https://github.com/t9md/atom-vim-mode-plus-plugin-sample)
 
 # What command, feature is avaiable in vmp?
 
@@ -16,6 +17,8 @@
 - [[Auto generated intospection report|Operations]]
 
 # keymaps
+
+- [default keymaps](https://github.com/t9md/atom-vim-mode-plus/blob/master/keymaps/vim-mode-plus.cson)
 
 ## How to customize keymap?
 
