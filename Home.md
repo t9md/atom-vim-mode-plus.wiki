@@ -1,4 +1,4 @@
-# Recomended to read
+# Recomend to read
 
 - [[AdvancedTopicTutorial]]
 - [[TIPS]]
