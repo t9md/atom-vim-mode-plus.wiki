@@ -1,7 +1,4 @@
-# Tutorial
-
 <!-- TOC START min:1 max:3 link:true update:false -->
-- [Tutorial](#tutorial)
 - [High speed tour from beginner to expert in 7 steps](#high-speed-tour-from-beginner-to-expert-in-7-steps)
   - [0. Text to use in this tour](#0-text-to-use-in-this-tour)
   - [1. You know visual-mode](#1-you-know-visual-mode)
@@ -24,7 +21,7 @@
 - [persistent-selection](#persistent-selection)
   - [Common use case](#common-use-case)
 - [preset-occurrence](#preset-occurrence)
-  - [persistent-occurrence? vs persistent-selection?](#persistent-occurrence-vs-persistent-selection)
+  - [preset-occurrence? vs persistent-selection?](#preset-occurrence-vs-persistent-selection)
 - [When occurrence is exists, target is **re-selected** before applying operator to target.](#when-occurrence-is-exists-target-is-re-selected-before-applying-operator-to-target)
   - [Operator just operate on target](#operator-just-operate-on-target)
 - [Useful operator and target(Motion, TextObject) used with ocurrence.](#useful-operator-and-targetmotion-textobject-used-with-ocurrence)
