@@ -1,3 +1,26 @@
+<!-- TOC START min:1 max:3 link:true update:true -->
+  - [maximize-pane](#maximize-pane)
+  - [transform-string-by-select-list](#transform-string-by-select-list)
+  - [Incremental search](#incremental-search)
+  - [Motion move-up-to-edge, move-down-to-edge](#motion-move-up-to-edge-move-down-to-edge)
+  - [Motion move-to-next-fold-start, move-to-previous-fold-start](#motion-move-to-next-fold-start-move-to-previous-fold-start)
+  - [Flash on undo and redo](#flash-on-undo-and-redo)
+  - [Surround builtin](#surround-builtin)
+  - [MapSurround](#mapsurround)
+  - [Visual block mode builtin.](#visual-block-mode-builtin)
+  - [AnyPair TextObject](#anypair-textobject)
+  - [AnyPairAllowForwarding TextObject](#anypairallowforwarding-textobject)
+  - [Flash on operate](#flash-on-operate)
+  - [Hover icon](#hover-icon)
+  - [Hover emoji](#hover-emoji)
+  - [ChangeSurroundAnyPair Operator](#changesurroundanypair-operator)
+  - [Flash matched word on SearchCurrentWord](#flash-matched-word-on-searchcurrentword)
+  - [Submode shift in Visual mode.](#submode-shift-in-visual-mode)
+  - [increase/decrease number in visual-mode.](#increasedecrease-number-in-visual-mode)
+  - [`g v` to re-select previous visual area.](#g-v-to-re-select-previous-visual-area)
+
+<!-- TOC END -->
+
 ## maximize-pane
 
 For macOS user, <kdb>cmd-enter</kbd> maximize current focused pane.
