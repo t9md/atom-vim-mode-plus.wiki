@@ -71,6 +71,8 @@ This is 2nd paragraph text.
 You want to replace 1st whole paragraph to `abc`.  
 You select text of paragraph using `visual-mode`.   
 
+![](https://raw.githubusercontent.com/t9md/t9md/7b96df2182c13b519887e20210880fc93861a75c/img/vim-mode-plus/advanced-tutorial/step-1.gif)
+
 1. `v j j $` or `V j j`
 2. `d` to delete selected text
 3. `i` to start `insert-mode`.
@@ -82,6 +84,8 @@ DONE. well done.
 
 You can do it better by using `TextObject`  
 You can select whole paragraph by `i p`(`inner-paragraph`).  
+
+![](https://raw.githubusercontent.com/t9md/t9md/c91703a5ec63cac74243f902d8b49939f3275c58/img/vim-mode-plus/advanced-tutorial/step-2.gif)
 
 1. `v i p`
 2. `d` to delete selected text
@@ -95,9 +99,11 @@ DONE. much better.
 You can do it better by using `Operator`  
 Instead of `delete` text then start `insert-mode` by `i`, you can do it both by `change` operator.  
 
+![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-3.gif)
+
 1. `v i p`
 2. `c` to `change` text. Whole paragraph was `deleted` and you are now in `insert-mode`.
-4. Type `abc` then `escape`.
+3. Type `abc` then `escape`.
 
 DONE. much much better.
 
@@ -113,6 +119,8 @@ The more you get familiar with this flow(`operator` first then `target`), the le
 One bonus, by telling `operator` first, your operation become **repeatable** by `.`.  
 By repeating you can apply same editing transaction to different place(different paragraph in this example).  
 
+![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-4.gif)
+
 1. `c i p` to `change` `inner-paragraph`. Operator first, then target(TextObject).
 2. Type `abc` then `escape`.
 
@@ -124,6 +132,8 @@ And you can now apply same edit to next paragaph, move cursor to next paragraph 
 New requirement.  
 Instead of changing whole paragraph to `abc`, you want to replace `text` appears in 1st pargraph to `abc`
 Here `o` operator-modifier comes in play!  
+
+![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-5.gif)
 
 1. Move cursor to `text` in 1st paragraph.
 2. `c o i p`, or `c o p`.
@@ -146,6 +156,8 @@ Now you have to replace **two** keyword.
 You can do it by using `preset-occurrence`.  
 Instead of typing `o` in the middle of operation, you can **pre-set** occurrence by `g o`.  
 
+![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-6.gif)
+
 1. Move cursor to `text` in 1st paragraph.
 2. `g o` to `preset-occurrence` for `text` keywrod.
 3. Move to 2nd line `line` keywrod then `g o`.
@@ -162,9 +174,10 @@ You want replace `line` and `text` in 1st paragraph and 2nd paragraph.
 But you want to exclude 2nd line of 2nd pargraph, so you can not use `.` repeat power!!  
 In this case, `persistent-selection` helps you.  
 
-1. Move cursor to `text` in 1st paragraph.
-2. `g o` to `preset-occurrence` for `text` keywrod.
-3. `v i p` to select 1st pargraph then `enter`. Real selection become `persistent-selection`
+![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-7.gif)
+
+1. Create `preset-occurrence` for `text` and `line` keyword by `g o`.
+2. `v i p` to select 1st pargraph then `enter`. Real selection become `persistent-selection`
 3. Move to first line of 2nd pargraph.
 4. `V enter` to make selection persist.
 5. Move to 3rd line of 2nd paragaph(Yes! you skipped 2nd line of paragraph-2).
