@@ -1,4 +1,44 @@
-**WIP**
+<!-- TOC START min:1 max:3 link:true update:true -->
+- [Pure Vim move cursor as an side effect of oprator, vim-mode-plus don't.](#pure-vim-move-cursor-as-an-side-effect-of-oprator-vim-mode-plus-dont)
+- [Maiximize curent pane](#maiximize-curent-pane)
+- [IncrementalSearch](#incrementalsearch)
+- [Smooth Scroll for scroll motion](#smooth-scroll-for-scroll-motion)
+- [Per operation granular keymap scope](#per-operation-granular-keymap-scope)
+- [`I` and `A` is available in all visual mode.](#i-and-a-is-available-in-all-visual-mode)
+- [Motions](#motions)
+- [Operator](#operator)
+  - [Operator TransformString](#operator-transformstring)
+- [TextObject](#textobject)
+- [Persistent Selection](#persistent-selection)
+- [Narrow mode in visual-mode](#narrow-mode-in-visual-mode)
+
+<!-- TOC END -->
+
+This document quickly introduce notable vim-mode-plus's features which tend to being unnoticed.
+
+# Pure Vim move cursor as an side effect of oprator, vim-mode-plus don't.
+
+In pure Vim, each time an operator finished, cursor is moved to start of target..
+I wanted to change this behavior, I wanted cursor position remains **unchanged** after operator finished.  
+
+In pure-Vim
+- After you `yank`, cursor position is set at start position of target.
+- So `y i p` move cursor to start position of paragraph. `y` in visual-mode move cursor to start position of visual area.
+- After you `d d`, your cursor position is set at start of non-empty-char of next line of deleted line.
+- Like this way, basically when you execute some operator, cursor position *automatically* moved.
+
+In vim-mode-plus user can disable this unwanted-side-effect(at least for me) by enabling following configuration.
+
+- `stayOnTransformString`: Affects all string transformation operator such as `surround`, `g U`
+- `stayOnYank`: Cursor remains at same position after `y`.
+- `stayOnDelete`: Cursor remains at same position after `d`.
+
+The one good effects of moving cursor to start of target area after operation finished is that user can understand that operator was successfully executed.  
+Without moving cursor, user have less confident whether their keystroke is handled or not.  
+
+So vim-mode-plus adds `flashOnOperate` configuration, which is enabled by default.  
+This feature add short-time-blinking-hihglight to the target range of opeator.
+For example, `y i p` flashes, `inner-paragraph` in short duration. So user can undersand what area is yanked visually without depending on movement happend as an side effect of operator.  
 
 # Maiximize curent pane
 
@@ -18,13 +58,13 @@
 # Smooth Scroll for scroll motion
 
 - Enable it from setting-view.
-- You can enable/disable independently for full and half scroll.
+- Can enable/disbable for full-scroll(`ctrl-f`, `ctrl-b`) or half-scroll(`ctrl-d`, `ctrl-u`) independently.
 
-# Super granular keymap scope
+# Per operation granular keymap scope
 
 - When some opeation is waiting for user input, typically in `operator-pending`.
 - You can have specific keymap only effective in this condition(specific operator is waitiing for user input).
-- If using general `operator-pending` scope conflicts other keymap, use this granular scope.
+- If using general `operator-pending` scope conflicts other keymap, use this granular, narrower scope.
 
 ```coffeescript
 # yank/delete paragraph by `y p`, `d p`
@@ -53,19 +93,27 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
 
 # Operator
 
+- `ctrl-a`, `ctrl-x`: To increment/decrement number.
+- `g ctrl-a`, `g ctrl-x`: In `visual-mode`, all number occurrence in visual-area is treated as group and re-number it by incrementing or decrementing from first number. In pure Vim first number is also incremented, but in vim-mode-plus first number is always treated as base number. You can specify count to tell steps of earch incrment. So `3 g ctrl-a` increments 3 on each increment steps.
+
 ## Operator TransformString
 
+- URLencode, CamelCase, DashCase etc etc etc.. Many common string transformation is already bundled in vim-mode-plus.
 - TransformString: is [parent of many string transformation operator](https://github.com/t9md/atom-vim-mode-plus/wiki/Operations#transformstring--operator)
 - Some don't have default keymap, and remembering all keymap is impossible?
-- TransformWordBySelectList: is for you. it allows transformation operator from select-list(No default keymap, I map it from `ctrl-s`.)
+- TransformWordBySelectList: is for you. it allows transformation operator from select-list(No default keymap, I map `ctrl-s` to to it).
+
   1. Place cursor to `camel-case`.
   2. `ctrl-s`(in-my-case) show menu, choose string transformation operator like Camelize.
   3. `i w`: to target `inner-word`
   4. `inner-word` is transformed to `CamelCase`
 
 - Surround: is bundled. No defult keymap.
+
   - ChangeSurround
+  - ChangeSurroundAnyPair: Auto detect pair char. In most case, this is better than `ChangeSurround` which manually specify pair char.
   - DeleteSurround
+  - DeleteSurroundAnyPair: Auto detect pair char. In most case, this is better than `DeleteSurround` which manually specify pair char.
 
 - ReplaceWithRegister: No default keymap. but I use very-very frequntly.
   - With combination of preset-occurrence and persistent-selection. You can intuitively replace keyword with text in register.
@@ -101,3 +149,5 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
 - In this mode some special shortcut is available
 - `cmd-d`: to select cursor word intersecting selection.
 - `ctrl-cmd-c`: to change cursor-word intersecting selection in-bulk.
+- In `is-narrowed` selection state `g o` add preset-occurrence at cursor position, then user can continue extending visual-area.
+- When selection was not multi-line, it is NOT `is-narrowed`, `g o` add preset-occurrence for keyward which is currently selected.
