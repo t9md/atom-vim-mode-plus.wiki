@@ -4,17 +4,10 @@ You can move between match with <kbd>tab</kbd> and <kbd>shift-tab</kdb>.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/59ce4757d9d11c8d913efc972b58c18345fdbf06/img/vim-mode-plus/incremental-search.gif)
 
-## Motion move-up-to-non-blank, move-down-to-non-blank
-
-Like `j` and `k` but skipping blank character.
-
-![](https://raw.githubusercontent.com/t9md/t9md/950d5340c127ffcc441c9e61553346a345f68f19/img/atom-move-up-to-non-blank.gif)
-
 ## Motion move-up-to-edge, move-down-to-edge
 
-Like `j` and `k` but only stop to edge column.  
-Unlike move-up-to-non-blank, it can stop on blank char as long as its length is one.
-And only stop on border row where next or previous row is blank.
+Like `j` and `k` but only stop at edge only.  
+By default `[` and `]` is mapped to these motion.  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/9703213f2ac19aae427c26323f056d9ab027577e/img/move-up-down-to-edge.gif)
 
@@ -93,6 +86,6 @@ With showing cursor appropriately in charcterwise and blockwise mode(still curso
 
 ![](https://raw.githubusercontent.com/t9md/t9md/3c672ff1ec9c2ee6ad0567bcbbff5e3095dda9b8/img/vim-mode-plus/increase-in-visual-mode.gif)
 
-## `gv` to re-select previous visual area.
+## `g v` to re-select previous visual area.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/416d2692fc3bfec284824bc269458747242c6d53/img/vim-mode-plus/activate-previous-visual-mode.gif)
