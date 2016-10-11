@@ -1,3 +1,17 @@
+## maximize-pane
+
+For macOS user, <kdb>cmd-enter</kbd> maximize current focused pane.
+
+![](https://raw.githubusercontent.com/t9md/t9md/9d1f27a20c81e3fec8cfa8201b38cc23181aef39/img/vim-mode-plus/maximize-pane.gif)
+
+## transform-string-by-select-list
+
+vim-mode-plus supports lots of string transformation operator.  
+But remembering all of its keymap is diffcult.  
+`transform-string-by-select-list` allow user to choose operator to use from select-list.  
+
+![](https://raw.githubusercontent.com/t9md/t9md/0b12a49a1e39b511de7ab1bee9d34bef5dbca8f4/img/vim-mode-plus/transform-string-by-select-list.gif)
+
 ## Incremental search
 
 You can move between match with <kbd>tab</kbd> and <kbd>shift-tab</kdb>.
