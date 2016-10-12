@@ -34,7 +34,7 @@
     - [Preset occurrence from visual area](#preset-occurrence-from-visual-area)
     - [Preset occurrence by pattern match using `/`.](#preset-occurrence-by-pattern-match-using-)
   - [Practical](#practical)
-    - [Rename function parameters in bulk name in refactoring,](#rename-function-parameters-in-bulk-name-in-refactoring)
+    - [Rename function parameters in bulk in refactoring,](#rename-function-parameters-in-bulk-in-refactoring)
     - [Change the method of receiver in-bulk when move some set of logic into one method.](#change-the-method-of-receiver-in-bulk-when-move-some-set-of-logic-into-one-method)
     - [Remove whole line.](#remove-whole-line)
     - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
@@ -454,7 +454,7 @@ This text have 3 instance of 'text' in the whole text
 
 ## Practical
 
-### Rename function parameters in bulk name in refactoring,
+### Rename function parameters in bulk in refactoring,
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-5.gif)
 
