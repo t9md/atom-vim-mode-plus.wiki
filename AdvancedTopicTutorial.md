@@ -34,7 +34,7 @@
     - [Preset occurrence from visual area](#preset-occurrence-from-visual-area)
     - [Preset occurrence by pattern match using `/`.](#preset-occurrence-by-pattern-match-using-)
   - [Practical](#practical)
-    - [When you do refactoring, renaming function parameter name](#when-you-do-refactoring-renaming-function-parameter-name)
+    - [Rename function parameters in bulk name in refactoring,](#rename-function-parameters-in-bulk-name-in-refactoring)
     - [Change the method of receiver in-bulk when move some set of logic into one method.](#change-the-method-of-receiver-in-bulk-when-move-some-set-of-logic-into-one-method)
     - [Remove whole line.](#remove-whole-line)
     - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
@@ -97,7 +97,7 @@ DONE. much better.
 ## 3. Use better Operator
 
 You can do it better by using `Operator`  
-Instead of `delete` text then start `insert-mode` by `i`, you can do it both by `change` operator.  
+Instead of `delete` text then start `insert-mode` by `i`, you can do it both at once by `change` operator.  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-3.gif)
 
@@ -454,7 +454,7 @@ This text have 3 instance of 'text' in the whole text
 
 ## Practical
 
-### When you do refactoring, renaming function parameter name
+### Rename function parameters in bulk name in refactoring,
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-5.gif)
 
