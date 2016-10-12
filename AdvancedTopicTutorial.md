@@ -31,7 +31,7 @@
 - [Excersise.](#excersise)
   - [Basic](#basic)
     - [Use with motion.](#use-with-motion)
-    - [Preset occurrence from arbitrarily start and end of text using visual selection](#preset-occurrence-from-arbitrarily-start-and-end-of-text-using-visual-selection)
+    - [Preset occurrence from visual area](#preset-occurrence-from-visual-area)
     - [Preset occurrence by pattern match using `/`.](#preset-occurrence-by-pattern-match-using-)
   - [Practical](#practical)
     - [When you do refactoring, renaming function parameter name](#when-you-do-refactoring-renaming-function-parameter-name)
@@ -43,7 +43,7 @@
 
 # High speed tour from beginner to expert in 7 steps
 
-To attract your attention, I'll first try to lift-up your Vim level with only 7 steps!
+To attract your attention, I'll first try to lift up your Vim level with only 7 steps!
 
 1. You know visual-mode
 2. Use TextObject
@@ -143,8 +143,9 @@ DONE. What happened?
 The `o` is operator-modifier, which modify operator's behavior.  
 The effect of `o` is it **re-select** keyword under-cursor from target area(1st paragraph in this case) under the hood.  
 When you use operator with `occurrence`, it easier to undersand by thinking in following way.  
-"Apply operator to target range", instead of saying "Change this paragraph", you can say "Apply change operator to this paragraph".  
-When `occurrence` is involved, "Apply change operator to ocurrence in this paragraph"  
+Instead of saying "Do operation on this target", you can say "Apply this operator to this target".  
+In this example case "Apply change operator to this paragraph" instead of saying "Change this paragraph"
+When `occurrence` is involved, the sentence become "Apply change operator to ocurrences in this paragraph"  
 
 And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
 
@@ -410,6 +411,8 @@ This text have 3 instance of 'text' in the whole text
 
 ### Use with motion.
 
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-1.gif)
+
 1. Place cursor on first "text" occurrence.
 2. `g o` to mark it as `preset-occurrence`.
 3. Try with different operator with different target. by `undo` ing by `u` on each try.
@@ -421,6 +424,8 @@ This text have 3 instance of 'text' in the whole text
   - `I j` then type `great-`: `insert` at start of six 'text' occurrences. six 'text' become 'great-text'.
   - `A j` then type `-editor`: `insert` at end of six 'text' occurrences. six 'text' become 'text-editor'.
 
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-2.gif)
+
 1. Move to `'text'` in the middle of 1st line.
 2. `g o` to mark it as `preset-occurrence`.
 3. Try with different operator with different target. by `undo` ing by `u` on each try.
@@ -428,7 +433,9 @@ This text have 3 instance of 'text' in the whole text
   - `c ^`: `change`, two 'text' occurrences appears from here to HOL(head of line) on 1st line.
   - `v j d`: `delete`, four 'text' occurrences with exception of first and last 'text' occurrence.
 
-### Preset occurrence from arbitrarily start and end of text using visual selection
+### Preset occurrence from visual area
+
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-3.gif)
 
 1. Select `t` char in `visual-mode`.
 2. `g o` to set that `t` char as occurrence
@@ -438,14 +445,18 @@ This text have 3 instance of 'text' in the whole text
 
 - This feature, preset-occurrence-by-search-pattern is available only when you enabled `incrementalSearch` from setting view.
 
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-4.gif)
+
 1. Start incremental-search with `/`
-2. Seach `t\w+` which is pattern for word starting with `t` character.
+2. Seach `\bt\w+` which is pattern for word starting with `t` character.
 3. `cmd-o`, set `preset-occurrence` to pattern-matched text.
 4. `d j` delete every `t` starting word from two line.
 
 ## Practical
 
 ### When you do refactoring, renaming function parameter name
+
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-5.gif)
 
 1. Place cursor on to that parameter name.
 2. Mark that parameter name with `g o`
@@ -458,6 +469,8 @@ This text have 3 instance of 'text' in the whole text
 
 When you want to cosolidate some messy code which always calling similar set of method in sequence, that mean you move some code into object's method.  
 Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.getMarker(xxx)` in sequence to `Mutation` class's method to consolidate logic.
+
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-6.gif)
 
 1. Copy & paste under the new method definintion of `Mutation` class
 2. Then select `mutation.`
@@ -478,6 +491,8 @@ You want to remove line which include `console.log`.
 The point is **2nd** step, use regex pattern to match **whole line**.(use `^` and `\n`)
 
 ### Work with default `cmd-d`: Skipping become easy with persistent-selection
+
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-7.gif)
 
 `cmd-d` is mapped to `find-and-replace`:select-next.
 Which select next occurrences of cursor-word one by one.
