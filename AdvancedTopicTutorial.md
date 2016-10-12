@@ -461,21 +461,21 @@ This text have 3 instance of 'text' in the whole text
 1. Place cursor on to that parameter name.
 2. Mark that parameter name with `g o`
 3. Do whatever from following
-  - `c f` or `c a f` to change same parameter name appears in current-function in-bluk.
+  - `c f` or `c a f` to change same parameter name appears in current-function in bulk.
   - `I f` or `I a f` to insert start-of-each occurrence, which is useful when you want to prefix it.
   - `A f` or `A a f` to insert start-of-each occurrence, which is useful when you want to suffix it.
 
 ### Change the method of receiver in-bulk when move some set of logic into one method.
 
-When you want to cosolidate some messy code which always calling similar set of method in sequence, that mean you move some code into object's method.  
+When you want to consolidate some messy code which always calling similar set of method in sequence, that mean you move some code into object's method.  
 Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.getMarker(xxx)` in sequence to `Mutation` class's method to consolidate logic.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-6.gif)
 
-1. Copy & paste under the new method definintion of `Mutation` class
+1. Copy & paste under the new method definition of `Mutation` class
 2. Then select `mutation.`
-3. `g o` to create `preset-occurrence`. for text `mutatin.`.
-4. `c f` or `c a f` to change whole `mutation.` occurreces in function
+3. `g o` to create `preset-occurrence`. for text `mutation`.
+4. `c f` or `c a f` to change whole `mutation.` occurrences in function
 5. `this.` then `escape`.
 6. Now all `mutation.` is now replaced to `this.getPoint(xxx)`, `this.getMarker(xxx)` to work in `this` new context.
 
@@ -492,13 +492,13 @@ The point is **2nd** step, use regex pattern to match **whole line**.(use `^` an
 
 ### Work with default `cmd-d`: Skipping become easy with persistent-selection
 
-![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-7.gif)
-
-`cmd-d` is mapped to `find-and-replace`:select-next.
+`cmd-d` is mapped to `find-and-replace:select-next`.
 Which select next occurrences of cursor-word one by one.
 `cmd-k cmd-d` skips current occurrence then select next, which is good to skip **one** occurrence, but not good when you want skip more.
 
-Using `persistent-selection` this become very easy.
+![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-7.gif)
+
+Using `persistent-selection`, skipping words become very easy.
 
 ```
 1st line text text
