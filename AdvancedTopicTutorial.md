@@ -35,7 +35,7 @@
     - [Preset occurrence by pattern match using `/`.](#preset-occurrence-by-pattern-match-using-)
   - [Practical](#practical)
     - [Rename function parameters in bulk in refactoring,](#rename-function-parameters-in-bulk-in-refactoring)
-    - [Change the method of receiver in-bulk when move some set of logic into one method.](#change-the-method-of-receiver-in-bulk-when-move-some-set-of-logic-into-one-method)
+    - [Change the explicit receiver to `this` in bulk when moving some set of logic into one method.](#change-the-explicit-receiver-to-this-in-bulk-when-moving-some-set-of-logic-into-one-method)
     - [Remove whole line.](#remove-whole-line)
     - [Work with default `cmd-d`: Skipping become easy with persistent-selection](#work-with-default-cmd-d-skipping-become-easy-with-persistent-selection)
 
@@ -465,7 +465,7 @@ This text have 3 instance of 'text' in the whole text
   - `I f` or `I a f` to insert start-of-each occurrence, which is useful when you want to prefix it.
   - `A f` or `A a f` to insert start-of-each occurrence, which is useful when you want to suffix it.
 
-### Change the method of receiver in-bulk when move some set of logic into one method.
+### Change the explicit receiver to `this` in bulk when moving some set of logic into one method.
 
 When you want to consolidate some messy code which always calling similar set of method in sequence, that mean you move some code into object's method.  
 Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.getMarker(xxx)` in sequence to `Mutation` class's method to consolidate logic.
@@ -496,7 +496,7 @@ The point is **2nd** step, use regex pattern to match **whole line**.(use `^` an
 Which select next occurrences of cursor-word one by one.
 `cmd-k cmd-d` skips current occurrence then select next, which is good to skip **one** occurrence, but not good when you want skip more.
 
-![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-7.gif)
+![](https://raw.githubusercontent.com/t9md/t9md/7997269a82e3f55ed4719790595dc70b6d4c1749/img/vim-mode-plus/advanced-tutorial/example-motion-7.gif)
 
 Using `persistent-selection`, skipping words become very easy.
 
