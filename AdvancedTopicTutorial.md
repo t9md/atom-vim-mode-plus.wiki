@@ -111,7 +111,7 @@ DONE. much much better.
 
 You can do it better by not using `visual-mode`  
 
-What't the benefit?  
+What's the benefit?  
 You don't have to type `v` or `V` to start `visual-mode`, saved one keystroke.  
 You edit more **declaratively** than **imperatively**.  
 Instead of saying "select then mutate this selection", you can say "mutate this target".  
@@ -141,13 +141,13 @@ Here `o` operator-modifier comes in play!
 
 DONE. What happened?  
 The `o` is operator-modifier, which modify operator's behavior.  
-The effect of `o` is it **re-select** keyword under-cursor from target area(1st paragraph in this case) under the hood.  
-When you use operator with `occurrence`, it easier to undersand by thinking in following way.  
-Instead of saying "Do operation on this target", you can say "Apply this operator to this target".  
+The effect of `o` is it **re-selects** the keyword under-cursor from target area(1st paragraph in this case) under the hood.  
+When you use operator with `occurrence`, it's easier to understand by thinking in the following way.  
+Instead of saying "Do this operation on this target", you can say "Apply this operator to this target".  
 In this example case "Apply change operator to this paragraph" instead of saying "Change this paragraph"
-When `occurrence` is involved, the sentence become "Apply change operator to ocurrences in this paragraph"  
+When `occurrence` is involved, the sentence become "Apply change operator to occurrences in this paragraph"  
 
-And off course you can repeat same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
+And off course you can repeat the same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
 
 ## 6. Use preset-occurrence
 
@@ -165,70 +165,70 @@ Instead of typing `o` in the middle of operation, you can **pre-set** occurrence
 4. `c i p` or `c p`
 5. Type `abc` then `escape`
 
-DONE. Since you **pre-set** occurrence keyword, your operator is applied to `text` and `line` keywrod.  
-The benefit is that you can choose operator after you decided occurrence keywrod.  
+DONE. Since you **pre-set** the occurrence keyword, your operator is applied to the `text` and the `line` keywords.
+The benefit is that you can choose the operator after you have already decided the occurrence keyword.  
 
 ## 7. Use persistent-selection
 
 New requirement.  
-You want replace `line` and `text` in 1st paragraph and 2nd paragraph.  
-But you want to exclude 2nd line of 2nd pargraph, so you can not use `.` repeat power!!  
+You want to replace `line` and `text` in the 1st and 2nd paragraphs.  
+But you want to exclude 2nd line of 2nd paragraph, so you can not use `.` repeat power!!  
 In this case, `persistent-selection` helps you.  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-7.gif)
 
 1. Create `preset-occurrence` for `text` and `line` keyword by `g o`.
-2. `v i p` to select 1st pargraph then `enter`. Real selection become `persistent-selection`
-3. Move to first line of 2nd pargraph.
-4. `V enter` to make selection persist.
-5. Move to 3rd line of 2nd paragaph(Yes! you skipped 2nd line of paragraph-2).
+2. `v i p` to select the 1st paragraph then `enter`. The real selection becomes `persistent-selection`
+3. Move to the first line of the 2nd paragraph.
+4. `V enter` to make the selection persist.
+5. Move to the 3rd line of the 2nd paragraph (Yes! you skipped 2nd line of paragraph-2).
 6. `V j` to select 3rd and 4th line of paragraph-2
-7. `c` to change `preset-occurrence` keywrod within selection(which includes `persistent-selection`).
+7. `c` to change `preset-occurrence` keyword within selection (which includes `persistent-selection`).
 8. Type `abc`.
 
 DONE. Well DONE.  
-You're now super Vimmer!!  
+You're now a super Vimmer!!  
 
 - The Operator is verb of operation.  
 - The TextObject is object of operation.
 - Operation is sentence in text editing in Vim.
 
-Do practice with different verb(Operator) and different object(Motion or TextObject)!!  
-Train your finger, muscle memory untill you can type without thinking, untill you can transform text with minimum keystroke!!.  
+Do practice with different verb (Operator) and different object (Motion or TextObject)!!  
+Train your finger, muscle memory until you can type without thinking, until you can transform text with minimum keystroke!!.  
 
 To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
 
 # Core concept of Vim: Two important role in editing.
 
-To understand advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty.  
-You must understand very basic conept which consists the-editing-in-the-vim-world.  
-So please be patient to read following short conceptual explanation.  
+In order to understand an advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty, 
+you must understand the very basic concept which consists of editing-in-the-vim-world.  
+So please patiently and carefully read the following short conceptual explanation.  
 
-In Vim editing, there is two very important key roles which composes whole your editing.
-That two key roles are Operator and Target.
+In Vim editing, there are two very important key roles which compose your whole editing experience.
+The two key roles are Operator and Target.
 
-- Operator: Specify what to **do**. The verb. The verbe requiring object.
-- Target: Specify **where, which** to do. target of operator. The object for verb.
+- Operator: Specify what to **do**. The verb. The verb which requires an object.
+- Target: Specify **where, which** to do. The target of the operator. The object for the verb.
 
-So whole Vim editing is continuously telling vim to "Do what to which target".
+So all of Vim editing is continuously telling vim to "Do what to which target".
 
 - Do what is expressed by Operator
 - Which target is expressed by Motion or TextObject
 
-## Operator demands target to which area operator operates on
+## Operator demands target to specify on which area the operator operates
 
-- Operator require target
-- If operator could not get satisfied with target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
-- Some operator is pre-targeted so it don't have to get target from user(won't enter `operator-pending`. e.g `D` is pre-targeted with `$` motion. so `D` is short hand of `d $`.
-- Pre-targeted operator is good for less keystrokes but bad for flexibility, since it doesn't allow you to specify arbitrary target you want to mutate.
+- An operator require a target
+- If an operator does not have a satisfactory target, it enter `operator-pending` mode to get target from user. In other words, `operator-pending` mode is `target-waiting` mode.
+- Some operators are pre-targeted so they don't have to get the target from user (it won't enter `operator-pending`. e.g `D` is pre-targeted with `$` motion. so `D` is short hand for `d $`.
+- Pre-targeted operators are good for less keystrokes but bad for flexibility, since they don't allow you to specify an arbitrary target you want to mutate.
 
-## What a target is?
+## What is a target?
 
-- Target is range of text determined by `Motion` or `TextObject`.
-- `TextObject` defines target **range**(`start` and `end` position).
-- `Motion` is essentially used to move cursor, so it only define final-target-position(destination to move).
-- When `Motion` is used as **target**, current-cursor-position(`here`) is used as `start`, you can think motion-as-target like text-object which range is from here-to-destination.
-- `visual-mode` is special, When you type operator in `visual-mode`, it immediately mutate `current-selection`, In other words all operator used in `visual-mode` is pre-targeted(preset-target) to `current-selection`.
+- A target is a range of text determined by `Motion` or `TextObject`.
+- `TextObject` defines target **range** (`start` and `end` position).
+- `Motion` is essentially used to move cursor, so it only define final-target-position (destination to move).
+- When `Motion` is used as **target**, current-cursor-position (`here`) is used as `start`; you can think motion-as-target like text-object with a range which extends from here-to-destination.
+- `visual-mode` is special. When you type an operator in `visual-mode`, it immediately mutate `current-selection`, In other words all operators used in `visual-mode` are pre-targeted (preset-target) to `current-selection`.
 
 # Operator modifier
 
