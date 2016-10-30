@@ -4,7 +4,7 @@
   - [1. You know visual-mode](#1-you-know-visual-mode)
   - [2. Use TextObject](#2-use-textobject)
   - [3. Use better Operator](#3-use-better-operator)
-  - [4. Combine opertor with text-object](#4-combine-opertor-with-text-object)
+  - [4. Combine operator with text-object](#4-combine-opertor-with-text-object)
   - [5. Modify operator's behavior by `o` to make it operate on occurrence](#5-modify-operators-behavior-by-o-to-make-it-operate-on-occurrence)
   - [6. Use preset-occurrence](#6-use-preset-occurrence)
   - [7. Use persistent-selection](#7-use-persistent-selection)
