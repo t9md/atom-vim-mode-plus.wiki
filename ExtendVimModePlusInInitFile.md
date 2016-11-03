@@ -6,6 +6,7 @@
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
   - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
+  - [[Advanced] DeleteWithBackholeRegister](#advanced-deletewithbackholeregister)
 
 <!-- TOC END -->
 
@@ -186,4 +187,30 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
    # This require understanding existing implementation and not recommended since it affects
    # all the motions which inherits this class(in this case ctrl-b, ctrl-u, ctrl-d).
   Base.getClass('ScrollFullScreenDown')::moveCursor = ->
+```
+
+## [Advanced] DeleteWithBackholeRegister
+
+* init.coffee
+```coffeescript
+consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
+  {Base, getEditorState, observeVimStates} = service
+
+  Delete = Base.getClass('Delete')
+  class DeleteWithBackholeRegister extends Delete
+    @commandPrefix: 'vim-mode-plus-user'
+    @registerCommand()
+    execute: ->
+      @vimState.register.name = "_"
+      super
+```
+
+* keymap.cson
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  '\\ d': 'vim-mode-plus-user:delete-with-backhole-register'
+
+'atom-text-editor.vim-mode-plus.delete-with-backhole-register-pending':
+  'd': 'vim-mode-plus-user:delete-with-backhole-register'
 ```
