@@ -194,7 +194,7 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
 * init.coffee
 ```coffeescript
 consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
-  {Base, getEditorState, observeVimStates} = service
+  {Base} = service
 
   Delete = Base.getClass('Delete')
   class DeleteWithBackholeRegister extends Delete
@@ -212,5 +212,5 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
   '\\ d': 'vim-mode-plus-user:delete-with-backhole-register'
 
 'atom-text-editor.vim-mode-plus.delete-with-backhole-register-pending':
-  'd': 'vim-mode-plus-user:delete-with-backhole-register'
+  'd': 'vim-mode-plus-user:delete-with-backhole-register' # to support `\ d d`.
 ```
