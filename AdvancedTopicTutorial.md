@@ -200,7 +200,7 @@ To compliment your understanding, I strongly recommend you to read [operator, th
 
 # Core concept of Vim: Two important role in editing.
 
-In order to understand an advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty, 
+In order to understand an advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty,
 you must understand the very basic concept which consists of editing-in-the-vim-world.  
 So please patiently and carefully read the following short conceptual explanation.  
 
@@ -237,16 +237,16 @@ Following text illustrate where or when you have to type `operator-modifier`.
 
 ```
 # delete from-here-to-next-row in linewise
-d  j
- ^ here
+d   j
+  ^ here
 
 # delete from here-to-next-word in characterwise
-d  w
- ^ here
+d   w
+  ^ here
 
 # change inner-paragraph mutate whole paragraph
-c i p
- ^ here
+c   i p
+  ^ here
 ```
 
 In vmp, currently three operator-modifiers are available.(`ctrl-v` modifier is not yet supported.)
