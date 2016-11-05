@@ -14,16 +14,16 @@
 
 <!-- TOC END -->
 
-This document quickly introduce notable vim-mode-plus's features which tend to being unnoticed.
+This document quickly introduces notable vim-mode-plus's features which tend to be unnoticed.
 
-# Pure Vim move cursor as an side effect of oprator, vim-mode-plus don't.
+# Pure Vim moves the cursor as a side effect of operator, vim-mode-plus doesn't.
 
-In pure Vim, each time an operator finished, cursor is moved to start of target..
-I wanted to change this behavior, I wanted cursor position remains **unchanged** after operator finished.  
+In pure Vim, each time an operator finished, cursor is moved to start of target.
+I wanted to change this behavior, I wanted the cursor position to remain **unchanged** after the operator finished.  
 
 In pure-Vim
 - After you `yank`, cursor position is set at start position of target.
-- So `y i p` move cursor to start position of paragraph. `y` in visual-mode move cursor to start position of visual area.
+- So `y i p` moves cursor to start position of paragraph. `y` in visual-mode moves cursor to start position of visual area.
 - After you `d d`, your cursor position is set at start of non-empty-char of next line of deleted line.
 - Like this way, basically when you execute some operator, cursor position *automatically* moved.
 
@@ -37,19 +37,19 @@ The one good effects of moving cursor to start of target area after operation fi
 Without moving cursor, user have less confident whether their keystroke is handled or not.  
 
 So vim-mode-plus adds `flashOnOperate` configuration, which is enabled by default.  
-This feature add short-time-blinking-hihglight to the target range of opeator.
-For example, `y i p` flashes, `inner-paragraph` in short duration. So user can undersand what area is yanked visually without depending on movement happend as an side effect of operator.  
+This feature adds short-time-blinking-highlight to the target range of operator.
+For example, `y i p` flashes, `inner-paragraph` in short duration. So user can understand what area is yanked visually without depending on movement happened as an side effect of operator.  
 
-# Maiximize curent pane
+# Maximize current pane
 
-- `vim-mode-plus:maximize-pane`: `cmd-enter` in macOS. Other os have no default keymap.
+- `vim-mode-plus:maximize-pane`: `cmd-enter` in macOS. Other OS have no default keymap.
 
 # IncrementalSearch
 
-- Enable it from setting-view. The `/` and `?` become incremental-seach.
+- Enable it from setting-view. The `/` and `?` become incremental-search.
 - `tab`, `shift-tab` allow you visit matching keyword without confirming.
 - `ctrl-r ctrl-w` to insert cursor-word to search-input.
-- Your input is treated as reglar expression. By starting space(` `), you can match input as-is(no regex match).
+- Your input is treated as regular expression. By starting space(` `), you can match input as-is(no regex match).
 - Following special feature relating to [[OccurrenceModifier]] is available.
   - `ctrl-cmd-c`: change matching pattern in-bulk.
   - `cmd-d`: select matching keyword at once.
@@ -58,12 +58,12 @@ For example, `y i p` flashes, `inner-paragraph` in short duration. So user can u
 # Smooth Scroll for scroll motion
 
 - Enable it from setting-view.
-- Can enable/disbable for full-scroll(`ctrl-f`, `ctrl-b`) or half-scroll(`ctrl-d`, `ctrl-u`) independently.
+- Can enable/disable for full-scroll(`ctrl-f`, `ctrl-b`) or half-scroll(`ctrl-d`, `ctrl-u`) independently.
 
 # Per operation granular keymap scope
 
-- When some opeation is waiting for user input, typically in `operator-pending`.
-- You can have specific keymap only effective in this condition(specific operator is waitiing for user input).
+- When some operation is waiting for user input, typically in `operator-pending`.
+- You can have specific keymap only effective in this condition(specific operator is waiting for user input).
 - If using general `operator-pending` scope conflicts other keymap, use this granular, narrower scope.
 
 ```coffeescript
@@ -72,7 +72,7 @@ For example, `y i p` flashes, `inner-paragraph` in short duration. So user can u
   'p': 'vim-mode-plus:inner-paragraph'
   '/': 'vim-mode-plus:inner-comment'
 
-# So that Ican toggle comment for paragpraph by `g / /`
+# So that Ican toggle comment for paragraph by `g / /`
 'atom-text-editor.vim-mode-plus.toggle-line-comments-pending':
   '/': 'vim-mode-plus:inner-paragraph'
 ```
@@ -82,19 +82,19 @@ For example, `y i p` flashes, `inner-paragraph` in short duration. So user can u
 - `I`: Start insert at start of selection.
 - `A`: Start inset at end of selection.
 
-You know this behavior well as visual-blockwise mode spefic key in puer Vim.  
+You know this behavior well as visual-blockwise mode specific key in pure Vim.  
 In vmp, you can use `I` and `A` in all visual-mode's submode(`characterwise`, `linewise` and `blockwise`).  
 This is useful especially with `cmd-d`(`find-and-replace:select-next`) combination.   
 `cmd-d` to select multiple instance of keyword, `I` to directly insert at start of selection to add prefix.  
 You don't have to enter `visual-blockwise` just for insert at start of selection. Just `I` or `A` works.  
 
 # Motions
-- MoveUpToEdge, MoveDownToEdge: `[`, `]` is mapped by default(aggerssive decision).
+- MoveUpToEdge, MoveDownToEdge: `[`, `]` is mapped by default (aggressive decision).
 
 # Operator
 
 - `ctrl-a`, `ctrl-x`: To increment/decrement number.
-- `g ctrl-a`, `g ctrl-x`: In `visual-mode`, all number occurrence in visual-area is treated as group and re-number it by incrementing or decrementing from first number. In pure Vim first number is also incremented, but in vim-mode-plus first number is always treated as base number. You can specify count to tell steps of earch incrment. So `3 g ctrl-a` increments 3 on each increment steps.
+- `g ctrl-a`, `g ctrl-x`: In `visual-mode`, all number occurrence in visual-area is treated as group and re-number it by incrementing or decrementing from first number. In pure Vim first number is also incremented, but in vim-mode-plus first number is always treated as base number. You can specify a count to indicate steps of each increment. So `3 g ctrl-a` increments 3 on each increment steps.
 
 ## Operator TransformString
 
@@ -108,21 +108,21 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
   3. `i w`: to target `inner-word`
   4. `inner-word` is transformed to `CamelCase`
 
-- Surround: is bundled. No defult keymap.
+- Surround: is bundled. No default keymap.
 
   - ChangeSurround
   - ChangeSurroundAnyPair: Auto detect pair char. In most case, this is better than `ChangeSurround` which manually specify pair char.
   - DeleteSurround
   - DeleteSurroundAnyPair: Auto detect pair char. In most case, this is better than `DeleteSurround` which manually specify pair char.
 
-- ReplaceWithRegister: No default keymap. but I use very-very frequntly.
+- ReplaceWithRegister: No default keymap. but I use very-very frequently.
   - With combination of preset-occurrence and persistent-selection. You can intuitively replace keyword with text in register.
 - Sort: No default keymap. I map it `g s`
 - Reverse: No default keymap. I map it `g r`
 - ToggleLineComments:
   - `g /` is default keymap.
   - `g / i p` to comment out paragraph.
-  - You can remove comment by `g / i /` regardless of cursor position. The `i /` is comment text-object, which select commentd row only.
+  - You can remove comment by `g / i /` regardless of cursor position. The `i /` is comment text-object, which selects only commented rows.
 
 # TextObject
 
@@ -141,7 +141,7 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
 - By default `persistent-selection` is treated as part of selection.
 - So all operator apply it's mutation to `persistent-selection` if it exists.
 - Use `autoSelectPersistentSelectionOnOperate` config option to disable this.
-- Since Atom's `cmd-d` is not good at skipping multiple instances, making selection peristent by `enter` is easier.
+- Since Atom's `cmd-d` is not good at skipping multiple instances, making selection persistent by `enter` is easier.
 
 # Narrow mode in visual-mode
 
@@ -150,4 +150,4 @@ You don't have to enter `visual-blockwise` just for insert at start of selection
 - `cmd-d`: to select cursor word intersecting selection.
 - `ctrl-cmd-c`: to change cursor-word intersecting selection in-bulk.
 - In `is-narrowed` selection state `g o` add preset-occurrence at cursor position, then user can continue extending visual-area.
-- When selection was not multi-line, it is NOT `is-narrowed`, `g o` add preset-occurrence for keyward which is currently selected.
+- When selection was not multi-line, it is NOT `is-narrowed`, `g o` add preset-occurrence for keyword which is currently selected.
