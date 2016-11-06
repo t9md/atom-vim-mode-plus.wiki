@@ -7,6 +7,8 @@
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
   - [Clear multiple selection when escaped from `insert` mode](#clear-multiple-selection-when-escaped-from-insert-mode)
   - [Escape `insert-mode` when focus lost.](#escape-insert-mode-when-focus-lost)
+  - [Use system-clipboard only when you use `space` as leaderkey](#use-system-clipboard-only-when-you-use-space-as-leaderkey)
+  - [Delete without saving to register.](#delete-without-saving-to-register)
 
 <!-- TOC END -->
 
@@ -162,3 +164,32 @@ Put following snippet in your `init.coffee`.
 atom.commands.add 'atom-text-editor.vim-mode-plus.insert-mode', 'blur', ->
   atom.commands.dispatch(this, 'vim-mode-plus:reset-normal-mode')
 ```
+
+## Use system-clipboard only when you use `space` as leaderkey
+
+From v0.66.0
+- You want `y y` to save unnamed(`"`) register. vim-mode-plus local register not shared by other apps.
+- But when you type `space y y`, save to system-clipboard.
+- Also you want all `y` or `d` behave in same mannter. (`space d d` to save to system-clipboard).
+
+- keymap.cson
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  'space': 'vim-mode-plus:set-register-name-to-*'
+```
+
+## Delete without saving to register.
+
+From v0.66.0
+You can use blackhole register(`_`), so `" _ d d` keystroke delete current line without saving register.  
+But you want shorten `" _` keystoke easy-to-type.
+
+- keymap.cson
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  '\\': 'vim-mode-plus:set-register-name-to-_'
+```
+
+With above keymap.
+- `\ d d` delete current line without updating register.
+- All register suppoted command works in same way.(e.g. `\ C`)
