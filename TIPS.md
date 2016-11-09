@@ -168,6 +168,7 @@ atom.commands.add 'atom-text-editor.vim-mode-plus.insert-mode', 'blur', ->
 ## Use system-clipboard only when you use `space` as leaderkey
 
 From v0.66.0
+
 - You want `y y` to save unnamed(`"`) register. vim-mode-plus local register not shared by other apps.
 - But when you type `space y y`, save to system-clipboard.
 - Also you want all `y` or `d` behave in same mannter. (`space d d` to save to system-clipboard).
@@ -181,6 +182,7 @@ From v0.66.0
 ## Delete without saving to register.
 
 From v0.66.0
+
 You can use blackhole register(`_`), so `" _ d d` keystroke delete current line without saving register.  
 But you want shorten `" _` keystoke easy-to-type.
 
