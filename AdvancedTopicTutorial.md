@@ -8,9 +8,10 @@
   - [5. Modify operator's behavior by `o` to make it operate on occurrence](#5-modify-operators-behavior-by-o-to-make-it-operate-on-occurrence)
   - [6. Use preset-occurrence](#6-use-preset-occurrence)
   - [7. Use persistent-selection](#7-use-persistent-selection)
+  - [8. Extra complex opeation](#8-extra-complex-opeation)
 - [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
-  - [Operator demands target to which area operator operates on](#operator-demands-target-to-which-area-operator-operates-on)
-  - [What a target is?](#what-a-target-is)
+  - [Operator demands target to specify on which area the operator operates](#operator-demands-target-to-specify-on-which-area-the-operator-operates)
+  - [What is a target?](#what-is-a-target)
 - [Operator modifier](#operator-modifier)
   - [example](#example)
 - [Advanced concept](#advanced-concept)
@@ -175,16 +176,14 @@ You want to replace `line` and `text` in the 1st and 2nd paragraphs.
 But you want to exclude 2nd line of 2nd paragraph, so you can not use `.` repeat power!!  
 In this case, `persistent-selection` helps you.  
 
-![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-7.gif)
+![](https://github.com/t9md/t9md/blob/master/img/vim-mode-plus/advanced-tutorial/step-7.gif?raw=true)
 
 1. Create `preset-occurrence` for `text` and `line` keyword by `g o`.
-2. `v i p` to select the 1st paragraph then `enter`. The real selection becomes `persistent-selection`
-3. Move to the first line of the 2nd paragraph.
-4. `V enter` to make the selection persist.
-5. Move to the 3rd line of the 2nd paragraph (Yes! you skipped 2nd line of paragraph-2).
-6. `V j` to select 3rd and 4th line of paragraph-2
-7. `c` to change `preset-occurrence` keyword within selection (which includes `persistent-selection`).
-8. Type `abc`.
+2. `v i p` to select the 1st paragraph then `j j` to extend selection to 1st line of 2nd paragraph.
+3. `enter`. The real selection becomes `persistent-selection`
+4. `V j` to select 3rd and 4th line of paragraph-2
+5. `c` to change `preset-occurrence` keyword within selection (which includes `persistent-selection`).
+6. Type `abc`.
 
 DONE. Well DONE.  
 You're now a super Vimmer!!  
@@ -197,6 +196,27 @@ Do practice with different verb (Operator) and different object (Motion or TextO
 Train your finger, muscle memory until you can type without thinking, until you can transform text with minimum keystroke!!.  
 
 To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
+
+## 8. Extra complex opeation
+
+- Assuming macOS keymaps
+- You need to enable `incrementalSearch` setting.
+
+![](https://raw.githubusercontent.com/t9md/t9md/247b72ce21f5e5e72145b19163c7978e66c2f3cd/img/vim-mode-plus/advanced-tutorial/step-8.gif)
+
+1. Start incremental-search by `/`.
+2. Input `.*plus:` in the search field、confirm higlight(this is the target you will `change`).
+3. `ctrl-cmd-c` (`change` against matches of search). vmp state enter `operator-pending` mode, so you have to tell a target of operator.
+4. `i e` (`inner-entire`), to specify whole buffer as a target.
+5. You are now in `insert-mode` with multiple-cursors on each line. `ctrl-e` to move to EOL then `ctrl-h` to remove trailing single quotes `'`.
+6. `escape` to return to `normal-mode`. You have still multiple cursors.
+7. `g C i W`. Applying `g C` (`pascal-case`) to `i W` (`inner-whole-word`). A `dash-case` were transformed to a `DashCase`.
+8. `g g` to move to top of buffer. `g s G`. to `sort` (`g s`) from here-to-bottom-of-buffer (`G`).
+9. `d i p` removes consolidated(by sorting) blank rows.
+
+It seems to be complex procedure, but it's matter of how much your finger is trained.  
+It's same as swing practice in baseball, same as piano fingering, same as kata in karate.  
+Just train, let's train your finger muscle!!
 
 # Core concept of Vim: Two important role in editing.
 
