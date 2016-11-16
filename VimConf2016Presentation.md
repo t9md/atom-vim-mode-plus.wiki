@@ -99,17 +99,13 @@ Mutating text with **operator** and **target** by telling vim to **"do what on w
 
 ### Motion is complete?
 
-<img alt="Photo_04-11-2016__4_15_25_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/b1645553-8fe7-b3d2-8540-29e17b973422.png">
-<img alt="Photo_04-11-2016__4_15_25_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/492a5fd3-03dd-0c85-9168-4e1d994dcc12.png">
-<img alt="Photo_04-11-2016__4_15_25_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/27324a88-fe0e-6da0-952a-023c7944f00c.png">
+![](https://raw.githubusercontent.com/t9md/t9md/774ddd130482df1adc7f8945bdf551bdba918f93/img/vim-mode-plus/vimconf2016/motion.jpg)
 
 ---
 
 ### Operator is complete?
 
-<img alt="Photo_04-11-2016__4_15_37_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/4209d108-cae7-34e0-d0df-93d9f2b00863.png">
-<img alt="Photo_04-11-2016__4_15_37_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/46c68e8d-0811-5177-a56e-428dbcc1b34c.png">
-<img alt="Photo_04-11-2016__4_15_37_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/a63a6ffd-53a2-5229-7aaa-476e792d19af.png">
+![](https://raw.githubusercontent.com/t9md/t9md/774ddd130482df1adc7f8945bdf551bdba918f93/img/vim-mode-plus/vimconf2016/operator.jpg)
 
 ```coffeescript
 class DeleteToLastCharacterOfLine extends Delete
