@@ -2,6 +2,7 @@
 
 - [[AdvancedTopicTutorial]]
 - [[YouDontKnowVimModePlus]]
+- [[VimConf2016Presentation]]
 - [[TIPS]]
 - [[IssueReport]]
 

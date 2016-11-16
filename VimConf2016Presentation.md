@@ -1,7 +1,7 @@
 - This is a my presentation slide on [VimConf 2016](http://vimconf.vim-jp.org/2016/) held in Japan at 2016.11.05.  
 - You can see same presentation with slide format via [qiita](http://qiita.com/t9md/items/0bc7eaff726d099943eb).
 - If you can understand Japanese language, presentation recording is on [youtube](https://www.youtube.com/watch?v=doPtasuBuTk&list=PLx8bw5NQypsnfmOxeMIXdPVFFF-G4fXE2&index=6).
-- One of the presenter and great pure Vim plugin creator @haya14busa wrote a [report](https://medium.com/@haya14busa/report-of-vimconf2016-an-international-conference-for-vim-f99925893322#.b37v0kjln) on medium.
+- One of the presenter and great pure Vim plugin creator [@haya14busa](https://github.com/haya14busa) wrote a [report](https://medium.com/@haya14busa/report-of-vimconf2016-an-international-conference-for-vim-f99925893322#.b37v0kjln) on medium.
 
 ---
 
