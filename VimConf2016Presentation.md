@@ -127,7 +127,7 @@ class DeleteToLastCharacterOfLine extends Delete
 
 #### execute operation when it's complete!
 
-![](https://qiita-image-store.s3.amazonaws.com/0/30758/8f0bd765-7a36-3f4a-37c7-b5b6c00e79f8.png)
+![](https://github.com/t9md/t9md/blob/3907dfc07187b7fc7d227a240055bb149a047df6/img/vim-mode-plus/vimconf2016/opstack.png?raw=true)
 
 ### OperationStack code
 
