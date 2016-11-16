@@ -127,7 +127,7 @@ class DeleteToLastCharacterOfLine extends Delete
 
 #### execute operation when it's complete!
 
-<img alt="Photo_04-11-2016__4_18_44_jpg.png" src="https://qiita-image-store.s3.amazonaws.com/0/30758/8f0bd765-7a36-3f4a-37c7-b5b6c00e79f8.png">
+![](https://qiita-image-store.s3.amazonaws.com/0/30758/8f0bd765-7a36-3f4a-37c7-b5b6c00e79f8.png)
 
 ### OperationStack code
 
