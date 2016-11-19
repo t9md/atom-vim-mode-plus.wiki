@@ -11,7 +11,7 @@
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
 - [Other package](#other-package)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
-    - [project-find-from-search by t9md :rotating_light: [DEPRECATED] :rotating_light:](#project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
+    - [project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
     - [narrow by t9md](#narrow-by-t9md)
 
 <!-- TOC END -->
