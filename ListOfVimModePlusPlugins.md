@@ -11,7 +11,7 @@
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
 - [Other package](#other-package)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
-    - [project-find-from-search by t9md](#project-find-from-search-by-t9md)
+    - [project-find-from-search by t9md [DEPRECATED]](#project-find-from-search-by-t9md-deprecated)
     - [narrow by t9md](#narrow-by-t9md)
 
 <!-- TOC END -->
@@ -64,8 +64,9 @@ This is operator to highlight keyword specified as operator target.
 
 ### [vim-mode-plus-ex-mode](https://atom.io/packages/vim-mode-plus-ex-mode) by t9md
 
-### [project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md
+### [project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md :rotating_light: [DEPRECATED] :rotating_light:
 
+**Merged to vim-mode-plus's core from vim-mode-plus v0.68.0**
 Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
 
 ### [narrow](https://atom.io/packages/narrow) by t9md
