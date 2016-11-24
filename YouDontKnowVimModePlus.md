@@ -4,7 +4,7 @@
 - [IncrementalSearch](#incrementalsearch)
 - [Smooth Scroll for scroll motion](#smooth-scroll-for-scroll-motion)
 - [Per operation granular keymap scope](#per-operation-granular-keymap-scope)
-- [`I` and `A` is available in all visual mode. vim-niceblock like feature](#i-and-a-is-available-in-all-visual-mode-vim-niceblock-like-feature)
+- [making `I` and `A` is available in all visual mode](#making-i-and-a-is-available-in-all-visual-mode)
     - [`g I`](#g-i)
     - [`I`](#i)
     - [`A`](#a)
@@ -80,7 +80,7 @@ For example, `y i p` flashes, `inner-paragraph` in short duration. So user can u
   '/': 'vim-mode-plus:inner-paragraph'
 ```
 
-# `I` and `A` is available in all visual mode. vim-niceblock like feature
+# making `I` and `A` is available in all visual mode
 
 vmp bundled great [vim-niceblock](https://github.com/kana/vim-niceblock) like feature.
 Not fully compatible with vim-niceblock though, I intentionally choose current vmp's behavior.
