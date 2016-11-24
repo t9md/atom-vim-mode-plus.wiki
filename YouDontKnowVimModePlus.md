@@ -1,10 +1,13 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
-- [Pure Vim move cursor as an side effect of oprator, vim-mode-plus don't.](#pure-vim-move-cursor-as-an-side-effect-of-oprator-vim-mode-plus-dont)
-- [Maiximize curent pane](#maiximize-curent-pane)
+- [Pure Vim moves the cursor as a side effect of operator, vim-mode-plus doesn't.](#pure-vim-moves-the-cursor-as-a-side-effect-of-operator-vim-mode-plus-doesnt)
+- [Maximize current pane](#maximize-current-pane)
 - [IncrementalSearch](#incrementalsearch)
 - [Smooth Scroll for scroll motion](#smooth-scroll-for-scroll-motion)
 - [Per operation granular keymap scope](#per-operation-granular-keymap-scope)
-- [`I` and `A` is available in all visual mode.](#i-and-a-is-available-in-all-visual-mode)
+- [`I` and `A` is available in all visual mode. vim-niceblock like feature](#i-and-a-is-available-in-all-visual-mode-vim-niceblock-like-feature)
+    - [`g I`](#g-i)
+    - [`I`](#i)
+    - [`A`](#a)
 - [Motions](#motions)
 - [Operator](#operator)
   - [Operator TransformString](#operator-transformstring)
@@ -77,16 +80,50 @@ For example, `y i p` flashes, `inner-paragraph` in short duration. So user can u
   '/': 'vim-mode-plus:inner-paragraph'
 ```
 
-# `I` and `A` is available in all visual mode.
+# `I` and `A` is available in all visual mode. vim-niceblock like feature
 
-- `I`: Start insert at start of selection.
-- `A`: Start inset at end of selection.
+vmp bundled great [vim-niceblock](https://github.com/kana/vim-niceblock) like feature.
+Not fully compatible with vim-niceblock though, I intentionally choose current vmp's behavior.
 
-You know this behavior well as visual-blockwise mode specific key in pure Vim.  
-In vmp, you can use `I` and `A` in all visual-mode's submode(`characterwise`, `linewise` and `blockwise`).  
-This is useful especially with `cmd-d`(`find-and-replace:select-next`) combination.   
-`cmd-d` to select multiple instance of keyword, `I` to directly insert at start of selection to add prefix.  
-You don't have to enter `visual-blockwise` just for insert at start of selection. Just `I` or `A` works.  
+In visual-block mode(`vB`), `I` and `A` is already useful you know.  
+Why not making `I` and `A` in other visual-mode(`vC`, `vL`) also useful.  
+So this enhancement change behavior of `g I`, `I`, `A` in mode `vC`, `vL`.  
+
+### `g I`
+
+Insert at first column in all mode.
+
+| mode | action                              |
+|:-----|:------------------------------------|
+| `n`  | first column of cursor line         |
+| `vC` | first column of each selected lines (cursor multiplied) |
+| `vL` | first column of each selected lines (cursor multiplied) |
+| `vB` | first column of each selected lines |
+
+### `I`
+
+Insert at first-character-of-line(FCOL) in `n` and `vL`.
+Insert at start-of-selection-column in `vC` and `vB`.
+
+| mode | action                                                          |
+|:-----|:----------------------------------------------------------------|
+| `n`  | insert-at-FCOL of cursor line                                   |
+| `vL` | insert-at-FCOL for each selected lines (cursor multiplied)      |
+| `vC` | Shorthand of `ctrl-v I`(`vB` in this table) (cursor multiplied) |
+| `vB` | insert-at-start-of-selection-column for each selected lines     |
+
+### `A`
+
+Insert at EOL in `n` and `vL`.
+Insert at end-of-selection-column in `vC` and `vB`.
+
+| mode | action                                                          |
+|:-----|:----------------------------------------------------------------|
+| `n`  | insert-at-EOL of cursor line                                    |
+| `vL` | insert-at-EOL for each selected lines (cursor multiplied)       |
+| `vC` | Shorthand of `ctrl-v A`(`vB` in this table) (cursor multiplied) |
+| `vB` | insert-at-end-of-selection-column for each selected lines       |
+
 
 # Motions
 - MoveUpToEdge, MoveDownToEdge: `[`, `]` is mapped by default (aggressive decision).
