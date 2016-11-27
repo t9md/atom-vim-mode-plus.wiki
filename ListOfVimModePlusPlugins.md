@@ -9,6 +9,7 @@
     - [replace-with-execution by t9md](#replace-with-execution-by-t9md)
     - [move-selected-text by t9md](#move-selected-text-by-t9md)
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
+    - [exchange by dillonkearns](#exchange-by-dillonkearns)
 - [Other package](#other-package)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
     - [project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
@@ -60,7 +61,7 @@ This package is not vmp specific, it can create multiple persisted highlight.
 This package includes `vim-mode-plus-user:quick-highlight` commands.  
 This is operator to highlight keyword specified as operator target.  
 
-[exchange](https://github.com/dillonkearns/atom-vim-mode-plus-exchange) by dillonkearns
+### [exchange](https://github.com/dillonkearns/atom-vim-mode-plus-exchange) by dillonkearns
 
 Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com/tommcdo/vim-exchange).
 
