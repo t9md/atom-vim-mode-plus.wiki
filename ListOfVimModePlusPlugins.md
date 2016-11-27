@@ -60,6 +60,10 @@ This package is not vmp specific, it can create multiple persisted highlight.
 This package includes `vim-mode-plus-user:quick-highlight` commands.  
 This is operator to highlight keyword specified as operator target.  
 
+[exchange](https://github.com/dillonkearns/atom-vim-mode-plus-exchange) by dillonkearns
+
+Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com/tommcdo/vim-exchange).
+
 # Other package
 
 ### [vim-mode-plus-ex-mode](https://atom.io/packages/vim-mode-plus-ex-mode) by t9md
