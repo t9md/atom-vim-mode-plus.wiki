@@ -6,7 +6,6 @@
   - [How can I use `ctrl-w` to close pane?](#how-can-i-use-ctrl-w-to-close-pane)
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
   - [Clear multiple selection when escaped from `insert` mode](#clear-multiple-selection-when-escaped-from-insert-mode)
-  - [Escape `insert-mode` when focus lost.](#escape-insert-mode-when-focus-lost)
   - [Use system-clipboard only when you use `space` as leaderkey](#use-system-clipboard-only-when-you-use-space-as-leaderkey)
   - [Delete without saving to register.](#delete-without-saving-to-register)
 
@@ -152,17 +151,6 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
     vimState.modeManager.onDidDeactivateMode ({mode}) ->
       if mode is 'insert'
         vimState.editor.clearSelections()
-```
-
-## Escape `insert-mode` when focus lost.
-
-*Requirement: v0.53.0 and later*
-
-Put following snippet in your `init.coffee`.  
-
-```coffeescript
-atom.commands.add 'atom-text-editor.vim-mode-plus.insert-mode', 'blur', ->
-  atom.commands.dispatch(this, 'vim-mode-plus:reset-normal-mode')
 ```
 
 ## Use system-clipboard only when you use `space` as leaderkey
