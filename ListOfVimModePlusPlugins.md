@@ -69,7 +69,7 @@ Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com
 
 ### [vim-mode-plus-duplicate](https://atom.io/packages/vim-mode-plus-duplicate) by dillonkearns
 
-Duplicate text selected by a motion or text-object. 
+Duplicate text selected by a motion or text-object.  
 
 # Other package
 
@@ -77,7 +77,7 @@ Duplicate text selected by a motion or text-object.
 
 ### [project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md :rotating_light: DEPRECATED :rotating_light:
 
-**Merged to vim-mode-plus's core from vim-mode-plus v0.68.0**
+**Merged to vim-mode-plus's core from vim-mode-plus v0.68.0**  
 Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
 
 ### [narrow](https://atom.io/packages/narrow) by t9md
