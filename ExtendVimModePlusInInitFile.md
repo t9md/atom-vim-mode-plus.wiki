@@ -3,6 +3,7 @@
 - [Examples](#examples)
   - [[Simple] moveUp/moveDown motion](#simple-moveupmovedown-motion)
   - [[Basic] InsertSpaces operator which insert specified count of spaces](#basic-insertspaces-operator-which-insert-specified-count-of-spaces)
+  - [[Basic] 5 lines moveUp/moveDown motion](#basic-5-lines-moveupmovedown-motion)
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
   - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
@@ -85,6 +86,34 @@ class InsertSpaces extends Base.getClass('Operator')
 # Description
 #   keystroke '3 g space' insert three spaces at cursor position
 #   multi-selection support, can repeat by `.`
+```
+
+## [Basic] 5 lines moveUp/moveDown motion
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  'J': 'vim-mode-plus-user:move-five-lines-down'
+  'K': 'vim-mode-plus-user:move-five-lines-up'
+```
+
+* init.coffee
+
+```coffeescript
+consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
+  {Base} = service
+
+  MoveUp = Base.getClass('MoveUp')
+  MoveDown = Base.getClass('MoveDown')
+
+  class MoveFiveLinesUp extends MoveUp
+    @commandPrefix: 'vim-mode-plus-user'
+    @registerCommand()
+    defaultCount: 5
+
+  class MoveFiveLinesDown extends MoveDown
+    @commandPrefix: 'vim-mode-plus-user'
+    @registerCommand()
+    defaultCount: 5
 ```
 
 ## [Advanced] move-up(down)-to-same-indent
