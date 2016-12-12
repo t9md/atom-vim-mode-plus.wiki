@@ -19,6 +19,8 @@ I'll explain here HOW-TO.
 
 First define following function in your `init.coffee`
 
+- init.coffee
+
 ```coffeescript
 # init.coffee
 # -------------------------
@@ -41,14 +43,6 @@ When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is 
 So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
 All the rest you have to do is set keymap for those commands.  
 
-* keymap.cson
-
-```coffeescript
-'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  'j': 'vim-mode-plus-user:move-down'
-  'k': 'vim-mode-plus-user:move-up'
-```
-
 * init.coffee
 
 ```coffeescript
@@ -69,7 +63,17 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
 
 ```
 
+* keymap.cson
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  'j': 'vim-mode-plus-user:move-down'
+  'k': 'vim-mode-plus-user:move-up'
+```
+
 ## [Basic] InsertSpaces operator which insert specified count of spaces
+
+- init.coffee
 
 ```coffeescript
 class InsertSpaces extends Base.getClass('Operator')
@@ -89,12 +93,6 @@ class InsertSpaces extends Base.getClass('Operator')
 ```
 
 ## [Basic] 5 lines moveUp/moveDown motion
-
-```coffeescript
-'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  'J': 'vim-mode-plus-user:move-five-lines-down'
-  'K': 'vim-mode-plus-user:move-five-lines-up'
-```
 
 * init.coffee
 
@@ -116,17 +114,17 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
     defaultCount: 5
 ```
 
-## [Advanced] move-up(down)-to-same-indent
-
-MoveUp/MoveDown to row which have same level of indentation.
-
-* keymap.cson
+- keymap.cson
 
 ```coffeescript
 'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  '(': 'vim-mode-plus-user:move-up-to-same-indent'
-  ')': 'vim-mode-plus-user:move-down-to-same-indent'
+  'J': 'vim-mode-plus-user:move-five-lines-down'
+  'K': 'vim-mode-plus-user:move-five-lines-up'
 ```
+
+## [Advanced] move-up(down)-to-same-indent
+
+MoveUp/MoveDown to row which have same level of indentation.
 
 * init.coffee
 
@@ -161,9 +159,20 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
   MoveDownToSameIndent.registerCommand()
 ```
 
+* keymap.cson
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  '(': 'vim-mode-plus-user:move-up-to-same-indent'
+  ')': 'vim-mode-plus-user:move-down-to-same-indent'
+```
+
 ## [Advanced] TransformString by external command
 
 By extending TransformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
+
+
+- init.coffee
 
 ```coffeescript
 consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
@@ -221,6 +230,7 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
 ## [Advanced] DeleteWithBackholeRegister
 
 * init.coffee
+
 ```coffeescript
 consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
   {Base} = service
