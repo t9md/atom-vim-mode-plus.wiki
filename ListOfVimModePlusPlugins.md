@@ -10,10 +10,12 @@
     - [move-selected-text by t9md](#move-selected-text-by-t9md)
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
     - [exchange by dillonkearns](#exchange-by-dillonkearns)
+    - [vim-mode-plus-duplicate by dillonkearns](#vim-mode-plus-duplicate-by-dillonkearns)
 - [Other package](#other-package)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
     - [project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
     - [narrow by t9md](#narrow-by-t9md)
+    - [keymaps-for-surround by t9md](#keymaps-for-surround-by-t9md)
 
 <!-- TOC END -->
 
@@ -65,6 +67,10 @@ This is operator to highlight keyword specified as operator target.
 
 Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com/tommcdo/vim-exchange).
 
+### [vim-mode-plus-duplicate](https://atom.io/packages/vim-mode-plus-duplicate) by dillonkearns
+
+Duplicate text selected by a motion or text-object. 
+
 # Other package
 
 ### [vim-mode-plus-ex-mode](https://atom.io/packages/vim-mode-plus-ex-mode) by t9md
@@ -79,3 +85,8 @@ Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
 It's general purpose package similar to `unite.vim` or `helm-emacs`.  
 It have special integration with vmp.  
 From vmp's search input-ui, directly start `narrow:line` or `narrow:search`.  
+
+### [keymaps-for-surround](https://atom.io/packages/vim-mode-plus-keymaps-for-surround) by t9md
+
+Provides default keymap for surround features.  
+**keymap only**: Core surround features are provided by vmp itself.
