@@ -13,7 +13,7 @@
 
 # Overview
 
-You can extends vim-mode-plus by adding your original Motion/Operator/TextObject.  
+You can extend vim-mode-plus by adding your original Motion/Operator/TextObject.  
 You don't even create Atom package, just adding small code in your `init.coffee` is enough.  
 I'll explain here HOW-TO.  
 
