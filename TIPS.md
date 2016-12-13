@@ -66,7 +66,7 @@ Set following code in your `styles.less` and modify it as you want.
 
 ## Define command for multiple keystroke.
 
-Backgraund:
+Background:
 
 [#265](https://github.com/t9md/atom-vim-mode-plus/issues/265)
 [#266](https://github.com/t9md/atom-vim-mode-plus/issues/266)
