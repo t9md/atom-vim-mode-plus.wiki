@@ -13,7 +13,7 @@
     - [vim-mode-plus-duplicate by dillonkearns](#vim-mode-plus-duplicate-by-dillonkearns)
 - [Other package](#other-package)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
-    - [project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
+    - [vim-mode-plus-project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#vim-mode-plus-project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
     - [narrow by t9md](#narrow-by-t9md)
     - [keymaps-for-surround by t9md](#keymaps-for-surround-by-t9md)
 
@@ -75,7 +75,7 @@ Duplicate text selected by a motion or text-object.
 
 ### [vim-mode-plus-ex-mode](https://atom.io/packages/vim-mode-plus-ex-mode) by t9md
 
-### [project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md :rotating_light: DEPRECATED :rotating_light:
+### [vim-mode-plus-project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md :rotating_light: DEPRECATED :rotating_light:
 
 **Merged to vim-mode-plus's core from vim-mode-plus v0.68.0**  
 Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
