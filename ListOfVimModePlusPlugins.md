@@ -3,13 +3,13 @@
     - [Operations package](#operations-package)
     - [Other package](#other-package)
 - [Operations package](#operations-package)
-    - [move-to-symbols by t9md](#move-to-symbols-by-t9md)
-    - [jasmine-increase-focus by t9md](#jasmine-increase-focus-by-t9md)
-    - [subword-movement by crshd](#subword-movement-by-crshd)
-    - [replace-with-execution by t9md](#replace-with-execution-by-t9md)
-    - [move-selected-text by t9md](#move-selected-text-by-t9md)
+    - [vim-mode-plus-move-to-symbols by t9md](#vim-mode-plus-move-to-symbols-by-t9md)
+    - [vim-mode-plus-jasmine-increase-focus by t9md](#vim-mode-plus-jasmine-increase-focus-by-t9md)
+    - [vim-mode-plus-subword-movement by crshd](#vim-mode-plus-subword-movement-by-crshd)
+    - [vim-mode-plus-replace-with-execution by t9md](#vim-mode-plus-replace-with-execution-by-t9md)
+    - [vim-mode-plus-move-selected-text by t9md](#vim-mode-plus-move-selected-text-by-t9md)
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
-    - [exchange by dillonkearns](#exchange-by-dillonkearns)
+    - [vim-mode-plus-exchange by dillonkearns](#vim-mode-plus-exchange-by-dillonkearns)
     - [vim-mode-plus-duplicate by dillonkearns](#vim-mode-plus-duplicate-by-dillonkearns)
 - [Other package](#other-package)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
@@ -35,24 +35,24 @@ Package not fall into operations package like adding ex-mode support.
 
 # Operations package
 
-### [move-to-symbols](https://atom.io/packages/vim-mode-plus-move-to-symbols) by t9md
+### [vim-mode-plus-move-to-symbols](https://atom.io/packages/vim-mode-plus-move-to-symbols) by t9md
 
 Provide motion to move around symbols provided by bundled symbols-view package.  
 Symbols are where you can move with `cmd-r` command.  
 
-### [jasmine-increase-focus](https://atom.io/packages/vim-mode-plus-jasmine-increase-focus) by t9md
+### [vim-mode-plus-jasmine-increase-focus](https://atom.io/packages/vim-mode-plus-jasmine-increase-focus) by t9md
 
 Provide operator to increase/decrease focus level text of jasmine spec.
 
-### [subword-movement](https://atom.io/packages/vim-mode-plus-subword-movement) by crshd
+### [vim-mode-plus-subword-movement](https://atom.io/packages/vim-mode-plus-subword-movement) by crshd
 
 Provide motion and text-object for subword.
 
-### [replace-with-execution](https://atom.io/packages/vim-mode-plus-replace-with-execution) by t9md
+### [vim-mode-plus-replace-with-execution](https://atom.io/packages/vim-mode-plus-replace-with-execution) by t9md
 
 Replace selected text with the result of stdout of execution.  
 
-### [move-selected-text](https://atom.io/packages/vim-mode-plus-move-selected-text) by t9md
+### [vim-mode-plus-move-selected-text](https://atom.io/packages/vim-mode-plus-move-selected-text) by t9md
 
 Move selected text like object.  
 Feature migration from [vim-textmanip](https://github.com/t9md/vim-textmanip) plugin for pure Vim.  
@@ -63,7 +63,7 @@ This package is not vmp specific, it can create multiple persisted highlight.
 This package includes `vim-mode-plus-user:quick-highlight` commands.  
 This is operator to highlight keyword specified as operator target.  
 
-### [exchange](https://github.com/dillonkearns/atom-vim-mode-plus-exchange) by dillonkearns
+### [vim-mode-plus-exchange](https://atom.io/packages/vim-mode-plus-exchange) by dillonkearns
 
 Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com/tommcdo/vim-exchange).
 
