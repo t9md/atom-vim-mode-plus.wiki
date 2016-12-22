@@ -8,7 +8,7 @@
   - [5. Modify operator's behavior by `o` to make it operate on occurrence](#5-modify-operators-behavior-by-o-to-make-it-operate-on-occurrence)
   - [6. Use preset-occurrence](#6-use-preset-occurrence)
   - [7. Use persistent-selection](#7-use-persistent-selection)
-  - [8. Extra complex opeation](#8-extra-complex-opeation)
+  - [8. Extra complex operation](#8-extra-complex-operation)
 - [Core concept of Vim: Two important role in editing.](#core-concept-of-vim-two-important-role-in-editing)
   - [Operator demands target to specify on which area the operator operates](#operator-demands-target-to-specify-on-which-area-the-operator-operates)
   - [What is a target?](#what-is-a-target)
@@ -197,7 +197,7 @@ Train your finger, muscle memory until you can type without thinking, until you 
 
 To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
 
-## 8. Extra complex opeation
+## 8. Extra complex operation
 
 - Assuming macOS keymaps
 - You need to enable `incrementalSearch` setting.
