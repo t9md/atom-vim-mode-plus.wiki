@@ -13,7 +13,7 @@
 - [[ListOfVimModePlusPlugins]]
 - [atom-vim-mode-plus-plugin-sample](https://github.com/t9md/atom-vim-mode-plus-plugin-sample)
 
-# What command, feature is avaiable in vmp?
+# What command, feature is available in vmp?
 
 - [[Commands]]
 - [[Auto generated intospection report|Operations]]
