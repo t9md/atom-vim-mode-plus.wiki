@@ -2,7 +2,7 @@
 - [kind](#kind)
     - [Operations package](#operations-package)
     - [Other package](#other-package)
-- [Operations package](#operations-package)
+- [Operations package](#operations-package-1)
     - [vim-mode-plus-move-to-symbols by t9md](#vim-mode-plus-move-to-symbols-by-t9md)
     - [vim-mode-plus-jasmine-increase-focus by t9md](#vim-mode-plus-jasmine-increase-focus-by-t9md)
     - [vim-mode-plus-subword-movement by crshd](#vim-mode-plus-subword-movement-by-crshd)
@@ -11,7 +11,7 @@
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
     - [vim-mode-plus-exchange by dillonkearns](#vim-mode-plus-exchange-by-dillonkearns)
     - [vim-mode-plus-duplicate by dillonkearns](#vim-mode-plus-duplicate-by-dillonkearns)
-- [Other package](#other-package)
+- [Other package](#other-package-1)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
     - [vim-mode-plus-project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#vim-mode-plus-project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
     - [narrow by t9md](#narrow-by-t9md)
@@ -45,6 +45,8 @@ Symbols are where you can move with `cmd-r` command.
 Provide operator to increase/decrease focus level text of jasmine spec.
 
 ### [vim-mode-plus-subword-movement](https://atom.io/packages/vim-mode-plus-subword-movement) by crshd
+
+**From vmp v0.77.0 subword is natively supported, so no need to install this pacakge**
 
 Provide motion and text-object for subword.
 
