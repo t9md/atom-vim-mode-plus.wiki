@@ -53,7 +53,7 @@ Set following code in your `styles.less` and modify it as you want.
 
 ```less
 .cursor-line-background(@mode, @color) {
-  atom-text-editor.vim-mode-plus.@{mode}.is-focused::shadow {
+  atom-text-editor.vim-mode-plus.@{mode}.is-focused {
     & .lines .line.cursor-line {
       background-color: @color
     }
