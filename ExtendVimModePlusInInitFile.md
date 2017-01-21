@@ -26,11 +26,14 @@ First define following function in your `init.coffee`
 # -------------------------
 # General service consumer function
 consumeService = (packageName, providerName, fn) ->
-  disposable = atom.packages.onDidActivatePackage (pack) ->
-    if pack.name is packageName
-      service = pack.mainModule[providerName]()
-      fn(service)
-      disposable.dispose()
+  if atom.packages.isPackageActive(packageName)
+    pack = atom.packages.getActivePackage(packageName)
+    fn(pack.mainModule[providerName]())
+  else
+    disposable = atom.packages.onDidActivatePackage (pack) ->
+      if pack.name is packageName
+        disposable.dispose()
+        fn(pack.mainModule[providerName]())
 ```
 
 # Examples
