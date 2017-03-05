@@ -37,6 +37,7 @@ In this document, following abbreviations are used for shortness.
 | `v` <code>⏎</code> | `create-persistent-selection` |  |
 |  | `toggle-persistent-selection` |  |
 | `!i` <code>go</code> | `toggle-preset-occurrence` |  |
+| `!i` <code>gO</code> | `toggle-preset-subword-occurrence` |  |
 | `!i` <code>g\.</code> | `add-preset-occurrence-from-last-occurrence-pattern` |  |
 | `!i` <code>d</code> | `delete` |  |
 | `!i` <code>x</code><br/>`n` <code>x</code> | `delete-right` |  |
@@ -52,7 +53,6 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>g⌃x</code> | `decrement-number` |  |
 | `!i` <code>P</code> | `put-before` |  |
 | `!i` <code>p</code> | `put-after` |  |
-| `!i` <code>m</code> | `mark` |  |
 |  | `add-blank-line-below` |  |
 |  | `add-blank-line-above` |  |
 | `n` <code>i</code> | `activate-insert-mode` |  |
@@ -64,8 +64,8 @@ In this document, following abbreviations are used for shortness.
 | `n` <code>gi</code> | `insert-at-last-insert` |  |
 | `n` <code>O</code> | `insert-above-with-newline` |  |
 | `n` <code>o</code> | `insert-below-with-newline` |  |
-| `.has-occurrence!i` <code>I</code><br/>`%n,v` <code>I</code> | `insert-at-start-of-target` |  |
-| `.has-occurrence!i` <code>A</code><br/>`%n,v` <code>A</code> | `insert-at-end-of-target` |  |
+| `%n,v` <code>I</code> | `insert-at-start-of-target` |  |
+| `%n,v` <code>A</code> | `insert-at-end-of-target` |  |
 |  | `insert-at-start-of-occurrence` |  |
 |  | `insert-at-end-of-occurrence` |  |
 |  | `insert-at-start-of-smart-word` |  |
@@ -83,6 +83,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>gU</code><br/>`o,v` <code>U</code> | `upper-case` | `Hello World` -> `HELLO WORLD` |
 | `!i` <code>gu</code><br/>`o,v` <code>u</code> | `lower-case` | `Hello World` -> `hello world` |
 | `!i` <code>r</code> | `replace` |  |
+| `n` <code>r</code> | `replace-character` |  |
 |  | `split-by-character` |  |
 | `!i` <code>gc</code> | `camel-case` | `hello-world` -> `helloWorld` |
 |  | `snake-case` | `HelloWorld` -> `hello_world` |
@@ -93,6 +94,7 @@ In this document, following abbreviations are used for shortness.
 |  | `decode-uri-component` | `Hello%20World` -> `Hello World` |
 | `!i` <code>g&#124;</code> | `trim-string` | ` hello ` -> `hello` |
 | `!i` <code>gSPC</code> | `compact-spaces` | `  a    b    c` -> `a b c` |
+|  | `remove-leading-white-spaces` | `  a b c` -> `a b c` |
 |  | `convert-to-soft-tab` |  |
 |  | `convert-to-hard-tab` |  |
 |  | `transform-string-by-select-list` | Interactively choose string transformation operator from select-list |
@@ -104,6 +106,7 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code><</code> | `outdent` |  |
 | `!i` <code>=</code> | `auto-indent` |  |
 | `!i` <code>g/</code> | `toggle-line-comments` |  |
+| `!i` <code>gq</code><br/>`o` <code>q</code> | `auto-flow` |  |
 |  | `surround` | Surround target by specified character like `(`, `[`, `"` |
 |  | `surround-word` | Surround **word** |
 |  | `surround-smart-word` | Surround **smart-word** |
@@ -119,8 +122,11 @@ In this document, following abbreviations are used for shortness.
 |  | `join-by-input` | Transform multi-line to single-line by with specified separator character |
 |  | `join-by-input-with-keeping-space` | Join lines without padding space between each line |
 |  | `split-string` | Split single-line into multi-line by splitting specified separator chars |
+|  | `split-string-with-keeping-splitter` | Split single-line into multi-line by splitting specified separator chars |
 |  | `reverse` | Reverse lines(e.g reverse selected three line) |
 |  | `sort` | Sort lines alphabetically |
+|  | `sort-case-insensitively` | Sort lines alphabetically (case insensitive) |
+|  | `sort-by-number` | Sort lines numerically |
 
 ## Motion
 
@@ -129,7 +135,9 @@ In this document, following abbreviations are used for shortness.
 | `!i` <code>h</code><br/>`!i` <code>←</code> | `move-left` |  |
 | `!i` <code>l</code><br/>`!i` <code>SPC</code><br/>`!i` <code>→</code> | `move-right` |  |
 | `!i` <code>k</code><br/>`!i` <code>↑</code> | `move-up` |  |
+|  | `move-up-wrap` |  |
 | `!i` <code>j</code><br/>`!i` <code>↓</code> | `move-down` |  |
+|  | `move-down-wrap` |  |
 | `!i` <code>gk</code> | `move-up-screen` |  |
 | `!i` <code>gj</code> | `move-down-screen` |  |
 | `!i` <code>\[</code> | `move-up-to-edge` | Move cursor up to **edge** char at same-column |
@@ -148,6 +156,9 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-next-smart-word` | Move to next smart word (`/[w-]+/`) word |
 |  | `move-to-previous-smart-word` | Move to previous smart word (`/[w-]+/`) word |
 |  | `move-to-end-of-smart-word` | Move to end of smart word (`/[w-]+/`) word |
+|  | `move-to-next-subword` |  |
+|  | `move-to-previous-subword` |  |
+|  | `move-to-end-of-subword` |  |
 | `!i` <code>\)</code> | `move-to-next-sentence` |  |
 | `!i` <code>\(</code> | `move-to-previous-sentence` |  |
 |  | `move-to-next-sentence-skip-blank-row` |  |
@@ -190,8 +201,8 @@ In this document, following abbreviations are used for shortness.
 |  | `move-to-next-string` | Move to next string(searched by `string.begin` scope) |
 |  | `move-to-previous-number` | Move to previous number(searched by `constant.numeric` scope) |
 |  | `move-to-next-number` | Move to next number(searched by `constant.numeric` scope) |
-| `!i` <code>tab</code> | `move-to-next-occurrence` |  |
-| `!i` <code>tab</code> | `move-to-previous-occurrence` |  |
+| `.has-occurrence!i` <code>tab</code> | `move-to-next-occurrence` |  |
+| `.has-occurrence!i` <code>tab</code> | `move-to-previous-occurrence` |  |
 | `!i` <code>%</code> | `move-to-pair` |  |
 | `!i` <code>/</code> | `search` |  |
 | `!i` <code>?</code> | `search-backwards` |  |
@@ -208,6 +219,8 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>iW</code> | `inner-whole-word` |  |
 |  | `a-smart-word` | A word that consists of alphanumeric chars(`/[A-Za-z0-9_]/`) and hyphen `-` |
 |  | `inner-smart-word` | Currently No diff from `a-smart-word` |
+|  | `a-subword` |  |
+|  | `inner-subword` |  |
 | `o,v` <code>as</code> | `a-any-pair` |  |
 | `o,v` <code>is</code> | `inner-any-pair` |  |
 |  | `a-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
@@ -239,14 +252,14 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>at</code> | `a-tag` |  |
 | `o,v` <code>it</code> | `inner-tag` |  |
 | `o,v` <code>ap</code> | `a-paragraph` |  |
-| `o.has-occurrence` <code>p</code><br/>`o,v` <code>ip</code> | `inner-paragraph` |  |
+| `o.has-occurrence` <code>p</code><br/>`o.has-occurrence` <code>P</code><br/>`o,v` <code>ip</code> | `inner-paragraph` |  |
 | `o,v` <code>ai</code> | `a-indentation` |  |
 | `o,v` <code>ii</code> | `inner-indentation` |  |
 | `o,v` <code>a/</code> | `a-comment` |  |
 | `o,v` <code>i/</code> | `inner-comment` |  |
 | `o.has-occurrence` <code>z</code><br/>`o,v` <code>az</code> | `a-fold` |  |
 | `o,v` <code>iz</code> | `inner-fold` |  |
-| `o.has-occurrence` <code>f</code><br/>`o,v` <code>af</code> | `a-function` |  |
+| `o.has-occurrence` <code>f</code><br/>`o.has-occurrence` <code>F</code><br/>`o,v` <code>af</code> | `a-function` |  |
 | `o,v` <code>if</code> | `inner-function` |  |
 | `o,v` <code>al</code> | `a-current-line` |  |
 | `o.has-occurrence` <code>l</code><br/>`o,v` <code>il</code> | `inner-current-line` |  |
@@ -277,6 +290,7 @@ In this document, following abbreviations are used for shortness.
 
 | Keymap | Command | Description |
 |:-------|:--------|:------------|
+| `!i` <code>m</code> | `mark` |  |
 | `v` <code>o</code><br/>`vB` <code>O</code> | `reverse-selections` |  |
 | `vB` <code>o</code> | `blockwise-other-end` |  |
 | `n` <code>u</code> | `undo` |  |
