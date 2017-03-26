@@ -217,14 +217,14 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>iw</code> | `inner-word` |  |
 | `o,v` <code>aW</code> | `a-whole-word` |  |
 | `o,v` <code>iW</code> | `inner-whole-word` |  |
-|  | `a-smart-word` | A word that consists of alphanumeric chars(`/[A-Za-z0-9_]/`) and hyphen `-` |
-|  | `inner-smart-word` | Currently No diff from `a-smart-word` |
+|  | `a-smart-word` |  |
+|  | `inner-smart-word` |  |
 |  | `a-subword` |  |
 |  | `inner-subword` |  |
 | `o,v` <code>as</code> | `a-any-pair` |  |
 | `o,v` <code>is</code> | `inner-any-pair` |  |
-|  | `a-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
-|  | `inner-any-pair-allow-forwarding` | Range surrounded by auto-detected paired chars from enclosed and forwarding area |
+|  | `a-any-pair-allow-forwarding` |  |
+|  | `inner-any-pair-allow-forwarding` |  |
 | `o,v` <code>aq</code> | `a-any-quote` |  |
 | `o,v` <code>iq</code> | `inner-any-quote` |  |
 | `o,v` <code>a"</code> | `a-double-quote` |  |
@@ -274,8 +274,6 @@ In this document, following abbreviations are used for shortness.
 | `o,v` <code>ir</code> | `inner-persistent-selection` |  |
 | `o,v` <code>av</code> | `a-visible-area` |  |
 | `o.has-occurrence` <code>v</code><br/>`o,v` <code>iv</code> | `inner-visible-area` |  |
-|  | `a-edge` |  |
-|  | `inner-edge` |  |
 
 ## InsertMode
 
