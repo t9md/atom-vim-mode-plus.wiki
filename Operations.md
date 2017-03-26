@@ -1,5 +1,5 @@
-vim-mode-plus version: 0.82.3  
-*generated at 2017-03-05T07:32:52.666Z*
+vim-mode-plus version: 0.85.0  
+*generated at 2017-03-26T22:16:14.793Z*
 
 - [Base](#base)
   - [InsertMode](#insertmode--base)
@@ -224,13 +224,9 @@ vim-mode-plus version: 0.82.3
     - [CurrentLine](#currentline--textobject)
       - [ACurrentLine](#acurrentline--currentline)
       - [InnerCurrentLine](#innercurrentline--currentline)
-    - [Edge](#edge--textobject)
-      - [AEdge](#aedge--edge)
-      - [InnerEdge](#inneredge--edge)
     - [Empty](#empty--textobject)
     - [Entire](#entire--textobject)
       - [AEntire](#aentire--entire)
-      - [All](#all--entire)
       - [InnerEntire](#innerentire--entire)
     - [Fold](#fold--textobject)
       - [AFold](#afold--fold)
@@ -314,6 +310,8 @@ vim-mode-plus version: 0.82.3
         - [InnerWholeWord](#innerwholeword--wholeword)
 
 ## Base
+- ::assert`()`
+- ::assertWithException`()`
 - ::onDidChangeSearch`()`
 - ::onDidConfirmSearch`()`
 - ::onDidCancelSearch`()`
@@ -389,6 +387,8 @@ vim-mode-plus version: 0.82.3
 - ::getVimLastScreenRow`()`
 - ::getWordBufferRangeAndKindAtBufferPosition`(point, options)`
 - ::getFirstCharacterPositionForBufferRow`(row)`
+- ::getBufferRangeForRowRange`(rowRange)`
+- ::getIndentLevelForBufferRow`(row)`
 - ::scanForward`()`
 - ::scanBackward`()`
 - ::instanceof`(klassName)`
@@ -396,7 +396,6 @@ vim-mode-plus version: 0.82.3
 - ::isOperator`()`
 - ::isMotion`()`
 - ::isTextObject`()`
-- ::canBecomeTarget`()`
 - ::getName`()`
 - ::getCursorBufferPosition`()`
 - ::getCursorBufferPositions`()`
@@ -575,10 +574,8 @@ vim-mode-plus version: 0.82.3
 - ::wise: ```'characterwise'```
 - ::jump: ```false```
 - ::verticalMotion: ```false```
-- ::isInclusive`()`
-- ::isJump`()`
-- ::isVerticalMotion`()`
-- ::isCharacterwise`()`
+- ::moveSucceeded: ```null```
+- ::moveSuccessOnLinewise: ```false```
 - ::isLinewise`()`
 - ::isBlockwise`()`
 - ::forceWise`(wise)`
@@ -587,8 +584,7 @@ vim-mode-plus version: 0.82.3
 - ::moveWithSaveJump`(cursor)`
 - ::execute`()`
 - ::select`()`
-- ::selectByMotion`(selection)`
-- ::setCursorBuffeRow`(cursor, row, options)`
+- ::setCursorBufferRow`(cursor, row, options)`
 - ::moveCursorCountTimes`(cursor, fn)`
 
 ### CurrentSelection < Motion
@@ -625,7 +621,6 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>t</kbd>
 - ::offset: ```1```: **Overridden**
 - ::getPoint`()`: `super`: **Overridden**
-- ::selectByMotion`(selection)`: `super`: **Overridden**
 
 ### TillBackwards < Till
 - command: `vim-mode-plus:till-backwards`
@@ -729,6 +724,7 @@ vim-mode-plus version: 0.82.3
 - ::wise: ```'linewise'```: **Overridden**
 - ::jump: ```true```: **Overridden**
 - ::verticalMotion: ```true```: **Overridden**
+- ::moveSuccessOnLinewise: ```true```: **Overridden**
 - ::moveCursor`(cursor)`
 - ::getRow`()`
 
@@ -872,6 +868,7 @@ vim-mode-plus version: 0.82.3
 - ::jump: ```true```: **Overridden**
 - ::member: ```[ 'Parenthesis', 'CurlyBracket', 'SquareBracket', 'AngleBracket' ]```
 - ::moveCursor`(cursor)`
+- ::getPointForTag`(point)`
 - ::getPoint`(cursor)`
 
 ### MoveToPositionByScope < Motion
@@ -979,6 +976,7 @@ vim-mode-plus version: 0.82.3
 
 ### MoveToRelativeLine < Motion
 - ::wise: ```'linewise'```: **Overridden**
+- ::moveSuccessOnLinewise: ```true```: **Overridden**
 - ::moveCursor`(cursor)`
 
 ### MoveToRelativeLineMinimumOne < MoveToRelativeLine
@@ -1185,7 +1183,6 @@ vim-mode-plus version: 0.82.3
 - ::restorePositions: ```true```
 - ::acceptPresetOccurrence: ```true```
 - ::acceptPersistentSelection: ```true```
-- ::acceptCurrentSelection: ```true```
 - ::bufferCheckpointByPurpose: ```null```
 - ::mutateSelectionOrderd: ```false```
 - ::supportEarlySelect: ```false```
@@ -1262,7 +1259,7 @@ vim-mode-plus version: 0.82.3
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>C</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
-- ::initialize`()`: `super`: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 
 ### Substitute < Change
 - command: `vim-mode-plus:substitute`
@@ -1332,7 +1329,6 @@ vim-mode-plus version: 0.82.3
 - ::which: ```null```
 - ::initialize`()`: `super`: **Overridden**
 - ::execute`()`: `super`: **Overridden**
-- ::modifySelection`()`
 
 ### InsertAtEndOfOccurrence < InsertByTarget
 - command: `vim-mode-plus:insert-at-end-of-occurrence`
@@ -1397,7 +1393,6 @@ vim-mode-plus version: 0.82.3
 - ::stayAtSamePosition: ```true```: **Overridden**
 - ::acceptPresetOccurrence: ```false```: **Overridden**
 - ::acceptPersistentSelection: ```false```: **Overridden**
-- ::execute`()`: `super`: **Overridden**
 - ::mutateSelection`(selection)`
 
 ### TogglePersistentSelection < CreatePersistentSelection
@@ -1443,7 +1438,7 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.normal-mode`: <kbd>D</kbd>
     - `atom-text-editor.vim-mode-plus.visual-mode.blockwise`: <kbd>D</kbd>
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
-- ::initialize`()`: `super`: **Overridden**
+- ::execute`()`: `super`: **Overridden**
 
 ### Increase < Operator
 - command: `vim-mode-plus:increase`
@@ -2153,29 +2148,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -2853,29 +2825,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -3548,29 +3497,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -4241,29 +4167,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -4935,29 +4838,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -5628,29 +5508,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -6321,29 +6178,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -7014,29 +6848,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -7709,29 +7520,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -8403,29 +8191,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -9097,29 +8862,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -9794,29 +9536,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -10488,29 +10207,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -11182,29 +10878,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -11878,29 +11551,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -12577,29 +12227,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -13272,29 +12899,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -13967,29 +13571,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -14662,29 +14243,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -15359,29 +14917,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -16053,29 +15588,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -16748,29 +16260,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -17444,29 +16933,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -18140,29 +17606,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -18834,29 +18277,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -19530,29 +18950,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -20231,29 +19628,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -20924,29 +20298,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -21617,29 +20968,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -22311,29 +21639,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -23004,29 +22309,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -23702,29 +22984,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -24394,29 +23653,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -25100,29 +24336,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -25796,29 +25009,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -26489,29 +25679,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -27182,29 +26349,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -27878,29 +27022,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -28572,29 +27693,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -29265,29 +28363,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -29959,29 +29034,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -30653,29 +29705,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -31346,29 +30375,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -32039,29 +31045,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -32732,29 +31715,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -33429,29 +32389,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -34125,29 +33062,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -34822,29 +33736,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -35515,29 +34406,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -36217,29 +35085,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -36914,29 +35759,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -37608,29 +36430,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -38304,29 +37103,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -39001,29 +37777,6 @@ vim-mode-plus version: 0.82.3
     stringTransformers: [Circular],
     registerToSelectList: [Function],
     description: 'Sort lines numerically' },
-  { [Function: ReplaceWithExecution]
-    delegatesProperties: [Function],
-    delegatesMethods: [Function],
-    delegatesProperty: [Function],
-    delegatesMethod: [Function],
-    init: [Function],
-    reset: [Function],
-    extend: [Function],
-    getClass: [Function],
-    getRegistries: [Function],
-    isCommand: [Function],
-    commandPrefix: 'vim-mode-plus-user',
-    getCommandName: [Function],
-    getCommandNameWithoutPrefix: [Function],
-    commandScope: 'atom-text-editor',
-    getCommandScope: [Function],
-    getDesctiption: [Function],
-    registerCommand: [Function],
-    subscriptions: [Object],
-    __super__: [Object],
-    command: false,
-    stringTransformers: [Circular],
-    registerToSelectList: [Function] },
   { [Function: CoffeeCompile]
     delegatesProperties: [Function],
     delegatesMethods: [Function],
@@ -39117,25 +37870,27 @@ vim-mode-plus version: 0.82.3
 - ::target: ```'MoveToLastCharacterOfLine'```: **Overridden**
 
 ### TextObject < Base
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::constructor`()`: `super`: **Overridden**
-- ::wise: ```null```
+- ::wise: ```'characterwise'```
 - ::supportCount: ```false```
+- ::selectOnce: ```false```
 - ::isInner`()`
 - ::isA`()`
-- ::isSuportCount`()`
-- ::getWise`()`
-- ::isCharacterwise`()`
 - ::isLinewise`()`
 - ::isBlockwise`()`
-- ::getNormalizedHeadBufferPosition`(selection)`
-- ::getNormalizedHeadScreenPosition`(selection)`
-- ::needToKeepColumn`()`
+- ::resetState`()`
 - ::execute`()`
 - ::select`()`
 - ::selectTextObject`(selection)`
-- ::getRange`()`
+- ::getRange`(selection)`
 
 ### Comment < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::wise: ```'linewise'```: **Overridden**
 - ::getRange`(selection)`: **Overridden**
 
@@ -39143,54 +37898,87 @@ vim-mode-plus version: 0.82.3
 - command: `vim-mode-plus:a-comment`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a /</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerComment < Comment
 - command: `vim-mode-plus:inner-comment`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i /</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### CurrentLine < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::getRange`(selection)`: **Overridden**
 
 ### ACurrentLine < CurrentLine
 - command: `vim-mode-plus:a-current-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a l</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerCurrentLine < CurrentLine
 - command: `vim-mode-plus:inner-current-line`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>l</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i l</kbd>
-
-### Edge < TextObject
-- ::wise: ```'linewise'```: **Overridden**
-- ::getRange`(selection)`: **Overridden**
-
-### AEdge < Edge
-- command: `vim-mode-plus:a-edge`
-
-### InnerEdge < Edge
-- command: `vim-mode-plus:inner-edge`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### Empty < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::selectOnce: ```true```: **Overridden**
 
 ### Entire < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::wise: ```'linewise'```: **Overridden**
+- ::selectOnce: ```true```: **Overridden**
 - ::getRange`(selection)`: **Overridden**
 
 ### AEntire < Entire
 - command: `vim-mode-plus:a-entire`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a e</kbd>
-
-### All < Entire
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerEntire < Entire
 - command: `vim-mode-plus:inner-entire`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i e</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### Fold < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::wise: ```'linewise'```: **Overridden**
 - ::adjustRowRange`(rowRange)`
 - ::getFoldRowRangesContainsForRow`(row)`
@@ -39201,8 +37989,16 @@ vim-mode-plus version: 0.82.3
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>z</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a z</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### Function < Fold
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::scopeNamesOmittingEndRow: ```[ 'source.go', 'source.elixir' ]```
 - ::getFoldRowRangesContainsForRow`(row)`: **Overridden**
 - ::adjustRowRange`(rowRange)`: **Overridden**
@@ -39213,47 +38009,83 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>f</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>F</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a f</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerFunction < Function
 - command: `vim-mode-plus:inner-function`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i f</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerFold < Fold
 - command: `vim-mode-plus:inner-fold`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i z</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### LatestChange < TextObject
-- ::getRange`()`: **Overridden**
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::wise: ```null```: **Overridden**
+- ::selectOnce: ```true```: **Overridden**
+- ::getRange`(selection)`: **Overridden**
 
 ### ALatestChange < LatestChange
 - command: `vim-mode-plus:a-latest-change`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a c</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerLatestChange < LatestChange
 - command: `vim-mode-plus:inner-latest-change`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i c</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### Pair < TextObject
-- ::constructor`()`: `super`: **Overridden**
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::supportCount: ```true```: **Overridden**
 - ::allowNextLine: ```null```
 - ::adjustInnerRange: ```true```
 - ::pair: ```null```
-- ::wise: ```'characterwise'```: **Overridden**
-- ::supportCount: ```true```: **Overridden**
 - ::isAllowNextLine`()`
 - ::adjustRange`(arg)`
 - ::getFinder`()`
 - ::getPairInfo`(from)`
-- ::getPointToSearchFrom`(selection, searchFrom)`
-- ::getRange`(selection, options)`: **Overridden**
+- ::getRange`(selection)`: **Overridden**
 
 ### APair < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 
 ### AngleBracket < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '<', '>' ]```: **Overridden**
 
 ### AAngleBracket < AngleBracket
@@ -39261,20 +38093,45 @@ vim-mode-plus version: 0.82.3
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a <</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a ></kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### AAngleBracketAllowForwarding < AngleBracket
 - command: `vim-mode-plus:a-angle-bracket-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
+- ::allowForwarding: ```true```
 
 ### InnerAngleBracket < AngleBracket
 - command: `vim-mode-plus:inner-angle-bracket`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i <</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i ></kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerAngleBracketAllowForwarding < AngleBracket
 - command: `vim-mode-plus:inner-angle-bracket-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
+- ::allowForwarding: ```true```
 
 ### AnyPair < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::allowForwarding: ```false```
 - ::member: ```[ 'DoubleQuote',
   'SingleQuote',
@@ -39283,7 +38140,6 @@ vim-mode-plus version: 0.82.3
   'AngleBracket',
   'SquareBracket',
   'Parenthesis' ]```
-- ::getRangeBy`(klass, selection)`
 - ::getRanges`(selection)`
 - ::getRange`(selection)`: **Overridden**
 
@@ -39291,19 +38147,39 @@ vim-mode-plus version: 0.82.3
 - command: `vim-mode-plus:a-any-pair`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a s</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### AnyPairAllowForwarding < AnyPair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::allowForwarding: ```true```: **Overridden**
-- ::searchFrom: ```'start'```
 - ::getRange`(selection)`: **Overridden**
 
 ### AAnyPairAllowForwarding < AnyPairAllowForwarding
 - command: `vim-mode-plus:a-any-pair-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerAnyPairAllowForwarding < AnyPairAllowForwarding
 - command: `vim-mode-plus:inner-any-pair-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### AnyQuote < AnyPair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::allowForwarding: ```true```: **Overridden**
 - ::member: ```[ 'DoubleQuote', 'SingleQuote', 'BackTick' ]```: **Overridden**
 - ::getRange`(selection)`: **Overridden**
@@ -39312,18 +38188,36 @@ vim-mode-plus version: 0.82.3
 - command: `vim-mode-plus:a-any-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a q</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerAnyQuote < AnyQuote
 - command: `vim-mode-plus:inner-any-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i q</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerAnyPair < AnyPair
 - command: `vim-mode-plus:inner-any-pair`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i s</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### CurlyBracket < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '{', '}' ]```: **Overridden**
 
 ### ACurlyBracket < CurlyBracket
@@ -39332,9 +38226,20 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a {</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a }</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a B</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### ACurlyBracketAllowForwarding < CurlyBracket
 - command: `vim-mode-plus:a-curly-bracket-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
+- ::allowForwarding: ```true```
 
 ### InnerCurlyBracket < CurlyBracket
 - command: `vim-mode-plus:inner-curly-bracket`
@@ -39342,11 +38247,25 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i {</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i }</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i B</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerCurlyBracketAllowForwarding < CurlyBracket
 - command: `vim-mode-plus:inner-curly-bracket-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
+- ::allowForwarding: ```true```
 
 ### Parenthesis < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '(', ')' ]```: **Overridden**
 
 ### AParenthesis < Parenthesis
@@ -39355,9 +38274,20 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a (</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a )</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a b</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### AParenthesisAllowForwarding < Parenthesis
 - command: `vim-mode-plus:a-parenthesis-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
+- ::allowForwarding: ```true```
 
 ### InnerParenthesis < Parenthesis
 - command: `vim-mode-plus:inner-parenthesis`
@@ -39365,53 +38295,109 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i (</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i )</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i b</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerParenthesisAllowForwarding < Parenthesis
 - command: `vim-mode-plus:inner-parenthesis-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
+- ::allowForwarding: ```true```
 
 ### Quote < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::allowForwarding: ```true```
 
 ### BackTick < Quote
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '`', '`' ]```: **Overridden**
 
 ### ABackTick < BackTick
 - command: `vim-mode-plus:a-back-tick`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a \`</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerBackTick < BackTick
 - command: `vim-mode-plus:inner-back-tick`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i \`</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### DoubleQuote < Quote
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '"', '"' ]```: **Overridden**
 
 ### ADoubleQuote < DoubleQuote
 - command: `vim-mode-plus:a-double-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a "</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerDoubleQuote < DoubleQuote
 - command: `vim-mode-plus:inner-double-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i "</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### SingleQuote < Quote
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '\'', '\'' ]```: **Overridden**
 
 ### ASingleQuote < SingleQuote
 - command: `vim-mode-plus:a-single-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a '</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerSingleQuote < SingleQuote
 - command: `vim-mode-plus:inner-single-quote`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i '</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### SquareBracket < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::pair: ```[ '[', ']' ]```: **Overridden**
 
 ### ASquareBracket < SquareBracket
@@ -39419,20 +38405,45 @@ vim-mode-plus version: 0.82.3
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a [</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a ]</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### ASquareBracketAllowForwarding < SquareBracket
 - command: `vim-mode-plus:a-square-bracket-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
+- ::allowForwarding: ```true```
 
 ### InnerSquareBracket < SquareBracket
 - command: `vim-mode-plus:inner-square-bracket`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i [</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i ]</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerSquareBracketAllowForwarding < SquareBracket
 - command: `vim-mode-plus:inner-square-bracket-allow-forwarding`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
+- ::allowForwarding: ```true```
 
 ### Tag < Pair
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::allowNextLine: ```true```: **Overridden**
 - ::allowForwarding: ```true```
 - ::adjustInnerRange: ```false```: **Overridden**
@@ -39444,13 +38455,26 @@ vim-mode-plus version: 0.82.3
 - command: `vim-mode-plus:a-tag`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a t</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerTag < Tag
 - command: `vim-mode-plus:inner-tag`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i t</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### Paragraph < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::wise: ```'linewise'```: **Overridden**
 - ::supportCount: ```true```: **Overridden**
 - ::findRow`(fromRow, direction, fn)`
@@ -39462,19 +38486,37 @@ vim-mode-plus version: 0.82.3
 - command: `vim-mode-plus:a-paragraph`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a p</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### Indentation < Paragraph
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::getRange`(selection)`: **Overridden**
 
 ### AIndentation < Indentation
 - command: `vim-mode-plus:a-indentation`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a i</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerIndentation < Indentation
 - command: `vim-mode-plus:inner-indentation`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i i</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### InnerParagraph < Paragraph
 - command: `vim-mode-plus:inner-paragraph`
@@ -39482,31 +38524,59 @@ vim-mode-plus version: 0.82.3
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>p</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>P</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i p</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### PersistentSelection < TextObject
-- ::select`()`: **Overridden**
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::wise: ```null```: **Overridden**
+- ::selectOnce: ```true```: **Overridden**
+- ::selectTextObject`(selection)`: **Overridden**
 
 ### APersistentSelection < PersistentSelection
 - command: `vim-mode-plus:a-persistent-selection`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>r</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a r</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerPersistentSelection < PersistentSelection
 - command: `vim-mode-plus:inner-persistent-selection`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i r</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### PreviousSelection < TextObject
 - command: `vim-mode-plus:previous-selection`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>g v</kbd>
-- ::select`()`: **Overridden**
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::wise: ```null```: **Overridden**
+- ::selectOnce: ```true```: **Overridden**
+- ::selectTextObject`(selection)`: **Overridden**
 
 ### SearchMatchForward < TextObject
 - command: `vim-mode-plus:search-match-forward`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g n</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::backward: ```false```
 - ::findMatch`(fromPoint, pattern)`
 - ::getRange`(selection)`: **Overridden**
@@ -39517,63 +38587,132 @@ vim-mode-plus version: 0.82.3
 - command: `vim-mode-plus:search-match-backward`
   - keymaps
     - `atom-text-editor.vim-mode-plus:not(.insert-mode)`: <kbd>g N</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::backward: ```true```: **Overridden**
 - ::findMatch`(fromPoint, pattern)`: **Overridden**
 
 ### VisibleArea < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::selectOnce: ```true```: **Overridden**
 - ::getRange`(selection)`: **Overridden**
 
 ### AVisibleArea < VisibleArea
 - command: `vim-mode-plus:a-visible-area`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a v</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerVisibleArea < VisibleArea
 - command: `vim-mode-plus:inner-visible-area`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode.has-occurrence`: <kbd>v</kbd>
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i v</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### Word < TextObject
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::getRange`(selection)`: **Overridden**
 
 ### AWord < Word
 - command: `vim-mode-plus:a-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a w</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerWord < Word
 - command: `vim-mode-plus:inner-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i w</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### SmartWord < Word
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::wordRegex: ```/[\w-]+/```
 
 ### ASmartWord < SmartWord
 - command: `vim-mode-plus:a-smart-word`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerSmartWord < SmartWord
 - command: `vim-mode-plus:inner-smart-word`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### Subword < Word
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::getRange`(selection)`: `super`: **Overridden**
 
 ### ASubword < Subword
 - command: `vim-mode-plus:a-subword`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerSubword < Subword
 - command: `vim-mode-plus:inner-subword`
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
 
 ### WholeWord < Word
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
 - ::wordRegex: ```/\S+/```
 
 ### AWholeWord < WholeWord
 - command: `vim-mode-plus:a-whole-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>a W</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```false```
 
 ### InnerWholeWord < WholeWord
 - command: `vim-mode-plus:inner-whole-word`
   - keymaps
     - `atom-text-editor.vim-mode-plus.operator-pending-mode, atom-text-editor.vim-mode-plus.visual-mode`: <kbd>i W</kbd>
+- @deriveInnerAndA`()`
+- @deriveInnerAndAForAllowForwarding`()`
+- @generateClass`(klassName, inner, allowForwarding)`
+- ::constructor`()`: **Overridden**
+- ::inner: ```true```
