@@ -114,6 +114,7 @@ Here is example when you don't use disable-keybindings package with vim-mode-plu
   'ctrl-w ctrl-q': 'unset!'
   'ctrl-w z': 'unset!'
   'ctrl-w q': 'unset!'
+  'ctrl-w =': 'unset!'
 
   'ctrl-w': 'core:close'
 ```
