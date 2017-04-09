@@ -1,4 +1,11 @@
-# How can I make vmp behave as closer to pure-vim's default as possible?
+<!-- TOC START min:1 max:3 link:true update:true -->
+  - [How can I make vmp behave as closer to pure-vim's default as possible?](#how-can-i-make-vmp-behave-as-closer-to-pure-vims-default-as-possible)
+  - [Config: vim: `startofline`, vmp: `moveToFirstCharacterOnVerticalMotion`](#config-vim-startofline-vmp-movetofirstcharacteronverticalmotion)
+  - [`g ctrl-a`, `g ctrl-x` in `visual-mode` (`v_g_CTRL-A`)](#g-ctrl-a-g-ctrl-x-in-visual-mode-v_g_ctrl-a)
+
+<!-- TOC END -->
+
+## How can I make vmp behave as closer to pure-vim's default as possible?
 
 Paste following setting to your `config.cson`.  
 See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-customization/#basic-customization) for how to open your `config.cson`.
@@ -21,7 +28,7 @@ See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-cust
     highlightSearch: false
 ```
 
-# Config: vim: `startofline`, vmp: `moveToFirstCharacterOnVerticalMotion`
+## Config: vim: `startofline`, vmp: `moveToFirstCharacterOnVerticalMotion`
 
 - In vim `startofline` is `true` by default.
   - When `true`, move cursor to start of first character for specific commands.
@@ -36,7 +43,7 @@ The affected commands
     - For `d`: `stayOnDelete` config is available, setting `false` is equal to `startofline=true`.
     - For `<<`, `>>`: `stayOnTransformString` config is available, setting `false` is equal to `startofline=true`.
 
-# `g ctrl-a`, `g ctrl-x` in `visual-mode` (`v_g_CTRL-A`)
+## `g ctrl-a`, `g ctrl-x` in `visual-mode` (`v_g_CTRL-A`)
 
 This command increment number within the selected text with count(`default 1`) step.
 
