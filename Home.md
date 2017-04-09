@@ -1,5 +1,6 @@
 # Want you to read
 
+- [[DifferencesFromPureVim]]
 - [[AdvancedTopicTutorial]]
 - [[YouDontKnowVimModePlus]]
 - [[VimConf2016Presentation]]
