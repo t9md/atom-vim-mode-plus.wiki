@@ -6,6 +6,7 @@
 - [[VimConf2016Presentation]]
 - [[TIPS]]
 - [[IssueReport]]
+- [[VmpUniqueKeymaps]]
 
 # Enhance vim-mode-plus
 
