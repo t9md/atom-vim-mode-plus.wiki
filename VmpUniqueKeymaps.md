@@ -17,8 +17,8 @@
 
 - `g /` is mapped to `toggle-line-comments`
   - So you can toggle comment for paragraph by `g / i p` or `g / p`.
-- `g c` is mapped to `camel-case`
-  - You can convert to CamelCase for dash-case-ed word by `g c c`.
+- `g C` is mapped to `camel-case`
+  - You can convert to CamelCase for dash-case-ed word by `g C c`.
 - `g -` is mapped to `dash-case`
   - You can convert to dash-case for CamelCase-ed word by `g - c`.
 - `g space` is mapped to `compact-spaces`
