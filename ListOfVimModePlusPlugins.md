@@ -92,3 +92,9 @@ From vmp's search input-ui, directly start `narrow:line` or `narrow:search`.
 
 Provides default keymap for surround features.  
 **keymap only**: Core surround features are provided by vmp itself.
+
+### [demo-mode](https://atom.io/packages/demo-mode) by t9md
+
+It's have special integration with vim-mode-plus.
+- Show command kind(`operator`, `text-object`, `motion`)
+- Keep flash-highlight while `demo-mode` is active.
