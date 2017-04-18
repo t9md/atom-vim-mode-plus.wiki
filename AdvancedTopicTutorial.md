@@ -180,10 +180,11 @@ In this case, `persistent-selection` helps you.
 
 1. Create `preset-occurrence` for `text` and `line` keyword by `g o`.
 2. `v i p` to select the 1st paragraph then `j j` to extend selection to 1st line of 2nd paragraph.
-3. `enter`. The real selection becomes `persistent-selection`
-4. `V j` to select 3rd and 4th line of paragraph-2
-5. `c` to change `preset-occurrence` keyword within selection (which includes `persistent-selection`).
-6. Type `abc`.
+3. `enter`. The real selection becomes a `persistent-selection`
+4. `j j` to move to the 3rd line of the 2nd paragraph
+5. `V j` to select 3rd and 4th line of paragraph-2
+6. `c` to change `preset-occurrence` keyword within selection (which includes `persistent-selection`).
+7. Type `abc`.
 
 DONE. Well DONE.  
 You're now a super Vimmer!!  
