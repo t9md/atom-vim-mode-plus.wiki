@@ -442,8 +442,8 @@ This text have 3 instance of 'text' in the whole text
   - `D`: also `delete`, three 'text' occurrences on 1st.
   - `c j`: `change`, six 'text' occurrences on 1st line and 2nd line.
   - `d j`: `delete`, six 'text' occurrences on 1st line and 2nd line.
-  - `I j` then type `great-`: `insert` at start of six 'text' occurrences. six 'text' become 'great-text'.
-  - `A j` then type `-editor`: `insert` at end of six 'text' occurrences. six 'text' become 'text-editor'.
+  <!-- - `I j` then type `great-`: `insert` at start of six 'text' occurrences. six 'text' become 'great-text'. -->
+  <!-- - `A j` then type `-editor`: `insert` at end of six 'text' occurrences. six 'text' become 'text-editor'. -->
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-2.gif)
 
