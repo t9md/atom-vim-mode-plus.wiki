@@ -200,10 +200,83 @@ To compliment your understanding, I strongly recommend you to read [operator, th
 
 ## 8. Extra complex operation
 
-- Assuming macOS keymaps
-- You need to enable `incrementalSearch` setting.
+## Mission
+
+- Sample text is Atom's excerpt from vim-mode-plus's keymap definition.
+- Your mission is to transform string from `'?': 'vim-mode-plus:search-backwards'` form to `SearchBackwards`.
+- You have to do this for ALL lines in sample text, and finally sort all lines.
+- If I explain in imperative editing style, what you'll do is
+  - Remove leading keystroke part including ending `: `.
+  - Also you have to remove `vim-mode-plus:`
+  - Also you have to remove line-ending `'`
+  - Then you need to transform `dash-case` to `DashCase` form.
+  - Finally sort all lines. and remove blank lines.
+                                            `
+#### Text before transform
+
+```
+'`': 'vim-mode-plus:move-to-mark'
+"'": 'vim-mode-plus:move-to-mark-line'
+
+'/': 'vim-mode-plus:search'
+'?': 'vim-mode-plus:search-backwards'
+'*': 'vim-mode-plus:search-current-word'
+'#': 'vim-mode-plus:search-current-word-backwards'
+'n': 'vim-mode-plus:repeat-search'
+'N': 'vim-mode-plus:repeat-search-reverse'
+
+'%': 'vim-mode-plus:move-to-pair'
+
+')': 'vim-mode-plus:move-to-next-sentence'
+'(': 'vim-mode-plus:move-to-previous-sentence'
+# ')': 'vim-mode-plus:move-to-next-sentence-skip-blank-row'
+# '(': 'vim-mode-plus:move-to-previous-sentence-skip-blank-row'
+
+'[': 'vim-mode-plus:move-up-to-edge'
+']': 'vim-mode-plus:move-down-to-edge'
+
+'}': 'vim-mode-plus:move-to-next-paragraph'
+'{': 'vim-mode-plus:move-to-previous-paragraph'
+
+'G': 'vim-mode-plus:move-to-last-line'
+'g g': 'vim-mode-plus:move-to-first-line'
+
+'H': 'vim-mode-plus:move-to-top-of-screen'
+'L': 'vim-mode-plus:move-to-bottom-of-screen'
+'M': 'vim-mode-plus:move-to-middle-of-screen'
+```
+
+#### Text after transform
+
+```
+MoveDownToEdge
+MoveToBottomOfScreen
+MoveToFirstLine
+MoveToLastLine
+MoveToMark
+MoveToMarkLine
+MoveToMiddleOfScreen
+MoveToNextParagraph
+MoveToNextSentence
+MoveToNextSentenceSkipBlankRow
+MoveToPair
+MoveToPreviousParagraph
+MoveToPreviousSentence
+MoveToPreviousSentenceSkipBlankRow
+MoveToTopOfScreen
+MoveUpToEdge
+RepeatSearch
+RepeatSearchReverse
+Search
+SearchBackwards
+SearchCurrentWord
+SearchCurrentWordBackwards
+```
 
 ![](https://raw.githubusercontent.com/t9md/t9md/247b72ce21f5e5e72145b19163c7978e66c2f3cd/img/vim-mode-plus/advanced-tutorial/step-8.gif)
+
+- Assuming macOS keymaps
+- You need to enable `incrementalSearch` setting.
 
 1. Start incremental-search by `/`.
 2. Input `.*plus:` in the search field、confirm highlight(this is the target you will `change`).
