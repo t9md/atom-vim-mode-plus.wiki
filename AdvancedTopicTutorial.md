@@ -206,12 +206,12 @@ To compliment your understanding, I strongly recommend you to read [operator, th
 ![](https://raw.githubusercontent.com/t9md/t9md/247b72ce21f5e5e72145b19163c7978e66c2f3cd/img/vim-mode-plus/advanced-tutorial/step-8.gif)
 
 1. Start incremental-search by `/`.
-2. Input `.*plus:` in the search field、confirm higlight(this is the target you will `change`).
+2. Input `.*plus:` in the search field、confirm highlight(this is the target you will `change`).
 3. `ctrl-cmd-c` (`change` against matches of search). vmp state enter `operator-pending` mode, so you have to tell a target of operator.
 4. `i e` (`inner-entire`), to specify whole buffer as a target.
 5. You are now in `insert-mode` with multiple-cursors on each line. `ctrl-e` to move to EOL then `ctrl-h` to remove trailing single quotes `'`.
 6. `escape` to return to `normal-mode`. You have still multiple cursors.
-7. `g C i W`. Applying `g C` (`pascal-case`) to `i W` (`inner-whole-word`). A `dash-case` were transformed to a `DashCase`.
+7. `ctrl-s`( `transform-string-by-select-list` ) then select `Pascalize` and confirm by `enter`, then `i W`( `inner-whole-word` ). A `dash-case` were transformed to a `DashCase`.
 8. `g g` to move to top of buffer. `g s G`. to `sort` (`g s`) from here-to-bottom-of-buffer (`G`).
 9. `d i p` removes consolidated(by sorting) blank rows.
 
@@ -411,19 +411,19 @@ So train your finger until you can type without thinking, untill you type from y
 | `i e` | `inner-entire`       | Entire buffer.                                                     |
 | `a e` | `a-entire`           | Same as `a e`. No behavior diff.                                   |
 | `i p` | `inner-paragraph`    | Consecutive non-blank rows.                                        |
-| `i i` | `inner-indentation`  | Consecuvive non-blank and equal or deeper indent level rows.       |
+| `i i` | `inner-indentation`  | Consecutive non-blank and equal or deeper indent level rows.       |
 | `a i` | `a-indentation`      | Consecutive equal or deeper indent level rows includes blank-row.  |
-| `i f` | `inner-function`     | Inner fucntion area, not include first row(where parameter comes)  |
+| `i f` | `inner-function`     | Inner function area, not include first row(where parameter comes)  |
 | `a f` | `a-function`         | Include whole function, better than `i f` to mutate `occurrence`   |
 | `i l` | `inner-current-line` | Current line text excluding leading and trailing spaces.           |
 | `i z` | `inner-fold`         | Inner fold, nearest enclosed fold are, not include first row.      |
 | `a z` | `a-fold`             | Same as `i z` but include first row.                               |
 
-# Excersise.
+# Exercise
 
 ## Basic
 
-I'll explain basic usage of `preset-occurrence` by useing follwing simple text.
+I'll explain basic usage of `preset-occurrence` by using following simple text.
 
 ```
 This text have 3 instance of 'text' in the whole text
