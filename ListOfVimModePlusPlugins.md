@@ -12,10 +12,12 @@
     - [vim-mode-plus-exchange by dillonkearns](#vim-mode-plus-exchange-by-dillonkearns)
     - [vim-mode-plus-duplicate by dillonkearns](#vim-mode-plus-duplicate-by-dillonkearns)
 - [Other package](#other-package-1)
+    - [ex-mode by lloeki and jazzpi](#ex-mode-by-lloeki-and-jazzpi)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
     - [vim-mode-plus-project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#vim-mode-plus-project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
     - [narrow by t9md](#narrow-by-t9md)
     - [keymaps-for-surround by t9md](#keymaps-for-surround-by-t9md)
+    - [demo-mode by t9md](#demo-mode-by-t9md)
 
 <!-- TOC END -->
 
@@ -74,6 +76,10 @@ Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com
 Duplicate text selected by a motion or text-object.  
 
 # Other package
+
+### [ex-mode](https://atom.io/packages/ex-mode) by lloeki and jazzpi
+
+Recommend this package over my experimental vim-mode-plus-ex-mode.  
 
 ### [vim-mode-plus-ex-mode](https://atom.io/packages/vim-mode-plus-ex-mode) by t9md
 
