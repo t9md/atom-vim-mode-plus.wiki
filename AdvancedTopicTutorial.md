@@ -131,7 +131,7 @@ And you can now apply same edit to next paragaph, move cursor to next paragraph 
 ## 5. Modify operator's behavior by `o` to make it operate on occurrence
 
 New requirement.  
-Instead of changing whole paragraph to `abc`, you want to replace `text` appears in 1st pargraph to `abc`
+Instead of changing the whole paragraph to `abc`, you want to replace `text` appears in 1st pargraph to `abc`
 Here `o` operator-modifier comes in play!  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-5.gif)
@@ -279,23 +279,22 @@ SearchCurrentWordBackwards
 - You need to enable `incrementalSearch` setting.
 
 1. Start incremental-search by `/`.
-2. Input `.*plus:` in the search field、confirm highlight(this is the target you will `change`).
+2. Input `.*plus:` in the search field, confirm highlight (this is the target you will `change`).
 3. `ctrl-cmd-c` (`change` against matches of search). vmp state enter `operator-pending` mode, so you have to tell a target of operator.
 4. `i e` (`inner-entire`), to specify whole buffer as a target.
 5. You are now in `insert-mode` with multiple-cursors on each line. `ctrl-e` to move to EOL then `ctrl-h` to remove trailing single quotes `'`.
 6. `escape` to return to `normal-mode`. You have still multiple cursors.
-7. `ctrl-s`( `transform-string-by-select-list` ) then select `Pascalize` and confirm by `enter`, then `i W`( `inner-whole-word` ). A `dash-case` were transformed to a `DashCase`.
+7. `ctrl-s` ( `transform-string-by-select-list` ) then select `Pascalize` and confirm by `enter`, then `i W` ( `inner-whole-word` ). A `dash-case` were transformed to a `DashCase`.
 8. `g g` to move to top of buffer. `g s G`. to `sort` (`g s`) from here-to-bottom-of-buffer (`G`).
 9. `d i p` removes consolidated(by sorting) blank rows.
 
 It seems to be complex procedure, but it's matter of how much your finger is trained.  
-It's same as swing practice in baseball, same as piano fingering, same as kata in karate.  
+It's the same as swing practice in baseball, same as piano fingering, same as kata in karate.  
 Just train, let's train your finger muscle!!
 
 # Core concept of Vim: Two important role in editing.
 
-In order to understand an advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty,
-you must understand the very basic concept which consists of editing-in-the-vim-world.  
+In order to understand an advanced topic like `occurrence-modifier`, `preset-occurrence`, `persistent-selection` without difficulty, you must understand the very basic concept which consists of editing-in-the-vim-world.  
 So please patiently and carefully read the following short conceptual explanation.  
 
 In Vim editing, there are two very important key roles which compose your whole editing experience.
@@ -369,8 +368,7 @@ For `o` modifier, [[OccurrenceModifier]]
 
 # Advanced concept
 
-Before starting explanation.
-Here is some fancy GIFs to motivate you to learn these new way of editing.
+Before starting explanation, here are some fancy GIFs to motivate you to learn these new way of editing.
 
 ### Basic usage of preset-occurrence
 
@@ -395,7 +393,7 @@ From v0.58.0.
 
 - Allow user to set target BEFORE operator.
 - Used as implicit target of operator. As like selection in `visual-mode` is used as implict target.
-- Config: `autoSelectPersistentSelectionOnOperate`(default=`true`) control to disable implicit targeting.
+- Config: `autoSelectPersistentSelectionOnOperate` (default=`true`) control to disable implicit targeting.
 - Keymap: In `visual`, `enter` to `create-persistent-selection`.
 - If you map `c s` to `change-surround`, I recommend you to change it, also change other keymaps starting with `c`. Otherwise, you have to wait timeout after typing `c` where you can immediately mutate persistent-selection.
 - Following two operation do the same thing, but former target is normal selection, later target is `persistent-selection`.
@@ -496,7 +494,7 @@ So train your finger until you can type without thinking, untill you type from y
 
 ## Basic
 
-I'll explain basic usage of `preset-occurrence` by using following simple text.
+I'll explain basic usage of `preset-occurrence` by using the following simple text.
 
 ```
 This text have 3 instance of 'text' in the whole text
@@ -542,7 +540,7 @@ This text have 3 instance of 'text' in the whole text
 ![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-4.gif)
 
 1. Start incremental-search with `/`
-2. Seach `\bt\w+` which is pattern for word starting with `t` character.
+2. Search `\bt\w+` which is pattern for word starting with `t` character.
 3. `cmd-o`, set `preset-occurrence` to pattern-matched text.
 4. `d j` delete every `t` starting word from two line.
 
@@ -577,12 +575,12 @@ Let's say you want to move logic that use `mutation.getPoint(xxx)`, `mutation.ge
 
 You want to remove line which include `console.log`.
 
-1. Search(`/`)
+1. Search (`/`)
 2. Input pattern: `^.*console\.log*\n`.
 3. `cmd-o` set `preset-occurrence` to line include `console.log`
 4. `d G` delete every-console-log-line-from-here-to-end-of-buffer.
 
-The point is **2nd** step, use regex pattern to match **whole line**.(use `^` and `\n`)
+The point is **2nd** step, use regex pattern to match **whole line**. (use `^` and `\n`)
 
 ### Work with default `cmd-d`: Skipping become easy with persistent-selection
 
