@@ -280,7 +280,7 @@ SearchCurrentWordBackwards
 
 1. Start incremental-search by `/`.
 2. Input `.*plus:` in the search field, confirm highlight (this is the target you will `change`).
-3. `ctrl-cmd-c` (`change` against matches of search). vmp state enter `operator-pending` mode, so you have to tell a target of operator.
+3. `ctrl-cmd-c` (`change-occurrence-from-search` which change matches of search), enter `operator-pending` mode, so you have to tell a target of operator.
 4. `i e` (`inner-entire`), to specify whole buffer as a target.
 5. You are now in `insert-mode` with multiple-cursors on each line. `ctrl-e` to move to EOL then `ctrl-h` to remove trailing single quotes `'`.
 6. `escape` to return to `normal-mode`. You have still multiple cursors.
