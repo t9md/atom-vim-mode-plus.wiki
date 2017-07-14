@@ -21,7 +21,7 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 
 When you type `o` in `operator-pending-mode`, you can modify existing operator to behave differently.
 
-# [Experimental] Keystorke sugar introduced from v0.57.0, v0.58.0
+# [Experimental] Keystroke sugar introduced from v0.57.0, v0.58.0
 
 
 Following keymap are available.  
