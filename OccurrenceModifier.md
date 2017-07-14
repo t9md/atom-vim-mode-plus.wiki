@@ -7,7 +7,7 @@ So reading [this test spec](https://github.com/t9md/atom-vim-mode-plus/blob/mast
 
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Occurrence operator-modifier](#occurrence-operator-modifier)
-- [[Experimental] Keystorke sugar introduced from v0.57.0, v0.58.0](#experimental-keystorke-sugar-introduced-from-v0570-v0580)
+- [[Experimental] Keystroke sugar introduced from v0.57.0, v0.58.0](#experimental-keystroke-sugar-introduced-from-v0570-v0580)
   - [What `o` does?](#what-o-does)
   - [Normal operation vs occurrence-modified operation.](#normal-operation-vs-occurrence-modified-operation)
 - [Select/change occurrence have special support in visual-mode and in incremental-search-input](#selectchange-occurrence-have-special-support-in-visual-mode-and-in-incremental-search-input)
