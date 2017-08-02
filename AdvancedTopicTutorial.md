@@ -75,9 +75,8 @@ You select text of paragraph using `visual-mode`.
 ![](https://raw.githubusercontent.com/t9md/t9md/7b96df2182c13b519887e20210880fc93861a75c/img/vim-mode-plus/advanced-tutorial/step-1.gif)
 
 1. `v j j $` or `V j j`
-2. `d` to delete selected text
-3. `i` to start `insert-mode`.
-4. Type `abc` then `escape`.
+2. `c` (as "change") to delete selected text and automatically switch into `insert-mode`
+3. Type `abc` then `escape`.
 
 DONE. well done.
 
