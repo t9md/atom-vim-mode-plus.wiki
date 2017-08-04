@@ -29,7 +29,7 @@
   - [Operator](#operator)
 - [Motion](#motion)
 - [TextObject](#textobject)
-- [Excersise.](#excersise)
+- [Exercise.](#exercise)
   - [Basic](#basic)
     - [Use with motion.](#use-with-motion)
     - [Preset occurrence from visual area](#preset-occurrence-from-visual-area)
@@ -49,7 +49,7 @@ To attract your attention, I'll first try to lift up your Vim level with only 7 
 1. You know visual-mode
 2. Use TextObject
 3. Use better Operator
-4. Combine opertor with text-object
+4. Combine operator with text-object
 5. Modify operator's behavior by `o` to make it operate on occurrence
 6. Use preset-occurrence
 7. Use persistent-selection
@@ -125,13 +125,13 @@ By repeating you can apply same editing transaction to different place(different
 1. `c i p` to `change` `inner-paragraph`. Operator first, then target(TextObject).
 2. Type `abc` then `escape`.
 
-DONE. Wow, the number of keystrokes reduced drastically!  
-And you can now apply same edit to next paragaph, move cursor to next paragraph then try `.` to repeat!  
+DONE. Wow, the number of keystrokes was reduced drastically!  
+And you can now apply same edit to next paragraph, move cursor to next paragraph then try `.` to repeat!  
 
 ## 5. Modify operator's behavior by `o` to make it operate on occurrence
 
 New requirement.  
-Instead of changing the whole paragraph to `abc`, you want to replace `text` appears in 1st pargraph to `abc`
+Instead of changing the whole paragraph to `abc`, you want to replace `text` appears in 1st paragraph to `abc`
 Here `o` operator-modifier comes in play!  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-5.gif)
@@ -161,8 +161,8 @@ Instead of typing `o` in the middle of operation, you can **pre-set** occurrence
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-6.gif)
 
 1. Move cursor to `text` in 1st paragraph.
-2. `g o` to `preset-occurrence` for `text` keywrod.
-3. Move to 2nd line `line` keywrod then `g o`.
+2. `g o` to `preset-occurrence` for `text` keyword.
+3. Move to 2nd line `line` keyword then `g o`.
 4. `c i p` or `c p`
 5. Type `abc` then `escape`
 
@@ -359,7 +359,7 @@ d v j
 d V  w
   ^ linewise V modifier is used, target range become linewise.
 
-# change all occurrence of keyword under-cursor appears in parapgraph.
+# change all occurrence of keyword under-cursor appears in paragraph.
 c o i p
   ^ o modifier pick cursor-word as occurrence, re-select it appearing in paragraph.
 ```
@@ -423,13 +423,13 @@ From v0.58.0.
 ## preset-occurrence? vs persistent-selection?
 
 - preset-occurrence: Used to specify **occurrence** preliminarily. Instead of using `o` in the middle of operator, user can preset `occurrence`.
-- persistent-selection: Used to specify **target** preliminarrily. As like in `visual-mode`, when you specify opearator, operator immediately apply mutation on `persistent-selection` range.
+- persistent-selection: Used to specify **target** preliminarily. As like in `visual-mode`, when you specify operator, operator immediately apply mutation on `persistent-selection` range.
 
 # When occurrence is exists, target is **re-selected** before applying operator to target.
 
-- occurrences is now new target, not original target range like paragpraph itself.
+- occurrences is now new target, not original target range like paragraph itself.
 - Instead of mutate(by `delete`, `change`) whole paragraph, it mutate occurrences only.
-- As long as start or end pointion of occurrence is intersecting with target-range, vmp treat it as "target".
+- As long as start or end point of occurrence is intersecting with target-range, vmp treats it as "target".
 - This inclusive tolerance allow user to apply selected set of occurrence using `visual-mode` or `persistent-selection` very roughly.
 
 ## Operator just operate on target
@@ -438,12 +438,12 @@ From v0.58.0.
 - Don't care if it was occurrence-reselected-target or was-normal-target
 - Just mutate target-range. That's it.
 
-# Useful operator and target(Motion, TextObject) used with ocurrence.
+# Useful operator and target(Motion, TextObject) used with occurrence.
 
 Although all operator, motion, text-object is used with `occurrence` and `preset-occurrence`.  
 Following table list frequently used operator and target used with `occurrence`.  
 The more you familiar with these target, the more you can use `occurrence` naturally, fluently.  
-So train your finger until you can type without thinking, untill you type from your muscle memory!!  
+So train your finger until you can type without thinking, until you type from your muscle memory!!  
 
 ## Operator
 
