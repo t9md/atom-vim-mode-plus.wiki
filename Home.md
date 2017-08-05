@@ -18,7 +18,6 @@
 # What command, feature is available in vmp?
 
 - [[Commands]]
-- [[Auto generated intospection report|Operations]]
 
 # keymaps
 
