@@ -13,10 +13,6 @@ See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-cust
 
 ```coffeescript
   "vim-mode-plus":
-    keymapUnderscoreToReplaceWithRegister: false
-    keymapCCToChangeSmartWord: false
-    keymapSemicolonToInnerAnyPairInOperatorPendingMode: false
-    keymapSemicolonToInnerAnyPairInVisualMode: false
     useClipboardAsDefaultRegister: false
     updateRegisterOnChangeOrSubstitute: true
     clearMultipleCursorsOnEscapeInsertMode: true
