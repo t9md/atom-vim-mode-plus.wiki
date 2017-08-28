@@ -1,5 +1,6 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
   - [How can I make vmp behave as closer to pure-vim's default as possible?](#how-can-i-make-vmp-behave-as-closer-to-pure-vims-default-as-possible)
+  - [Config: vmp: `stayOnTransformString`, `stayOnYank`, `stayOnDelete`](#config-vmp-stayontransformstring-stayonyank-stayondelete)
   - [Config: vim: `startofline`, vmp: `stayOnVerticalMotion`( meaning inverted )](#config-vim-startofline-vmp-stayonverticalmotion-meaning-inverted-)
   - [`g ctrl-a`, `g ctrl-x` in `visual-mode` (`v_g_CTRL-A`)](#g-ctrl-a-g-ctrl-x-in-visual-mode-v_g_ctrl-a)
 
@@ -27,6 +28,15 @@ See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-cust
     incrementalSearch: false
     highlightSearch: false
 ```
+
+## Config: vmp: `stayOnTransformString`, `stayOnYank`, `stayOnDelete`
+
+These configurations are unique feature of vim-mode-plus and **enabled** by default.  
+
+- vmp: Try to keep original cursor position as much as posible after operation(select, move, operate).
+- vim: Move to start position of target after operation(e.g. Cursor moved to start of paragraph after `y i p`)
+
+If you don't like this incompatible behavior, set all `false`.
 
 ## Config: vim: `startofline`, vmp: `stayOnVerticalMotion`( meaning inverted )
 
