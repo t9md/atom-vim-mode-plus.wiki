@@ -1,6 +1,6 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
   - [How can I make vmp behave as closer to pure-vim's default as possible?](#how-can-i-make-vmp-behave-as-closer-to-pure-vims-default-as-possible)
-  - [Config: vim: `startofline`, vmp: `moveToFirstCharacterOnVerticalMotion`](#config-vim-startofline-vmp-movetofirstcharacteronverticalmotion)
+  - [Config: vim: `startofline`, vmp: `stayOnVerticalMotion`( meaning inverted )](#config-vim-startofline-vmp-stayonverticalmotion-meaning-inverted-)
   - [`g ctrl-a`, `g ctrl-x` in `visual-mode` (`v_g_CTRL-A`)](#g-ctrl-a-g-ctrl-x-in-visual-mode-v_g_ctrl-a)
 
 <!-- TOC END -->
@@ -22,13 +22,13 @@ See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-cust
     stayOnTransformString: false
     stayOnDelete: false
     stayOnYank: false
-    keepColumnOnSelectTextObject: false
-    moveToFirstCharacterOnVerticalMotion: true
+    stayOnSelectTextObject: false
+    stayOnVerticalMotion: false
     incrementalSearch: false
     highlightSearch: false
 ```
 
-## Config: vim: `startofline`, vmp: `moveToFirstCharacterOnVerticalMotion`
+## Config: vim: `startofline`, vmp: `stayOnVerticalMotion`( meaning inverted )
 
 - In vim `startofline` is `true` by default.
   - When `true`, move cursor to start of first character for specific commands.
@@ -37,7 +37,8 @@ See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-cust
 The affected commands
 - vim: `startofline` affects following commands
   - `ctrl-d`, `ctrl-u`, `ctrl-b`, `ctrl-f`, `G`, `H`, `M`, `L`, `gg`, `d`, `<<`, `>>`
-- vmp: `moveToFirstCharacterOnVerticalMotion` affect **motion command only**.
+- vmp: `stayOnVerticalMotion` affect **motion command only**.
+  - Meaning inverted: `!startofline === stayOnVerticalMotion` stayOnVerticalMotion`
   - `ctrl-d`, `ctrl-u`, `ctrl-b`, `ctrl-f`, `G`, `H`, `M`, `L`, `gg`
   - So how to set for `d`, `<<`, `>>`?
     - For `d`: `stayOnDelete` config is available, setting `false` is equal to `startofline=true`.
