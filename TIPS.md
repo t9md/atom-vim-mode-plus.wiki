@@ -1,4 +1,5 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
+  - [Map keystroke to keystroke like `nnoremap`, `vnoremap` in pure-Vim?](#map-keystroke-to-keystroke-like-nnoremap-vnoremap-in-pure-vim)
   - [In insert-mode, hitting `escape` to close autocomplete popup result in `normal-mode`, but want to remain in `insert-mode`.](#in-insert-mode-hitting-escape-to-close-autocomplete-popup-result-in-normal-mode-but-want-to-remain-in-insert-mode)
   - [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
   - [Highlight cursor-line differently depending on current mode.](#highlight-cursor-line-differently-depending-on-current-mode)
@@ -10,6 +11,18 @@
   - [Delete without saving to register.](#delete-without-saving-to-register)
 
 <!-- TOC END -->
+
+## Map keystroke to keystroke like `nnoremap`, `vnoremap` in pure-Vim?
+
+Use my [keystroke](https://atom.io/packages/keystroke) package, you can do like this.
+
+```coffeescript
+'atom-text-editor.vim-mode-plus.normal-mode':
+  'down': 'keystroke d d p' # move line down
+  'up': 'keystroke d d k P' # move line up
+  'space j': 'keystroke 5 j'
+  'space k': 'keystroke 5 k'
+```
 
 ## In insert-mode, hitting `escape` to close autocomplete popup result in `normal-mode`, but want to remain in `insert-mode`.
 
