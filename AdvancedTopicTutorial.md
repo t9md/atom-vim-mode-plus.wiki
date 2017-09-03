@@ -148,7 +148,7 @@ Instead of saying "Do this operation on this target", you can say "Apply this op
 In this example case "Apply change operator to this paragraph" instead of saying "Change this paragraph"
 When `occurrence` is involved, the sentence become "Apply change operator to occurrences in this paragraph"  
 
-And off course you can repeat the same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
+And of course you can repeat the same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
 
 ## 6. Use preset-occurrence
 
