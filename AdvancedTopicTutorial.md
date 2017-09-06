@@ -550,7 +550,7 @@ This text have 3 instance of 'text' in the whole text
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7190ffff687ee4b7e49770b37d8ade9002306360/img/vim-mode-plus/advanced-tutorial/example-motion-5.gif)
 
-For `I f` and `A f` in step 3 to work, you need to enable "keymap `I` and `A` to `insert-at-start-of-target` and `insert-at-end-of-target`" config(from v1.4.0).
+For `I f` and `A f` in step 3 to work, you need to enable "keymap `I` and `A` to `insert-at-start-of-target` and `insert-at-end-of-target` when editor has `preset-occurrence` marker." config(from v1.4.0).
 
 1. Place cursor on to that parameter name.
 2. Mark that parameter name with `g o`
