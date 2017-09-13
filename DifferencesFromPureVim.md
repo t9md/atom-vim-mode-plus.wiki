@@ -1,5 +1,5 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
-  - [How can I make vmp behave as closer to pure-vim's default as possible?](#how-can-i-make-vmp-behave-as-closer-to-pure-vims-default-as-possible)
+  - [How can I make vmp behave as close to pure-vim's default as possible?](#how-can-i-make-vmp-behave-as-closer-to-pure-vims-default-as-possible)
   - [Config: vmp: `stayOnTransformString`, `stayOnYank`, `stayOnDelete`](#config-vmp-stayontransformstring-stayonyank-stayondelete)
   - [Config: vim: `startofline`, vmp: `stayOnVerticalMotion`( meaning inverted )](#config-vim-startofline-vmp-stayonverticalmotion-meaning-inverted-)
   - [`g ctrl-a`, `g ctrl-x` in `visual-mode` (`v_g_CTRL-A`)](#g-ctrl-a-g-ctrl-x-in-visual-mode-v_g_ctrl-a)
