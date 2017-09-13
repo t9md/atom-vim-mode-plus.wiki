@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-## How can I make vmp behave as closer to pure-vim's default as possible?
+## How can I make vmp behave as close to pure-vim's default as possible?
 
 Paste following setting to your `config.cson`.  
 See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-customization/#basic-customization) for how to open your `config.cson`.
