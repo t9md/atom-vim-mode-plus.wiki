@@ -1,4 +1,5 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
+  - [Flash effect not appear on cursor-line, occurrence-marker is not displayed on cursor-line too.](#flash-effect-not-appear-on-cursor-line-occurrence-marker-is-not-displayed-on-cursor-line-too)
   - [Map keystroke to keystroke like `nnoremap`, `vnoremap` in pure-Vim?](#map-keystroke-to-keystroke-like-nnoremap-vnoremap-in-pure-vim)
   - [In insert-mode, hitting `escape` to close autocomplete popup result in `normal-mode`, but want to remain in `insert-mode`.](#in-insert-mode-hitting-escape-to-close-autocomplete-popup-result-in-normal-mode-but-want-to-remain-in-insert-mode)
   - [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
@@ -11,6 +12,22 @@
   - [Delete without saving to register.](#delete-without-saving-to-register)
 
 <!-- TOC END -->
+
+## Flash effect not appear on cursor-line, occurrence-marker is not displayed on cursor-line too.
+
+This is because of issue described in [#877](https://github.com/t9md/atom-vim-mode-plus/issues/887).  
+This issue happens when syntax-them have no transparency in `background-color` of `cursor-line`.  
+
+- You can ask syntax-theme author to give `cursor-line` at least some transparency.
+- Also you can workaround issue by disabling `cursor-line` effect in `style.less`.
+
+```less
+atom-text-editor {
+  .cursor-line {
+    background-color: transparent;
+  }
+}
+```
 
 ## Map keystroke to keystroke like `nnoremap`, `vnoremap` in pure-Vim?
 
