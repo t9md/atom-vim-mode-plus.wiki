@@ -13,7 +13,7 @@
 # Overview
 
 :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
-From vmp v1.9.0, you can not user CoffeeScript to extend vmp.  
+From vmp v1.9.0, you can not use CoffeeScript to extend vmp.  
 Why? vmp's operations are implemented as ES6 class which is incompatible with CoffeeScript's class.  
 :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
 
