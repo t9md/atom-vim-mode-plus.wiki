@@ -24,15 +24,16 @@ First define following function in your `init.js` or `init.coffee`
 - init.coffee
 
 ```coffeescript
-consumeService = (packageName, providerName, fn) ->
+consumeService = (packageName, functionName, fn) ->
+  consume = (pack) -> fn(pack.mainModule[functionName]())
+
   if atom.packages.isPackageActive(packageName)
-    pack = atom.packages.getActivePackage(packageName)
-    fn(pack.mainModule[providerName]())
+    consume(atom.packages.getActivePackage(packageName))
   else
     disposable = atom.packages.onDidActivatePackage (pack) ->
       if pack.name is packageName
         disposable.dispose()
-        fn(pack.mainModule[providerName]())
+        consume(pack)
 ```
 
 - init.js
@@ -74,7 +75,9 @@ All the rest you have to do is set keymap for those commands.
 
 You must define vmp operation in ES6 class, you cannot use CoffeeScript, since vmp-core class is defined in ES6 class which is incompatible with CoffeScript-v1 used in Atom.
 
-##### Directly define in init.js
+#### Directly define in `init.js`
+
+- init.js
 
 ```js
 consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
@@ -95,7 +98,7 @@ consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
 })
 ```
 
-##### Load external file from init.cofee
+#### require js file from `init.cofee`
 
 - init.coffee
 
