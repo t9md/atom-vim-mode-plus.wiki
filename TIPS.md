@@ -7,7 +7,6 @@
   - [Define command for multiple keystroke.](#define-command-for-multiple-keystroke)
   - [How can I use `ctrl-w` to close pane?](#how-can-i-use-ctrl-w-to-close-pane)
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
-  - [Clear multiple selection when escaped from `insert` mode](#clear-multiple-selection-when-escaped-from-insert-mode)
   - [Use system-clipboard only when you use `space` as leaderkey](#use-system-clipboard-only-when-you-use-space-as-leaderkey)
   - [Delete without saving to register.](#delete-without-saving-to-register)
 
@@ -156,32 +155,6 @@ Here is example when you don't use disable-keybindings package with vim-mode-plu
 ```coffeescript
 'atom-text-editor.vim-mode-plus.insert-mode':
   'j k': 'vim-mode-plus:activate-normal-mode' # jk to escape
-```
-
-## Clear multiple selection when escaped from `insert` mode
-
-In vim-mode-plus, `visual-block` mode is achieved by using multiple-cursor(=or selection).  
-When you enter `insert` mode from `visual-block` mode then escaped from `insert` mode, multiple cursors created in `visual-block` mode is not cleared.  
-This behavior diff against pure Vim is by intention, by keeping multiple cursor, you can continue multi-cursor operation in `normal` mode.  
-
-If you don't want this default behavior, paste following code snippet in your `init.coffee`.  
-It clear multiple cursor at the timing you exit from `insert` mode.  
-
-```coffeescript
-consumeService = (packageName, providerName, fn) ->
-  disposable = atom.packages.onDidActivatePackage (pack) ->
-    return unless pack.name is packageName
-    service = pack.mainModule[providerName]()
-    fn(service)
-    disposable.dispose()
-
-consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
-  {observeVimStates} = service
-
-  observeVimStates (vimState) ->
-    vimState.modeManager.onDidDeactivateMode ({mode}) ->
-      if mode is 'insert'
-        vimState.editor.clearSelections()
 ```
 
 ## Use system-clipboard only when you use `space` as leaderkey

@@ -6,24 +6,26 @@
   - [[Basic] 5 lines moveUp/moveDown motion](#basic-5-lines-moveupmovedown-motion)
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
-  - [[Advanced] Modifying existing motion](#advanced-modifying-existing-motion)
   - [[Advanced] DeleteWithBackholeRegister](#advanced-deletewithbackholeregister)
 
 <!-- TOC END -->
 
 # Overview
 
-You can extend vim-mode-plus by adding your original Motion/Operator/TextObject.  
-You don't even create Atom package, just adding small code in your `init.coffee` is enough.  
-I'll explain here HOW-TO.  
+:rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
+From vmp v1.9.0, you can not user CoffeeScript to extend vmp.  
+Why? vmp's operations are implemented as ES6 class which is incompatible with CoffeeScript's class.  
+:rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
 
-First define following function in your `init.coffee`
+You can create original Motion/Operator/TextObject by extending existing operation class defined in vmp-core.  
+
+First define following function in your `init.js` or `init.coffee`
 
 - init.coffee
 
 ```coffeescript
 # init.coffee
-# -------------------------
+# -coffeescript----------------------
 # General service consumer function
 consumeService = (packageName, providerName, fn) ->
   if atom.packages.isPackageActive(packageName)
@@ -36,35 +38,34 @@ consumeService = (packageName, providerName, fn) ->
         fn(pack.mainModule[providerName]())
 ```
 
+- init.js
+
+```js
+function consumeService(packageName, functionName, fn) {
+  const consume = pack => fn(pack.mainModule[functionName]())
+
+  if (atom.packages.isPackageActive(packageName)) {
+    consume(atom.packages.getActivePackage(packageName))
+  } else {
+    const disposable = atom.packages.onDidActivatePackage(pack => {
+      if (pack.name === packageName) {
+        disposable.dispose()
+        consume(pack)
+      }
+    })
+  }
+}
+```
+
 # Examples
 
 ## [Simple] moveUp/moveDown motion
 
 All vim-mode-plus's commands must inherit `Base` class directly or indirectly.  
-Above `registerCommand()` function is Base class's function.  
-When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case** string by prefixing `@commandPrefix`.  
+Above `registerCommand()` function is Base class's static function.  
+When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case** string by prefixing `klass.commandPrefix`.  
 So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
 All the rest you have to do is set keymap for those commands.  
-
-* init.coffee
-
-```coffeescript
-consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
-  Motion = Base.getClass('Motion')
-  class MoveUp extends Motion
-    @commandPrefix: 'vim-mode-plus-user'
-    moveCursor: (cursor) ->
-      cursor.moveUp()
-
-  class MoveDown extends Motion
-    @commandPrefix: 'vim-mode-plus-user'
-    moveCursor: (cursor) ->
-      cursor.moveDown()
-
-  MoveUp.registerCommand() # `vim-mode-plus-user:move-up`
-  MoveDown.registerCommand() # `vim-mode-plus-user:move-up`
-
-```
 
 * keymap.cson
 
@@ -74,47 +75,104 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
   'k': 'vim-mode-plus-user:move-up'
 ```
 
-## [Basic] InsertSpaces operator which insert specified count of spaces
+You must define vmp operation in ES6 class, you cannot use CoffeeScript, since vmp-core class is defined in ES6 class which is incompatible with CoffeScript-v1 used in Atom.
+
+##### Directly define in init.js
+
+```js
+consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
+  class MoveUp extends Base.getClass("Motion") {
+    moveCursor(cursor) {
+      cursor.moveUp()
+    }
+  }
+  MoveUp.commandPrefix = "vim-mode-plus-user"
+  MoveUp.registerCommand()
+
+  class MoveDown extends MoveUp {
+    moveCursor(cursor) {
+      cursor.moveDown()
+    }
+  }
+  MoveDown.registerCommand()
+})
+```
+
+##### Load external file from init.cofee
 
 - init.coffee
 
 ```coffeescript
-class InsertSpaces extends Base.getClass('Operator')
-  @commandPrefix: 'vim-mode-plus-user'
-  @registerCommand()
-  requireTarget: false
-  execute: ->
-    @editor.insertText(" ".repeat(@getCount()))
+consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
+  commands = require('./load-vmp-commands')(service)
+  for name, klass of commands
+    klass.commandPrefix = "vim-mode-plus-user"
+    klass.registerCommand()
+```
 
-# keymap.cson
-#  'atom-text-editor.vim-mode-plus.normal-mode':
-#    'g space': 'vim-mode-plus-user:insert-spaces'
-#
-# Description
-#   keystroke '3 g space' insert three spaces at cursor position
-#   multi-selection support, can repeat by `.`
+- load-vmp-commands.js
+
+```js
+module.exports = function loadVmpCommands({Base}) {
+  class MoveUp extends Base.getClass("Motion") {
+    moveCursor(cursor) {
+      cursor.moveUp()
+    }
+  }
+
+  class MoveDown extends MoveUp {
+    moveCursor(cursor) {
+      cursor.moveDown()
+    }
+  }
+  return {MoveUp, MoveDown}
+}
+```
+
+## [Basic] InsertSpaces operator which insert specified count of spaces
+
+- init.js
+
+```js
+"use babel"
+
+class InsertSpaces extends Base.getClass('Operator') {
+  static commandPrefix = 'vim-mode-plus-user'
+  requireTarget = false
+
+  execute() {
+    this.editor.insertText(" ".repeat(this.getCount()))
+  }
+}
+InsertSpaces.registerCommand()
+
+// keymap.cson
+//  'atom-text-editor.vim-mode-plus.normal-mode':
+//    'g space': 'vim-mode-plus-user:insert-spaces'
+//
+// Description
+//   keystroke '3 g space' insert three spaces at cursor position
+//   multi-selection support, can repeat by `.`
 ```
 
 ## [Basic] 5 lines moveUp/moveDown motion
 
-* init.coffee
+* init.js
 
-```coffeescript
-consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
-  {Base} = service
+```js
+"use babel"
 
-  MoveUp = Base.getClass('MoveUp')
-  MoveDown = Base.getClass('MoveDown')
+class MoveFiveLinesUp extends Base.getClass("MoveUp") {
+  static commandPrefix = "vim-mode-plus-user"
+  defaultCount = 5
+}
+MoveFiveLinesUp.registerCommand()
 
-  class MoveFiveLinesUp extends MoveUp
-    @commandPrefix: 'vim-mode-plus-user'
-    @registerCommand()
-    defaultCount: 5
-
-  class MoveFiveLinesDown extends MoveDown
-    @commandPrefix: 'vim-mode-plus-user'
-    @registerCommand()
-    defaultCount: 5
+class MoveFiveLinesDown extends Base.getClass("MoveDown") {
+  static commandPrefix = "vim-mode-plus-user"
+  defaultCount = 5
+}
+MoveFiveLinesDown.registerCommand()
 ```
 
 - keymap.cson
@@ -129,37 +187,33 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
 
 MoveUp/MoveDown to row which have same level of indentation.
 
-* init.coffee
+* init.js
 
-```coffeescript
-consumeVimModePlus = getConsumer 'vim-mode-plus', 'provideVimModePlus'
-requireVimModePlus = (path) ->
-  packPath = atom.packages.resolvePackagePath('vim-mode-plus')
-  require "#{packPath}/lib/#{path}"
+```js
+"use babel"
 
-consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
-  _ = require 'underscore-plus'
-  {getIndentLevelForBufferRow} = requireVimModePlus './utils'
+// borrow MoveUpToEdge.prototype.getScanRows()
+class MoveUpToSameIndent Base.getClass("MoveUpToEdge") {
+  static commandPrefix = "vim-mode-plus-user"
 
-  class MoveUpToSameIndent extends Base.getClass('MoveUpToNonBlank')
-    @commandPrefix: 'vim-mode-plus-user'
-    moveCursor: (cursor) ->
-      cursorRow = cursor.getBufferRow()
-      baseIndentLevel = getIndentLevelForBufferRow(@editor, cursorRow)
-      column = cursor.getBufferColumn()
-      @countTimes =>
-        newRow = _.detect @getScanRows(cursor), (row) =>
-          not @editor.isBufferRowBlank(row) and
-            getIndentLevelForBufferRow(@editor, row) is baseIndentLevel
-        if newRow?
-          cursor.setBufferPosition([newRow, column])
+  moveCursor(cursor) {
+    const cursorRow = cursor.getBufferRow()
+    const baseIndentLevel = this.utils.getIndentLevelForBufferRow(this.editor, cursorRow)
+    const column = cursor.getBufferColumn()
+    this.countTimes(() => {
+      const newRow = this.getScanRows(cursor).find(
+        row => this.utils.getIndentLevelForBufferRow(this.editor, row) === baseIndentLevel
+      )
+      if (newRow != null) cursor.setBufferPosition([newRow, column])
+    })
+  }
+}
+MoveUpToSameIndent.registerCommand()
 
-  class MoveDownToSameIndent extends MoveUpToSameIndent
-    @extend()
-    direction: 'down'
-
-  MoveUpToSameIndent.registerCommand()
-  MoveDownToSameIndent.registerCommand()
+class MoveDownToSameIndent extends MoveUpToSameIndent {
+  direction = "down"
+}
+MoveDownToSameIndent.registerCommand()
 ```
 
 * keymap.cson
@@ -172,79 +226,48 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
 
 ## [Advanced] TransformString by external command
 
-By extending TransformStringByExternalCommand, user can add string transformer via external command(e.g. `sort`, `wc`).  
-
-
-- init.coffee
+By extending TransformStringByExternalCommand, user can add string transformer via external command.
 
 ```coffeescript
-consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
-  TransformStringByExternalCommand = Base.getClass('TransformStringByExternalCommand')
+const TransformStringByExternalCommand = Base.getClass("TransformStringByExternalCommand")
+class CoffeeCompile extends TransformStringByExternalCommand {
+  command = "coffee"
+  args = ["-csb", "--no-header"]
+}
 
-  class Sort extends TransformStringByExternalCommand
-    command: 'sort'
+class CoffeeEval extends TransformStringByExternalCommand {
+  command = "coffee"
+  args = ["-se"]
+  getStdin(selection) {
+    return `console.log ${selection.getText()}`
+  }
+}
 
-  class SortNumerical extends Sort
-    command: 'sort'
-    args: ['-n']
+class CoffeeInspect extends TransformStringByExternalCommand {
+  command = "coffee"
+  args = ["-se"]
+  getStdin(selection) {
+    return `{inspect} = require 'util';console.log ${selection.getText()}`
+  }
+}
 
-  class ReverseSort extends SortNumerical
-    args: ['-r']
-
-  class ReverseSortNumerical extends ReverseSort
-    args: ['-rn']
-
-  class CoffeeCompile extends TransformStringByExternalCommand
-    command: 'coffee'
-    args: ['-csb', '--no-header']
-    getNewText: (text) ->
-      @input.shift().replace(/\n$/, '')
-
-  userTransformers = [
-    Sort, SortNumerical, ReverseSort, ReverseSortNumerical, CoffeeCompile
-  ]
-  TransformStringBySelectList = Base.getClass('TransformStringBySelectList')
-  for transformer in userTransformers
-    transformer.commandPrefix = 'vim-mode-plus-user'
-    transformer.registerCommand()
-    # Push user transformer to transformers so that I can choose my transformers
-    # via transform-string-by-select-list command.
-    TransformStringBySelectList::transformers.push(transformer)
-
-  # Just for demonstration, Simplify IncrementNumber and DecrementNumber
-  Base.getClass('IncrementNumber')::displayName = '++'
-  Base.getClass('DecrementNumber')::displayName = '--'
-```
-
-## [Advanced] Modifying existing motion
-
-In this example, directly modify existing motion to prevent cursor position change as a result of scrolling.
-Thus, making `ctrl-f`, `ctrl-b`, `ctrl-u` and `ctrl-d` to do only scroll without changing cursor position.
-You can go back to cursor position by `escape`.
-
-```coffeescript
-consumeService 'vim-mode-plus', 'provideVimModePlus', ({Base}) ->
-   # Override prototype function to do nothing(to prevent cursor position change.).
-   # This require understanding existing implementation and not recommended since it affects
-   # all the motions which inherits this class(in this case ctrl-b, ctrl-u, ctrl-d).
-  Base.getClass('ScrollFullScreenDown')::moveCursor = ->
+for (const klass of [CoffeeCompile, CoffeeEval, CoffeeInspect]) {
+  klass.commandPrefix = "vim-mode-plus-user"
+  klass.registerCommand()
+}
 ```
 
 ## [Advanced] DeleteWithBackholeRegister
 
-* init.coffee
-
-```coffeescript
-consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
-  {Base} = service
-
-  Delete = Base.getClass('Delete')
-  class DeleteWithBackholeRegister extends Delete
-    @commandPrefix: 'vim-mode-plus-user'
-    @registerCommand()
-    execute: ->
-      @vimState.register.name = "_"
-      super
+```js
+class DeleteWithBackholeRegister extends Base.getClass("Delete") {
+  execute() {
+    this.vimState.register.name = "_"
+    super.execute()
+  }
+  DeleteWithBackholeRegister.commandPrefix = "vim-mode-plus-user"
+  DeleteWithBackholeRegister.registerCommand()
+}
 ```
 
 * keymap.cson

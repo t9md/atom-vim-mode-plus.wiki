@@ -5,7 +5,6 @@
 - [Operations package](#operations-package-1)
     - [vim-mode-plus-move-to-symbols by t9md](#vim-mode-plus-move-to-symbols-by-t9md)
     - [vim-mode-plus-jasmine-increase-focus by t9md](#vim-mode-plus-jasmine-increase-focus-by-t9md)
-    - [vim-mode-plus-subword-movement by crshd](#vim-mode-plus-subword-movement-by-crshd)
     - [vim-mode-plus-replace-with-execution by t9md](#vim-mode-plus-replace-with-execution-by-t9md)
     - [vim-mode-plus-move-selected-text by t9md](#vim-mode-plus-move-selected-text-by-t9md)
     - [quick-highlight by t9md](#quick-highlight-by-t9md)
@@ -14,7 +13,6 @@
 - [Other package](#other-package-1)
     - [ex-mode by lloeki and jazzpi](#ex-mode-by-lloeki-and-jazzpi)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
-    - [vim-mode-plus-project-find-from-search by t9md :rotating_light: DEPRECATED :rotating_light:](#vim-mode-plus-project-find-from-search-by-t9md-rotating_light-deprecated-rotating_light)
     - [narrow by t9md](#narrow-by-t9md)
     - [keymaps-for-surround by t9md](#keymaps-for-surround-by-t9md)
     - [demo-mode by t9md](#demo-mode-by-t9md)
@@ -46,15 +44,9 @@ Symbols are where you can move with `cmd-r` command.
 
 Provide operator to increase/decrease focus level text of jasmine spec.
 
-### [vim-mode-plus-subword-movement](https://atom.io/packages/vim-mode-plus-subword-movement) by crshd
-
-**From vmp v0.77.0 subword is natively supported, so no need to install this pacakge**
-
-Provide motion and text-object for subword.
-
 ### [vim-mode-plus-replace-with-execution](https://atom.io/packages/vim-mode-plus-replace-with-execution) by t9md
 
-Replace selected text with the result of stdout of execution.  
+Execute selected text as command, then replace with output of execution.  
 
 ### [vim-mode-plus-move-selected-text](https://atom.io/packages/vim-mode-plus-move-selected-text) by t9md
 
@@ -82,11 +74,6 @@ Duplicate text selected by a motion or text-object.
 Recommend this package over my experimental vim-mode-plus-ex-mode.  
 
 ### [vim-mode-plus-ex-mode](https://atom.io/packages/vim-mode-plus-ex-mode) by t9md
-
-### [vim-mode-plus-project-find-from-search](https://atom.io/packages/vim-mode-plus-project-find-from-search) by t9md :rotating_light: DEPRECATED :rotating_light:
-
-**Merged to vim-mode-plus's core from vim-mode-plus v0.68.0**  
-Seamless flow from vmp's search(`/`, `?`) to find-and-replace's project-find.
 
 ### [narrow](https://atom.io/packages/narrow) by t9md
 
