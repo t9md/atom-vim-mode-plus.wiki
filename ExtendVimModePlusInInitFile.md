@@ -1,7 +1,9 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
 - [Overview](#overview)
+  - [1. Define consumeService utility functions](#1-define-consumeservice-utility-functions)
+  - [2. Define your own operation class and register command](#2-define-your-own-operation-class-and-register-command)
+  - [3. Configure keymap if necessary](#3-configure-keymap-if-necessary)
 - [Examples](#examples)
-  - [[Simple] moveUp/moveDown motion](#simple-moveupmovedown-motion)
   - [[Basic] InsertSpaces operator which insert specified count of spaces](#basic-insertspaces-operator-which-insert-specified-count-of-spaces)
   - [[Basic] 5 lines moveUp/moveDown motion](#basic-5-lines-moveupmovedown-motion)
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
@@ -12,14 +14,23 @@
 
 # Overview
 
+You can create original Motion/Operator/TextObject by extending existing operation class defined in vmp-core.  
+
 :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
-From vmp v1.9.0, you can not use CoffeeScript to extend vmp.  
+From vmp v1.9.0, you must use JavaScript(ES6 class) to extend vmp, CoffeeScript-v1 is no longer supported to extend vmp.  
 Why? vmp's operations are implemented as ES6 class which is incompatible with CoffeeScript's class.  
 :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
 
-You can create original Motion/Operator/TextObject by extending existing operation class defined in vmp-core.  
 
-First define following function in your `init.js` or `init.coffee`
+Here is the steps.
+
+1. Define consumeService utility functions(one time).
+2. Define your own operation class and register command.
+3. Configure keymap if necessary
+
+## 1. Define consumeService utility functions
+
+As preparation, define following function in your `init.js` or `init.coffee`
 
 - init.coffee
 
@@ -55,29 +66,26 @@ function consumeService(packageName, functionName, fn) {
 }
 ```
 
-# Examples
+## 2. Define your own operation class and register command
 
-## [Simple] moveUp/moveDown motion
+As simple example we will define our own version of `move-up`/`move-down` motion.  
 
-All vim-mode-plus's commands must inherit `Base` class directly or indirectly.  
-Above `registerCommand()` function is Base class's static function.  
-When you call `registerCommand` your class name(`MoveUp` or `MoveDown` here) is transformed to **dash-case** string by prefixing `klass.commandPrefix`.  
-So you get `vim-mode-plus-user:move-up` and `vim-mode-plus-user:move-down` commands here.  
-All the rest you have to do is set keymap for those commands.  
-
-* keymap.cson
-
-```coffeescript
-'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-  'j': 'vim-mode-plus-user:move-down'
-  'k': 'vim-mode-plus-user:move-up'
-```
+- All vmp command class must inherit `Base` class directly or indirectly.  
+- You can register command by calling `Base.registerCommand()` static fucntion.
+- Comand name is derived from class name by `klass.commandPrefix + ':' + _.dasherize(klass.name)`.
+  - When `klass.commandPrefix` is `vim-mode-plus-user`
+    - `MoveUp.registerCommand()` register `vim-mode-plus-user:move-up`
+    - `MoveDown.registerCommand()` register `vim-mode-plus-user:move-down`
 
 **You must define vmp operation in ES6 class, you cannot use CoffeeScript**, since vmp-core class is defined in ES6 class which is incompatible with CoffeScript-v1 used in Atom.
 
+You have two option for how to load vmp command.
+- Use `init.js` and define vmp-commands directly in `init.js`
+- Use `init.coffee` and require js file to load vmp-commands.
+
 #### Directly define in `init.js`
 
-- init.js
+- `init.js`
 
 ```js
 consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
@@ -100,7 +108,7 @@ consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
 
 #### require js file from `init.cofee`
 
-- init.coffee
+- `init.coffee`
 
 ```coffeescript
 consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
@@ -110,7 +118,7 @@ consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
     klass.registerCommand()
 ```
 
-- load-vmp-commands.js
+- `load-vmp-commands.js`
 
 ```js
 module.exports = function loadVmpCommands({Base}) {
@@ -128,6 +136,18 @@ module.exports = function loadVmpCommands({Base}) {
   return {MoveUp, MoveDown}
 }
 ```
+
+## 3. Configure keymap if necessary
+
+* keymap.cson
+
+```coffeescript
+'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+  'j': 'vim-mode-plus-user:move-down'
+  'k': 'vim-mode-plus-user:move-up'
+```
+
+# Examples
 
 ## [Basic] InsertSpaces operator which insert specified count of spaces
 
