@@ -73,7 +73,7 @@ All the rest you have to do is set keymap for those commands.
   'k': 'vim-mode-plus-user:move-up'
 ```
 
-You must define vmp operation in ES6 class, you cannot use CoffeeScript, since vmp-core class is defined in ES6 class which is incompatible with CoffeScript-v1 used in Atom.
+**You must define vmp operation in ES6 class, you cannot use CoffeeScript**, since vmp-core class is defined in ES6 class which is incompatible with CoffeScript-v1 used in Atom.
 
 #### Directly define in `init.js`
 
