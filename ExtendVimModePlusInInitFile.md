@@ -24,9 +24,6 @@ First define following function in your `init.js` or `init.coffee`
 - init.coffee
 
 ```coffeescript
-# init.coffee
-# -coffeescript----------------------
-# General service consumer function
 consumeService = (packageName, providerName, fn) ->
   if atom.packages.isPackageActive(packageName)
     pack = atom.packages.getActivePackage(packageName)
