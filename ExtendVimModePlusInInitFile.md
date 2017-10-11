@@ -9,6 +9,7 @@
   - [[Advanced] move-up(down)-to-same-indent](#advanced-move-updown-to-same-indent)
   - [[Advanced] TransformString by external command](#advanced-transformstring-by-external-command)
   - [[Advanced] DeleteWithBackholeRegister](#advanced-deletewithbackholeregister)
+  - [[Advanced] InsertCharacter](#advanced-insertcharacter)
 
 <!-- TOC END -->
 
@@ -298,4 +299,27 @@ class DeleteWithBackholeRegister extends Base.getClass("Delete") {
 
 'atom-text-editor.vim-mode-plus.delete-with-backhole-register-pending':
   'd': 'vim-mode-plus-user:delete-with-backhole-register' # to support `\ d d`.
+```
+
+## [Advanced] InsertCharacter
+
+```js
+"use babel" // This must be at top of file
+
+class InsertCharacter extends Base.getClass("Operator") {
+  static commandPrefix = "vim-mode-plus-user"
+  requireInput = true
+  target = "Empty"
+
+  initialize() {
+    this.readChar()
+    return super.initialize()
+  }
+
+  mutateSelection(selection) {
+    const point = selection.getHeadBufferPosition()
+    this.editor.setTextInBufferRange([point, point], this.input.repeat(this.getCount()))
+  }
+}
+InsertCharacter.registerCommand()
 ```
