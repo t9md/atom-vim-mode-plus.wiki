@@ -4,6 +4,7 @@
   - [In insert-mode, hitting `escape` to close autocomplete popup result in `normal-mode`, but want to remain in `insert-mode`.](#in-insert-mode-hitting-escape-to-close-autocomplete-popup-result-in-normal-mode-but-want-to-remain-in-insert-mode)
   - [Hide indent-guide on last buffer row.](#hide-indent-guide-on-last-buffer-row)
   - [Highlight cursor-line differently depending on current mode.](#highlight-cursor-line-differently-depending-on-current-mode)
+  - [Hide vmp's statusbar information completely](#hide-vmps-statusbar-information-completely)
   - [Define command for multiple keystroke.](#define-command-for-multiple-keystroke)
   - [How can I use `ctrl-w` to close pane?](#how-can-i-use-ctrl-w-to-close-pane)
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
@@ -91,6 +92,16 @@ Set following code in your `styles.less` and modify it as you want.
 .cursor-line-background(normal-mode, fadeout(gray, 80%));
 .cursor-line-background(insert-mode, fadeout(green, 80%));
 .cursor-line-background(operator-pending-mode, fadeout(yellow, 80%));
+```
+
+## Hide vmp's statusbar information completely
+
+Set following in your `style.less`.
+
+```less
+#status-bar-vim-mode-plus {
+  display: none;
+}
 ```
 
 ## Define command for multiple keystroke.
