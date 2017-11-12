@@ -313,7 +313,7 @@ class InsertCharacter extends Base.getClass("Operator") {
 
   initialize() {
     this.readChar()
-    return super.initialize()
+    super.initialize()
   }
 
   mutateSelection(selection) {
