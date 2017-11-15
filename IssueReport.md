@@ -1,4 +1,4 @@
-<!-- TOC START min:1 max:3 -->
+<!-- TOC START min:1 max:3 link:true update:true -->
   - [For all issue.](#for-all-issue)
   - [Some keybinding not working?](#some-keybinding-not-working)
   - [Ideal issue reporting](#ideal-issue-reporting)
@@ -30,8 +30,6 @@ Node    : 5.10.0
 - You can observe how Atom understand your keystroke by activating "Keybinding Resolver: Toggle"(<kdb>Cmd-.</kbd>). How "Keybinging Resolver" says against your keystroke.
 
 ## Ideal issue reporting
-
-You can ignore following guide if you want.
 
 #### Carefully pick descriptive and concise issue subject.
 So that me and other user can easily identify distinctive issue.
