@@ -31,15 +31,32 @@ Node    : 5.10.0
 
 ## Ideal issue reporting
 
-#### Carefully pick descriptive and concise issue subject.
-So that me and other user can easily identify distinctive issue.
+#### What do you want?(New feature? Config option? Fix behavior dissatisfaction?)
+
+Describe your expectation with **short** sentence, before starting **long explanation**.
+
+#### Contrast with current behavior
+
+If you want behavioral change, describe current behavior with sample text, operations(keystrokes) and result.
+
+#### Ask yourself why?
+
+Why do you think its important? You use it frequently?
+Give me typical use case. Other user also benefits by solving this problem?
+
+#### Descriptive subject
+
+So that I and other user can easily understand and distinguish issue among other issues.
 
 #### What do you want?(New feature? Config option? Fix behavior dissatisfaction?)
-Describe your expectation with short sentence, before diving into detailed explanation.
 
-#### But what actually is.
-If your expectation is to change current behavior, give me the sample text, operation(`keystrokes`) and result.
+Describe your expectation with **short** sentence, before starting **long explanation**.
 
-#### Why?
+#### Contrast with current behavior
+
+If you want behavioral change, describe current behavior with sample text, operations(keystrokes) and result.
+
+#### Ask yourself why?
+
 Why do you think its important? You use it frequently?
 Give me typical use case. Other user also benefits by solving this problem?
