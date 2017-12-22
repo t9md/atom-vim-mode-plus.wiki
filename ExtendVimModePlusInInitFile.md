@@ -308,13 +308,8 @@ class DeleteWithBackholeRegister extends Base.getClass("Delete") {
 
 class InsertCharacter extends Base.getClass("Operator") {
   static commandPrefix = "vim-mode-plus-user"
-  requireInput = true
   target = "Empty"
-
-  initialize() {
-    this.readChar()
-    super.initialize()
-  }
+  readInputAfterSelect = true
 
   mutateSelection(selection) {
     const point = selection.getHeadBufferPosition()
