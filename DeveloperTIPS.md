@@ -30,6 +30,7 @@ You can reload code by just hitting `f7` to check behavior whenever you saved mo
 To accelerate your dev of vmp-plugin, you can hot-reload vmp and vmp-plugin by `vim-mode-plus:reload-with-dependencies`.
 
 First, open your `config.cson` and add your vmp-plugin pkg name in your `devReloadPackages`.
+These listed plugin packages are reloaded after vmp reload was finished.
 
 ```CoffeeScript
   "vim-mode-plus":
@@ -43,7 +44,7 @@ First, open your `config.cson` and add your vmp-plugin pkg name in your `devRelo
 Then start development with following workflow!
 
 1. Open Atom in dev mode like `atom -d .`
-2. Define operator/motion/text-object class. (e.g. eadd `NewOperator` class in `operator.js`)
+2. Edit your vmp-plugin codes.
 4. Execute `vim-mode-plus:reload-with-dependencies`
 5. Check behavior via executing `vim-mode-plus:new-operator` from command-palette.
 6. Define appropriate keymap if necessary.
