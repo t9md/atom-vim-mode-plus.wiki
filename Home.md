@@ -14,6 +14,7 @@
 - [[CreateVimModePlusPlugin]]
 - [[ListOfVimModePlusPlugins]]
 - [atom-vim-mode-plus-plugin-sample](https://github.com/t9md/atom-vim-mode-plus-plugin-sample)
+- [[DeveloperTIPS]]
 
 # What command, feature is available in vmp?
 

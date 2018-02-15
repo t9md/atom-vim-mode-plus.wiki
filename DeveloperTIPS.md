@@ -1,10 +1,10 @@
 <!-- TOC START min:1 max:3 link:true update:true -->
-    - [Workflow when adding new Operation](#workflow-when-adding-new-operation)
-    - [Workflow when development in vmp-plugin](#workflow-when-development-in-vmp-plugin)
+  - [Workflow when adding new Operation](#workflow-when-adding-new-operation)
+  - [Workflow when development in vmp-plugin](#workflow-when-development-in-vmp-plugin)
 
 <!-- TOC END -->
 
-### Workflow when adding new Operation
+## Workflow when adding new Operation
 
 1. open Atom in dev mode like `atom -d .`
 2. define operator/motion/text-object class. (e.g. eadd `NewOperator` class in `operator.js`)
@@ -26,7 +26,7 @@ So if you keymap `f7` to `vim-mode-plus:reload-with-dependencies` command in you
 You can reload code by just hitting `f7` while interactive/incremental development.
 
 
-### Workflow when development in vmp-plugin
+## Workflow when development in vmp-plugin
 
 To accelerate your dev of vmp-plugin, you can hot-reload vmp and vmp-plugin by `vim-mode-plus:reload-with-dependencies`.
 
