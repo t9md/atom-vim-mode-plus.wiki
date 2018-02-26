@@ -10,6 +10,9 @@
   - [Escape from insert-mode by typing <kbd>jk</kbd> quickly.](#escape-from-insert-mode-by-typing-jk-quickly)
   - [Use system-clipboard only when you use `space` as leaderkey](#use-system-clipboard-only-when-you-use-space-as-leaderkey)
   - [Delete without saving to register.](#delete-without-saving-to-register)
+    - [1. Specify `blackhole` register explicitly.](#1-specify-blackhole-register-explicitly)
+    - [2. Define your own command to statically use `blackhole` register in your `init.js`](#2-define-your-own-command-to-statically-use-blackhole-register-in-your-initjs)
+    - [3. Configure `delete` operation do not update register](#3-configure-delete-operation-do-not-update-register)
 
 <!-- TOC END -->
 
@@ -184,20 +187,25 @@ From v0.66.0
 
 ## Delete without saving to register.
 
-You have THREE option, choose whichever you like.
+You have three option, choose whichever you like.
 
-1. Specify `blackhole` register explicitly.
-  - By using `_`(`blackhole`) register, your operation does not update register.
-  - For example `" _ d d` delete line without updating register.
-  - If typing `" _` before `d d` is tedious, you can shorten it by setting keymap for `" _` part.
-  - keymap.cson
-    ```coffeescript
-    'atom-text-editor.vim-mode-plus:not(.insert-mode)':
-      '\\': 'vim-mode-plus:set-register-name-to-_'
-    ```
-  - So normal `d` delete update register, `\ d`(if you keymap `\`) delete without updating register.
-2. Define your own command to statically use `blackhole` register in your `init.js`
-  - See [[ExtendVimModePlusInInitFile#advanced-deletewithbackholeregister]]
-3. Configure `delete` operation do not update register
-  - This is the easiest, but you no longer can delete with updating register.
-  - Find `Blackhole Registered Operators` configuration in vmp setting-view then set `delete*`.
+### 1. Specify `blackhole` register explicitly.
+
+- By using `_`(`blackhole`) register, your operation does not update register.
+- For example `" _ d d` delete line without updating register.
+- If typing `" _` before `d d` is tedious, you can shorten it by setting keymap for `" _` part.
+- keymap.cson
+  ```coffeescript
+  'atom-text-editor.vim-mode-plus:not(.insert-mode)':
+    '\\': 'vim-mode-plus:set-register-name-to-_'
+  ```
+- So normal `d` delete update register, `\ d`(if you keymap `\`) delete without updating register.
+
+### 2. Define your own command to statically use `blackhole` register in your `init.js`
+
+See [[ExtendVimModePlusInInitFile#advanced-deletewithbackholeregister]]
+
+### 3. Configure `delete` operation do not update register
+
+- This is the easiest, but you no longer can delete with updating register.
+- Find `Blackhole Registered Operators` configuration in vmp setting-view then set `delete*`.
