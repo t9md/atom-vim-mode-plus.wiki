@@ -22,49 +22,47 @@ From vmp v1.9.0, you must use JavaScript(ES6 class) to extend vmp, CoffeeScript-
 Why? vmp's operations are implemented as ES6 class which is incompatible with CoffeeScript's class.  
 :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light: :rotating_light:  
 
-
 Here is the steps.
 
-1. Define consumeService utility functions(one time).
-2. Define your own operation class and register command.
-3. Configure keymap if necessary
+1. Define your own operation in your `init.js`
+2. Configure keymap if necessary
 
 ## 1. Define consumeService utility functions
 
-As preparation, define following function in your `init.js` or `init.coffee`
+See this template
 
-- init.coffee
+```javascript
+function consumeVimModePlusService(callback) {
+  const consume = (pack) => callback(pack.mainModule.provideVimModePlus())
 
-```coffeescript
-consumeService = (packageName, functionName, fn) ->
-  consume = (pack) -> fn(pack.mainModule[functionName]())
-
-  if atom.packages.isPackageActive(packageName)
-    consume(atom.packages.getActivePackage(packageName))
-  else
-    disposable = atom.packages.onDidActivatePackage (pack) ->
-      if pack.name is packageName
-        disposable.dispose()
-        consume(pack)
-```
-
-- init.js
-
-```js
-function consumeService(packageName, functionName, fn) {
-  const consume = pack => fn(pack.mainModule[functionName]())
-
-  if (atom.packages.isPackageActive(packageName)) {
-    consume(atom.packages.getActivePackage(packageName))
+  const pack = atom.packages.getActivePackage('vim-mode-plus')
+  if (pack) {
+    consume(pack)
   } else {
     const disposable = atom.packages.onDidActivatePackage(pack => {
-      if (pack.name === packageName) {
+      if (pack.name === 'vim-mode-plus') {
         disposable.dispose()
         consume(pack)
       }
     })
   }
 }
+
+consumeVimModePlusService(service => {
+  // Define your own operation FROM HERE
+  class MyMotion extends service.getClass("Motion") {
+    execute() {
+      console.log("my motion!");
+    }
+  }
+  MyMotion.commandPrefix = "vim-mode-plus-user"
+
+  // `registerCommand()` here register "vim-mode-plus-user:my-motion" command
+  // Which log "my motion" to console when invoked.
+  MyMotion.registerCommand()
+
+  // Define your own operation TO HERE
+})
 ```
 
 ## 2. Define your own operation class and register command
@@ -73,24 +71,18 @@ As simple example we will define our own version of `move-up`/`move-down` motion
 
 - All vmp command class must inherit `Base` class directly or indirectly.  
 - You can register command by calling `Base.registerCommand()` static fucntion.
-- Comand name is derived from class name by `klass.commandPrefix + ':' + _.dasherize(klass.name)`.
+- Command name is derived from class name by `klass.commandPrefix + ':' + _.dasherize(klass.name)`.
   - When `klass.commandPrefix` is `vim-mode-plus-user`
     - `MoveUp.registerCommand()` register `vim-mode-plus-user:move-up`
     - `MoveDown.registerCommand()` register `vim-mode-plus-user:move-down`
 
 **You must define vmp operation in ES6 class, you cannot use CoffeeScript**, since vmp-core class is defined in ES6 class which is incompatible with CoffeScript-v1 used in Atom.
 
-You have two option for how to load vmp command.
-- Use `init.js` and define vmp-commands directly in `init.js`
-- Use `init.coffee` and require js file to load vmp-commands.
-
-#### Directly define in `init.js`
-
 - `init.js`
 
 ```js
-consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
-  class MoveUp extends Base.getClass("Motion") {
+consumeVimModePlusService(service => {
+  class MoveUp extends service.getClass("Motion") {
     moveCursor(cursor) {
       cursor.moveUp()
     }
@@ -105,37 +97,6 @@ consumeService("vim-mode-plus", "provideVimModePlus", ({Base}) => {
   }
   MoveDown.registerCommand()
 })
-```
-
-#### require js file from `init.cofee`
-
-- `init.coffee`
-
-```coffeescript
-consumeService 'vim-mode-plus', 'provideVimModePlus', (service) ->
-  commands = require('./load-vmp-commands')(service)
-  for name, klass of commands
-    klass.commandPrefix = "vim-mode-plus-user"
-    klass.registerCommand()
-```
-
-- `load-vmp-commands.js`
-
-```js
-module.exports = function loadVmpCommands({Base}) {
-  class MoveUp extends Base.getClass("Motion") {
-    moveCursor(cursor) {
-      cursor.moveUp()
-    }
-  }
-
-  class MoveDown extends MoveUp {
-    moveCursor(cursor) {
-      cursor.moveDown()
-    }
-  }
-  return {MoveUp, MoveDown}
-}
 ```
 
 ## 3. Configure keymap if necessary
@@ -157,15 +118,17 @@ module.exports = function loadVmpCommands({Base}) {
 ```js
 "use babel"
 
-class InsertSpaces extends Base.getClass('Operator') {
-  static commandPrefix = 'vim-mode-plus-user'
-  requireTarget = false
+consumeVimModePlusService(service => {
+  class InsertSpaces extends service.getClass('Operator') {
+    static commandPrefix = 'vim-mode-plus-user'
+    requireTarget = false
 
-  execute() {
-    this.editor.insertText(" ".repeat(this.getCount()))
+    execute() {
+      this.editor.insertText(" ".repeat(this.getCount()))
+    }
   }
-}
-InsertSpaces.registerCommand()
+  InsertSpaces.registerCommand()
+})
 
 // keymap.cson
 //  'atom-text-editor.vim-mode-plus.normal-mode':
@@ -183,17 +146,19 @@ InsertSpaces.registerCommand()
 ```js
 "use babel"
 
-class MoveFiveLinesUp extends Base.getClass("MoveUp") {
-  static commandPrefix = "vim-mode-plus-user"
-  defaultCount = 5
-}
-MoveFiveLinesUp.registerCommand()
+consumeVimModePlusService(service => {
+  class MoveFiveLinesUp extends service.getClass("MoveUp") {
+    static commandPrefix = "vim-mode-plus-user"
+    defaultCount = 5
+  }
+  MoveFiveLinesUp.registerCommand()
 
-class MoveFiveLinesDown extends Base.getClass("MoveDown") {
-  static commandPrefix = "vim-mode-plus-user"
-  defaultCount = 5
-}
-MoveFiveLinesDown.registerCommand()
+  class MoveFiveLinesDown extends service.getClass("MoveDown") {
+    static commandPrefix = "vim-mode-plus-user"
+    defaultCount = 5
+  }
+  MoveFiveLinesDown.registerCommand()
+})
 ```
 
 - keymap.cson
@@ -214,27 +179,29 @@ MoveUp/MoveDown to row which have same level of indentation.
 "use babel"
 
 // borrow MoveUpToEdge.prototype.getScanRows()
-class MoveUpToSameIndent Base.getClass("MoveUpToEdge") {
-  static commandPrefix = "vim-mode-plus-user"
+consumeVimModePlusService(service => {
+  class MoveUpToSameIndent service.getClass("MoveUpToEdge") {
+    static commandPrefix = "vim-mode-plus-user"
 
-  moveCursor(cursor) {
-    const cursorRow = cursor.getBufferRow()
-    const baseIndentLevel = this.utils.getIndentLevelForBufferRow(this.editor, cursorRow)
-    const column = cursor.getBufferColumn()
-    this.countTimes(() => {
-      const newRow = this.getScanRows(cursor).find(
-        row => this.utils.getIndentLevelForBufferRow(this.editor, row) === baseIndentLevel
-      )
-      if (newRow != null) cursor.setBufferPosition([newRow, column])
-    })
+    moveCursor(cursor) {
+      const cursorRow = cursor.getBufferRow()
+      const baseIndentLevel = this.utils.getIndentLevelForBufferRow(this.editor, cursorRow)
+      const column = cursor.getBufferColumn()
+      this.countTimes(() => {
+        const newRow = this.getScanRows(cursor).find(
+          row => this.utils.getIndentLevelForBufferRow(this.editor, row) === baseIndentLevel
+        )
+        if (newRow != null) cursor.setBufferPosition([newRow, column])
+      })
+    }
   }
-}
-MoveUpToSameIndent.registerCommand()
+  MoveUpToSameIndent.registerCommand()
 
-class MoveDownToSameIndent extends MoveUpToSameIndent {
-  direction = "down"
-}
-MoveDownToSameIndent.registerCommand()
+  class MoveDownToSameIndent extends MoveUpToSameIndent {
+    direction = "down"
+  }
+  MoveDownToSameIndent.registerCommand()
+})
 ```
 
 * keymap.cson
@@ -250,45 +217,49 @@ MoveDownToSameIndent.registerCommand()
 By extending TransformStringByExternalCommand, user can add string transformer via external command.
 
 ```coffeescript
-const TransformStringByExternalCommand = Base.getClass("TransformStringByExternalCommand")
-class CoffeeCompile extends TransformStringByExternalCommand {
-  command = "coffee"
-  args = ["-csb", "--no-header"]
-}
-
-class CoffeeEval extends TransformStringByExternalCommand {
-  command = "coffee"
-  args = ["-se"]
-  getStdin(selection) {
-    return `console.log ${selection.getText()}`
+consumeVimModePlusService(service => {
+  const TransformStringByExternalCommand = service.getClass("TransformStringByExternalCommand")
+  class CoffeeCompile extends TransformStringByExternalCommand {
+    command = "coffee"
+    args = ["-csb", "--no-header"]
   }
-}
 
-class CoffeeInspect extends TransformStringByExternalCommand {
-  command = "coffee"
-  args = ["-se"]
-  getStdin(selection) {
-    return `{inspect} = require 'util';console.log ${selection.getText()}`
+  class CoffeeEval extends TransformStringByExternalCommand {
+    command = "coffee"
+    args = ["-se"]
+    getStdin(selection) {
+      return `console.log ${selection.getText()}`
+    }
   }
-}
 
-for (const klass of [CoffeeCompile, CoffeeEval, CoffeeInspect]) {
-  klass.commandPrefix = "vim-mode-plus-user"
-  klass.registerCommand()
-}
+  class CoffeeInspect extends TransformStringByExternalCommand {
+    command = "coffee"
+    args = ["-se"]
+    getStdin(selection) {
+      return `{inspect} = require 'util';console.log ${selection.getText()}`
+    }
+  }
+
+  for (const klass of [CoffeeCompile, CoffeeEval, CoffeeInspect]) {
+    klass.commandPrefix = "vim-mode-plus-user"
+    klass.registerCommand()
+  }
+})
 ```
 
 ## [Advanced] DeleteWithBackholeRegister
 
 ```js
-class DeleteWithBackholeRegister extends Base.getClass("Delete") {
-  execute() {
-    this.vimState.register.name = "_"
-    super.execute()
+consumeVimModePlusService(service => {
+  class DeleteWithBackholeRegister extends service.getClass("Delete") {
+    execute() {
+      this.vimState.register.name = "_"
+      super.execute()
+    }
   }
   DeleteWithBackholeRegister.commandPrefix = "vim-mode-plus-user"
   DeleteWithBackholeRegister.registerCommand()
-}
+})
 ```
 
 * keymap.cson
@@ -306,15 +277,17 @@ class DeleteWithBackholeRegister extends Base.getClass("Delete") {
 ```js
 "use babel" // This must be at top of file
 
-class InsertCharacter extends Base.getClass("Operator") {
-  static commandPrefix = "vim-mode-plus-user"
-  target = "Empty"
-  readInputAfterSelect = true
+consumeVimModePlusService(service => {
+  class InsertCharacter extends service.getClass("Operator") {
+    static commandPrefix = "vim-mode-plus-user"
+    target = "Empty"
+    readInputAfterSelect = true
 
-  mutateSelection(selection) {
-    const point = selection.getHeadBufferPosition()
-    this.editor.setTextInBufferRange([point, point], this.input.repeat(this.getCount()))
+    mutateSelection(selection) {
+      const point = selection.getHeadBufferPosition()
+      this.editor.setTextInBufferRange([point, point], this.input.repeat(this.getCount()))
+    }
   }
-}
-InsertCharacter.registerCommand()
+  InsertCharacter.registerCommand()
+})
 ```
