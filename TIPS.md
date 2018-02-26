@@ -189,8 +189,8 @@ You have three option, choose whichever you like.
 #### 1. Specify `blackhole` register explicitly.
 
 - By using `_`(`blackhole`) register, your operation does not update register.
-- For example `" _ d d` delete line without updating register.
-- If typing `" _` before `d d` is tedious, you can shorten it by setting keymap for `" _` part.
+- For example `" _ d d` will delete the line but not add the line to your clipboard.
+- If typing the `" _` before `d d` is tedious, you can shorten it by setting keymap for `" _` part.
 - keymap.cson
   ```coffeescript
   'atom-text-editor.vim-mode-plus:not(.insert-mode)':
@@ -202,7 +202,7 @@ You have three option, choose whichever you like.
 
 See [[ExtendVimModePlusInInitFile#advanced-deletewithbackholeregister]]
 
-#### 3. Configure `delete` operation do not update register
+#### 3. In vim-mode-settings add `delete` to a blackhole registered operator
 
-- This is the easiest, but you no longer can delete with updating register.
-- Find `Blackhole Registered Operators` configuration in vmp setting-view then set `delete*`.
+- This is the easiest option, but will never allow a delete action to update the register.
+- Find the `Blackhole Registered Operators` configuration in vmp settings (you can find this in your installed packages area under preferences) then set `delete*`, which will apply this setting to all operators within the same family. You may also set other commands individually (like `change`) if you wish.
