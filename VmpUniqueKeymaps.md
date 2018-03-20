@@ -22,7 +22,8 @@
 - `g -` is mapped to `dash-case`
   - You can convert to dash-case for CamelCase-ed word by `g - c`.
 - `g space` is mapped to `compact-spaces`
-  - You can convert to `(a   b   c)` to `(a b c)` by `g space i (`.
+  - You can convert to <code>(a&nbsp;&nbsp;b&nbsp;&nbsp;c)</code> to `(a b c)` by `g space i (`.
+
 - `g |` is mapped to `trim-string`
   - You can convert to `" abc  "` to `"abc"` by `g | i "`.
 
