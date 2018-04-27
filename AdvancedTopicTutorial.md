@@ -69,8 +69,8 @@ This is 2nd paragraph text.
 
 ## 1. You know visual-mode
 
-You want to replace 1st whole paragraph to `abc`.  
-You select text of paragraph using `visual-mode`.   
+Say you want to replace the whole 1st paragraph with `abc`.  
+You first select the paragraph using `visual-mode`.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7b96df2182c13b519887e20210880fc93861a75c/img/vim-mode-plus/advanced-tutorial/step-1.gif)
 
@@ -79,12 +79,12 @@ You select text of paragraph using `visual-mode`.
 3. `i` to start `insert-mode`.
 4. Type `abc` then `escape`.
 
-DONE. well done.
+DONE. Well done.
 
 ## 2. Use TextObject
 
-You can do it better by using `TextObject`  
-You can select whole paragraph by `i p`(`inner-paragraph`).  
+You can do better by using `TextObject`.
+You can select the whole paragraph with `i p`(`inner-paragraph`).  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/c91703a5ec63cac74243f902d8b49939f3275c58/img/vim-mode-plus/advanced-tutorial/step-2.gif)
 
@@ -93,110 +93,111 @@ You can select whole paragraph by `i p`(`inner-paragraph`).
 3. `i` to start `insert-mode`.
 4. Type `abc` then `escape`.
 
-DONE. much better.
+DONE. Much better.
 
 ## 3. Use better Operator
 
-You can do it better by using `Operator`  
-Instead of `delete` text then start `insert-mode` by `i`, you can do it both at once by `change` operator.  
+You can do even better by using `Operator`.
+Instead of triggering `delete` on the selected text, then starting `insert-mode` with `i`, you can perform both steps at once with the `change` operator.  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-3.gif)
 
 1. `v i p`
-2. `c` to `change` text. Whole paragraph was `deleted` and you are now in `insert-mode`.
+2. `c` to `change` text. Whole paragraph gets `deleted` and you end up in `insert-mode`.
 3. Type `abc` then `escape`.
 
-DONE. much much better.
+DONE. Much, much better.
 
 ## 4. Combine operator with text-object
 
-You can do it better by not using `visual-mode`  
+You can do way better by not using `visual-mode` at all.
 
-What's the benefit?  
-You don't have to type `v` or `V` to start `visual-mode`, saved one keystroke.  
+What's the benefit?
+You don't have to type `v` or `V` to start `visual-mode`, saving one keystroke.  
 You edit more **declaratively** than **imperatively**.  
-Instead of saying "select then mutate this selection", you can say "mutate this target".  
-The more you get familiar with this flow(`operator` first then `target`), the less you use `visual-mode`.  
-One bonus, by telling `operator` first, your operation become **repeatable** by `.`.  
-By repeating you can apply same editing transaction to different place(different paragraph in this example).  
+Instead of saying "select then mutate this selection", you could be saying "mutate this target" and leave the details to the vim backend.
+The more you get familiar with this flow (`operator` first, then `target`), the less you'll resort to using the `visual-mode`.
+On the bonus side, by going `operator` first, your operation becomes **repeatable** with `.`!  
+By repeating the same operator on successive targets, you can quickly apply the same editing transaction to different places (different paragraphs in this example).  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-4.gif)
 
 1. `c i p` to `change` `inner-paragraph`. Operator first, then target(TextObject).
 2. Type `abc` then `escape`.
 
-DONE. Wow, the number of keystrokes was reduced drastically!  
-And you can now apply same edit to next paragraph, move cursor to next paragraph then try `.` to repeat!  
+DONE. Wow, the number of keystrokes was dramatically reduced!  
+And you may now apply the same editing intent to next paragraph, simply by moving the cursor to next paragraph then hitting `.` to reapply the operator!  
 
 ## 5. Modify operator's behavior by `o` to make it operate on occurrence
 
-New requirement.  
-Instead of changing the whole paragraph to `abc`, you want to replace `text` appears in 1st paragraph to `abc`
-Here `o` operator-modifier comes in play!  
+New requirement…
+Instead of changing the whole paragraph to `abc`, you want to replace `text`, which appears in the 1st paragraph, with `abc`.
+That's when the `o` operator-modifier comes into play!  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-5.gif)
 
-1. Move cursor to `text` in 1st paragraph.
+1. Move the cursor to `text` in the 1st paragraph.
 2. `c o i p`, or `c o p`.
 3. Type `abc` then `escape`
 
 DONE. What happened?  
-The `o` is operator-modifier, which modify operator's behavior.  
-The effect of `o` is it **re-selects** the keyword under-cursor from target area(1st paragraph in this case) under the hood.  
-When you use operator with `occurrence`, it's easier to understand by thinking in the following way.  
-Instead of saying "Do this operation on this target", you can say "Apply this operator to this target".  
-In this example case "Apply change operator to this paragraph" instead of saying "Change this paragraph"
-When `occurrence` is involved, the sentence become "Apply change operator to occurrences in this paragraph"  
+The `o` is the operator-modifier, which alters an operator's default behavior.  
+The effect of `o` is that it **re-selects** the keyword under-cursor within the whole target area (the 1st paragraph in this case, due to `p` being the target) under the hood.  
+To gain a better understanding of this concept of using an operator in combination with `occurrence`, it might be easier first to thinking about operators and target in the following way: *instead of saying "Do this operation, on this target", let's instead say "*Apply* this operator *to* this target" (which the results in the same operation).  
+In this example, we're interested in "Apply change operator to this paragraph" instead of "Change this paragraph"
+From there, when `occurrence` gets involved, the sentence becomes: "Apply change operator *to occurrences* in this paragraph".
 
-And of course you can repeat the same edit-unit on 2nd paragraph, confirm it by `.` on 2nd paragraph.
+And of course, you may repeat the same edit-unit on the 2nd paragraph, with `.`.
 
 ## 6. Use preset-occurrence
 
-New requirement.  
-You also want to change `text` and `line` keyword in 1st paragraph to `abc`.  
-Now you have to replace **two** keyword.  
-You can do it by using `preset-occurrence`.  
-Instead of typing `o` in the middle of operation, you can **pre-set** occurrence by `g o`.  
+Again, new requirement.
+You now also want to change the `text` and `line` keywords in the 1st paragraph to `abc`.  
+Now you have to replace **two** keywords at once.  
+You can achieve that by using `preset-occurrence`.
+Instead of typing `o` in the middle of your operation, you can **pre-set** occurrences with `g o`.  
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-6.gif)
 
-1. Move cursor to `text` in 1st paragraph.
+1. Move cursor to `text` in the 1st paragraph.
 2. `g o` to `preset-occurrence` for `text` keyword.
-3. Move to 2nd line `line` keyword then `g o`.
+3. Move to the 2nd line over the `line` keyword, then `g o`.
 4. `c i p` or `c p`
 5. Type `abc` then `escape`
 
-DONE. Since you **pre-set** the occurrence keyword, your operator is applied to the `text` and the `line` keywords.
-The benefit is that you can choose the operator after you have already decided the occurrence keyword.  
+DONE. Since you performed a **pre-set** on the keywords occurences, your operator is applied to the `text` and the `line` keywords just the same.
+The benefit is that you can choose the operator *after* you have already decided the occurrence keyword, the target being the area to operate within as usual.  
 
 ## 7. Use persistent-selection
 
-New requirement.  
-You want to replace `line` and `text` in the 1st and 2nd paragraphs.  
-But you want to exclude 2nd line of 2nd paragraph, so you can not use `.` repeat power!!  
-In this case, `persistent-selection` helps you.  
+New requirement!
+You want to replace `line` and `text` in both the 1st and the 2nd paragraphs.  
+But, you also want to exclude the 2nd line of the 2nd paragraph. Therefore, you cannot use the `.` powerful repeating trick!
+In this case, `persistent-selection` comes to the rescue.
 
 ![](https://github.com/t9md/t9md/blob/master/img/vim-mode-plus/advanced-tutorial/step-7.gif?raw=true)
 
-1. Create `preset-occurrence` for `text` and `line` keyword by `g o`.
-2. `v i p` to select the 1st paragraph then `j j` to extend selection to 1st line of 2nd paragraph.
-3. `enter`. The real selection becomes a `persistent-selection`
-4. `j j` to move to the 3rd line of the 2nd paragraph
-5. `V j` to select 3rd and 4th line of paragraph-2
-6. `c` to change `preset-occurrence` keyword within selection (which includes `persistent-selection`).
+1. Create `preset-occurrence` for `text` and `line` keywords with `g o`.
+2. `v i p` to select the 1st paragraph, then `j j` to extend the selection to the 1st line of the 2nd paragraph.
+3. `enter`. The actual selection becomes a `persistent-selection`.
+4. `j j` to move to the 3rd line of the 2nd paragraph.
+5. `V j` to select 3rd and 4th lines of the 2nd paragraph.
+6. `c` to change `preset-occurrence`s' keywords within the selection (which includes `persistent-selection`).
 7. Type `abc`.
 
 DONE. Well DONE.  
 You're now a super Vimmer!!  
 
-- The Operator is verb of operation.  
-- The TextObject is object of operation.
-- Operation is sentence in text editing in Vim.
+To sum it up:
 
-Do practice with different verb (Operator) and different object (Motion or TextObject)!!  
-Train your finger, muscle memory until you can type without thinking, until you can transform text with minimum keystroke!!.  
+- The Operator is the verb of an operation.  
+- The TextObject is the object of an operation.
+- An Operation is a full-fledged sentence in text editing in Vim, resulting in an edit/action.
 
-To compliment your understanding, I strongly recommend you to read [operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator) by kana.  
+Do practice with different verbs (Operator) and different objects (Motion or TextObject)!!  
+Train your finger and muscle memory until you can type without thinking, until you can transform text with minimum keystroke footprint!!
+
+To complement your understanding, I strongly recommend you read *[Operator, the true power of Vim](http://whileimautomaton.net/2008/11/vimm3/operator)* by kana.  
 
 ## 8. Extra complex operation
 
