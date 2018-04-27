@@ -74,8 +74,8 @@ You first select the paragraph using `visual-mode`.
 
 ![](https://raw.githubusercontent.com/t9md/t9md/7b96df2182c13b519887e20210880fc93861a75c/img/vim-mode-plus/advanced-tutorial/step-1.gif)
 
-1. `v j j $` or `V j j`
-2. `d` to delete selected text
+1. `v j j $` or `V j j`.
+2. `d` to delete selected text.
 3. `i` to start `insert-mode`.
 4. Type `abc` then `escape`.
 
@@ -88,8 +88,8 @@ You can select the whole paragraph with `i p`(`inner-paragraph`).
 
 ![](https://raw.githubusercontent.com/t9md/t9md/c91703a5ec63cac74243f902d8b49939f3275c58/img/vim-mode-plus/advanced-tutorial/step-2.gif)
 
-1. `v i p`
-2. `d` to delete selected text
+1. `v i p`.
+2. `d` to delete selected text.
 3. `i` to start `insert-mode`.
 4. Type `abc` then `escape`.
 
@@ -102,7 +102,7 @@ Instead of triggering `delete` on the selected text, then starting `insert-mode`
 
 ![](https://raw.githubusercontent.com/t9md/t9md/5d9edf78e0107e55eb343f9cfb1ed5f4b113dfb0/img/vim-mode-plus/advanced-tutorial/step-3.gif)
 
-1. `v i p`
+1. `v i p`.
 2. `c` to `change` text. Whole paragraph gets `deleted` and you end up in `insert-mode`.
 3. Type `abc` then `escape`.
 
@@ -138,7 +138,7 @@ That's when the `o` operator-modifier comes into play!
 
 1. Move the cursor to `text` in the 1st paragraph.
 2. `c o i p`, or `c o p`.
-3. Type `abc` then `escape`
+3. Type `abc` then `escape`.
 
 DONE. What happened?  
 The `o` is the operator-modifier, which alters an operator's default behavior.  
@@ -162,8 +162,8 @@ Instead of typing `o` in the middle of your operation, you can **pre-set** occur
 1. Move cursor to `text` in the 1st paragraph.
 2. `g o` to `preset-occurrence` for `text` keyword.
 3. Move to the 2nd line over the `line` keyword, then `g o`.
-4. `c i p` or `c p`
-5. Type `abc` then `escape`
+4. `c i p` or `c p`.
+5. Type `abc` then `escape`.
 
 DONE. Since you performed a **pre-set** on the keywords occurences, your operator is applied to the `text` and the `line` keywords just the same.
 The benefit is that you can choose the operator *after* you have already decided the occurrence keyword, the target being the area to operate within as usual.  
