@@ -156,6 +156,22 @@ Here is example when you don't use disable-keybindings package with vim-mode-plu
   'ctrl-w q': 'unset!'
   'ctrl-w =': 'unset!'
 
+  'ctrl-w ctrl-x': 'unset!'
+  'ctrl-w x': 'unset!'
+
+  'ctrl-w K': 'unset!'
+  'ctrl-w J': 'unset!'
+  'ctrl-w H': 'unset!'
+  'ctrl-w L': 'unset!'
+
+  'ctrl-w shift-K': 'unset!'
+  'ctrl-w shift-J': 'unset!'
+  'ctrl-w shift-H': 'unset!'
+  'ctrl-w shift-L': 'unset!'
+  'ctrl-w shift-Z': 'unset!'
+
+  'ctrl-w Z': 'unset!'
+
   'ctrl-w': 'core:close'
 ```
 
