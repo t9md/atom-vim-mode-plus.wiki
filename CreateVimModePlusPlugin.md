@@ -28,6 +28,5 @@ Here is the list of classes where lots of operation is derived from it.
 - `TextObject.Pair`
 - `Operator.TransformString`
 - `Operator.ActivateInsertMode`
-- `Motion.MoveToPositionByScope:` You can derive new scope based motion only by changing `scope` field.
 
 When you want to write plugin just adding minimum code, refer how above classes are used in vmp-core.
