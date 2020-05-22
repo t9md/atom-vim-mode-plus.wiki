@@ -25,6 +25,8 @@ See [flight-manual](https://flight-manual.atom.io/using-atom/sections/basic-cust
     highlightSearch: false
 ```
 
+Optionally, you can install a package [no-evil-eol-newline](https://atom.io/packages/no-evil-eol-newline) so that the last empty line is hidden, just like in pure vim.
+
 ## Config: vmp: `stayOnTransformString`, `stayOnYank`, `stayOnDelete`
 
 These configurations are unique feature of vim-mode-plus and **enabled** by default.  
