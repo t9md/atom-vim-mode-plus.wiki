@@ -11,6 +11,7 @@
     - [vim-mode-plus-exchange by dillonkearns](#vim-mode-plus-exchange-by-dillonkearns)
     - [vim-mode-plus-duplicate by dillonkearns](#vim-mode-plus-duplicate-by-dillonkearns)
 - [Other package](#other-package-1)
+    - [no-evil-eol-newline](#no-evil-eol-newline-by-b1f6c1c4)
     - [ex-mode by lloeki and jazzpi](#ex-mode-by-lloeki-and-jazzpi)
     - [vim-mode-plus-ex-mode by t9md](#vim-mode-plus-ex-mode-by-t9md)
     - [narrow by t9md](#narrow-by-t9md)
@@ -68,6 +69,10 @@ Exchange two areas of text like Tom McDonald's [vim-exchange](https://github.com
 Duplicate text selected by a motion or text-object.  
 
 # Other package
+
+### [no-evil-eol-newline](https://atom.io/packages/no-evil-eol-newline) by b1f6c1c4
+
+This plugin hides the last 'new line' like in pure vim.
 
 ### [ex-mode](https://atom.io/packages/ex-mode) by lloeki and jazzpi
 
