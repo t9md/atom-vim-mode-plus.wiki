@@ -23,7 +23,7 @@ In this document, following abbreviations are used for shortness.
 | `vC`   | `.visual-mode.characterwise` |                                     |
 | `iR`   | `.insert-mode.replace`       |                                     |
 | `#`    | `.with-count`                | when count is specified             |
-| `%`    | `.has-persistent-selection`  | when persistent-selection is exists |
+| `%`    | `.has-persistent-selection`  | when persistent-selection exists    |
 
 ## operator
 
